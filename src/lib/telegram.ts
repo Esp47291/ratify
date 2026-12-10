@@ -57,7 +57,7 @@ function formatLeadMessage(lead: LeadNotification): string {
     `<b>Имя:</b> ${escapeHtml(lead.name)}`,
     lead.phone ? `<b>Телефон:</b> ${escapeHtml(lead.phone)}` : null,
     lead.email ? `<b>Email:</b> ${escapeHtml(lead.email)}` : null,
-    lead.companyUrl ? `<b>Сайт:</b> ${escapeHtml(lead.companyUrl)}` : null,
+    lead.companyUrl ? `<b>Сайт или карточка:</b> ${escapeHtml(lead.companyUrl)}` : null,
     lead.service ? `<b>Услуга:</b> ${escapeHtml(lead.service)}` : null,
     lead.budget ? `<b>Бюджет:</b> ${escapeHtml(lead.budget)}` : null,
     lead.message ? `<b>Сообщение:</b>\n${escapeHtml(lead.message)}` : null,

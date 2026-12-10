@@ -1,51 +1,36 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Mail, MessageCircle, Phone, Send } from "lucide-react";
+import { ArrowUpRight, Mail, MessageCircle, Phone, Send } from "lucide-react";
 import DotArt, { type DotArtShape } from "@/components/DotArt";
 import ExitIntentModal from "@/components/ExitIntentModal";
 import Landscape from "@/components/Landscape";
-import ServiceCta from "@/components/ServiceCta";
-import ContactForm from "@/components/home/ContactForm";
+import PackageCards from "@/components/PackageCards";
 import FaqList from "@/components/home/FaqList";
-import HeroConsole from "@/components/home/HeroConsole";
+import RequestForm from "@/components/home/RequestForm";
 import ServicesShowcase from "@/components/home/ServicesShowcase";
 import { EMAIL, EMAIL_MAILTO, PHONE_DISPLAY, PHONE_TEL, TELEGRAM_HANDLE, TELEGRAM_URL } from "@/lib/contacts";
-import { faqs, processSteps } from "@/lib/services-data";
+import { OFFER_TITLE, offerFeatures } from "@/lib/offer-data";
+import { faqs, processSteps, services } from "@/lib/services-data";
 
-// Tools we work in (not clients): names only, no third-party logos.
-const platforms = ["Яндекс.Директ", "Яндекс Метрика", "Яндекс.Бизнес", "Яндекс Карты", "Поиск Google"];
+// Other services stay available, the main offer leads the page.
+const otherServices = services.filter((svc) => svc.slug !== "reputation");
 
-// Draft copy, awaiting owner confirmation (see CLAUDE.md).
+// Boundaries the owner set on 2026-11-22: real guests only, same link for everyone, no hidden negative.
 const principles: { shape: DotArtShape; title: string; desc: string }[] = [
   {
-    shape: "report",
-    title: "Прозрачная отчётность",
-    desc: "Регулярно показываем расходы, заявки, позиции и трафик, а не общие слова.",
-  },
-  {
     shape: "shield",
-    title: "Честные методы",
-    desc: "Без накрутки поведенческих факторов и покупных отзывов: только то, что не подведёт ваш сайт.",
+    title: "Только настоящие гости",
+    desc: "Не пишем и не покупаем отзывы, не создаём аккаунты и не даём бонусов за отзыв.",
   },
   {
     shape: "chat",
-    title: "Связь в мессенджерах",
-    desc: "Пишите в Telegram, WhatsApp, Max или VK, чтобы быстро уточнять детали по задаче.",
-  },
-];
-
-const shortcuts = [
-  {
-    word: "/калькулятор",
-    title: "Посчитать бюджет",
-    desc: "Сколько кликов, заявок и выручки даст реклама при ваших цифрах.",
-    href: "/calculator",
+    title: "Всем гостям одинаково",
+    desc: "Ссылку на карточку видят все гости, а не только довольные. Решение оставить отзыв за гостем.",
   },
   {
-    word: "/цены",
-    title: "Посмотреть цены",
-    desc: "Что стоит фиксированно, а что считаем после короткого брифа.",
-    href: "/prices",
+    shape: "report",
+    title: "Негатив не прячем",
+    desc: "На честный негатив отвечаем по делу, а о низких оценках вы узнаёте сразу, чтобы успеть исправить.",
   },
 ];
 
@@ -62,51 +47,46 @@ export default function HomePage() {
         <div className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent to-white" aria-hidden="true" />
 
         <div className="mx-auto max-w-[1240px] px-5 text-center sm:px-8">
-          <h1 className="heading-xl rise mx-auto max-w-[15ch]">Клиенты из поиска, рекламы и карт</h1>
-          <p className="lead rise mx-auto mt-6 max-w-[54ch]" style={delay(90)}>
-            Настраиваем Яндекс.Директ, продвигаем сайты, проводим аудит и ведём карточки в Яндекс.Бизнесе. Без накруток,
-            с понятными цифрами.
+          <h1 className="heading-xl rise mx-auto max-w-[16ch]">{OFFER_TITLE}</h1>
+          <p className="lead rise mx-auto mt-6 max-w-[56ch]" style={delay(90)}>
+            Отвечаем на отзывы в Яндекс Картах и 2ГИС, собираем отзывы настоящих гостей через QR-бота и сразу сообщаем
+            вам о негативе в Telegram. Раз в месяц присылаем отчёт.
           </p>
           <div className="rise mt-9 flex flex-col justify-center gap-3 sm:flex-row" style={delay(180)}>
-            <ServiceCta label="Оставить заявку" className="btn-primary min-w-[200px]" />
-            <a
-              href={TELEGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary min-w-[200px]"
-            >
-              <Send className="h-4 w-4" aria-hidden="true" />
-              Написать в Telegram
+            <a href="#request" className="btn-primary min-w-[200px]">
+              Оставить заявку
+            </a>
+            <a href="#packages" className="btn-secondary min-w-[200px]">
+              Посмотреть пакеты
             </a>
           </div>
 
-          <div className="rise mx-auto mt-16 max-w-[920px] sm:mt-24" style={delay(320)}>
-            <HeroConsole />
-          </div>
-        </div>
-      </section>
-
-      {/* PLATFORMS */}
-      <section className="border-b border-[var(--border)] bg-white">
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-5 px-5 py-10 sm:px-8 lg:flex-row lg:items-center lg:gap-16">
-          <p className="shrink-0 text-[15px] leading-snug text-[var(--ink-muted)]">
-            Работаем в инструментах,
-            <br className="hidden lg:block" /> которыми пользуются ваши клиенты:
-          </p>
-          <ul className="flex flex-wrap items-center gap-x-10 gap-y-3">
-            {platforms.map((name) => (
-              <li key={name} className="text-lg font-medium tracking-[-0.02em] text-[var(--ink)]">
-                {name}
+          <ul className="rise mx-auto mt-16 grid max-w-[1040px] gap-3 text-left sm:mt-24 sm:grid-cols-2 lg:grid-cols-4" style={delay(320)}>
+            {offerFeatures.map((f, i) => (
+              <li
+                key={f.title}
+                className="rounded-[var(--round-lg)] border border-white/70 bg-white/70 p-5 backdrop-blur-md"
+              >
+                <span className="mono text-sm text-[var(--ink-subtle)]">{String(i + 1).padStart(2, "0")}</span>
+                <h2 className="mt-4 text-[17px] font-medium text-[var(--ink)]">{f.title}</h2>
+                <p className="mt-2 text-[15px] leading-relaxed text-[var(--ink-muted)]">{f.desc}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* SERVICES */}
-      <section className="bg-white py-24 sm:py-32">
+      {/* PACKAGES */}
+      <section id="packages" className="scroll-mt-24 bg-white py-24 sm:py-32">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-          <ServicesShowcase />
+          <div className="mb-12 max-w-2xl">
+            <span className="section-label">Пакеты</span>
+            <h2 className="heading-lg">Выберите, с чего начать</h2>
+            <p className="lead mt-5 max-w-[52ch]">
+              Точную стоимость называем после разбора карточки: она зависит от числа точек и потока отзывов.
+            </p>
+          </div>
+          <PackageCards />
         </div>
       </section>
 
@@ -115,9 +95,9 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-[1240px] gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
           <div>
             <span className="section-label">Как мы работаем</span>
-            <h2 className="heading-lg max-w-[14ch]">От заявки до первых отчётов</h2>
+            <h2 className="heading-lg max-w-[14ch]">От заявки до первого отчёта</h2>
             <p className="lead mt-5 max-w-[40ch]">
-              Сначала разбираемся в задаче, потом называем стоимость и сроки. Никаких работ без согласованного плана.
+              Сначала смотрим вашу карточку, потом называем стоимость. Никаких работ без согласованного плана.
             </p>
           </div>
           <ol className="grid gap-x-10 sm:grid-cols-2">
@@ -132,48 +112,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SHORTCUTS */}
-      <section className="bg-white pb-24 sm:pb-32">
-        <div className="mx-auto grid max-w-[1240px] gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-20">
-          <div>
-            <h2 className="heading-lg max-w-[14ch]">Начните с цифр, а не со звонка</h2>
-            <p className="lead mt-5 max-w-[40ch]">Посчитайте бюджет или посмотрите цены. Без обязательств.</p>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {shortcuts.map((s) => (
-              <Link
-                key={s.href}
-                href={s.href}
-                className="card-bg card-bg-hover group flex min-h-[200px] flex-col justify-between p-6"
-              >
-                <span className="mono text-[1.75rem] leading-none tracking-[-0.04em] text-[var(--border-strong)] transition-colors group-hover:text-[var(--ink-subtle)]">
-                  {s.word}
-                </span>
-                <span className="mt-8 flex items-end justify-between gap-4">
-                  <span>
-                    <span className="block text-[17px] font-medium text-[var(--ink)]">{s.title}</span>
-                    <span className="mt-1 block text-sm leading-snug text-[var(--ink-muted)]">{s.desc}</span>
-                  </span>
-                  <ArrowRight
-                    className="h-4 w-4 shrink-0 text-[var(--ink)] transition-transform group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* PRINCIPLES + FAQ (dark) */}
       <section className="section-dark py-24 sm:py-32">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="section-label">Принципы</span>
-            <h2 className="heading-lg">Честно по умолчанию</h2>
+            <h2 className="heading-lg">Только легальная работа с отзывами</h2>
             <p className="mt-5 text-lg leading-relaxed text-[var(--night-muted)]">
-              Не обещаем того, что нельзя гарантировать, и не используем методы, из-за которых сайт или карточка могут
-              попасть под санкции поисковиков.
+              Карты находят и удаляют заказные отзывы. Поэтому мы работаем только с тем, что написали
+              настоящие гости.
             </p>
             <Link href="/guarantees" className="btn-secondary btn-sm mt-8">
               Что мы гарантируем
@@ -214,20 +161,20 @@ export default function HomePage() {
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="scroll-mt-24 bg-white py-24 sm:py-32">
+      <section id="request" className="scroll-mt-24 bg-white py-24 sm:py-32">
         <div className="mx-auto grid max-w-[1240px] gap-6 px-5 sm:px-8 lg:grid-cols-2 lg:gap-10">
           <div className="lg:py-6 lg:pr-8">
-            <h2 className="heading-lg">Расскажите о задаче</h2>
+            <h2 className="heading-lg">Заявка на подключение</h2>
             <p className="lead mb-10 mt-5 max-w-[44ch]">
-              Оставьте контакты: вернёмся с уточняющими вопросами и предложим, с чего начать.
+              Пришлите ссылку на карточку заведения: посмотрим отзывы без ответа и предложим подходящий пакет.
             </p>
-            <ContactForm />
+            <RequestForm />
           </div>
 
           <div className="relative isolate flex min-h-[480px] flex-col justify-between overflow-hidden rounded-[28px] p-6 sm:p-10">
             <Landscape id="contact" variant="dawn" className="absolute inset-0 -z-10 h-full w-full" />
             <p className="max-w-[18ch] text-[clamp(1.75rem,3.2vw,2.5rem)] font-medium leading-[1.12] tracking-[-0.03em] text-[var(--ink)]">
-              Сначала разберёмся в задаче, потом назовём стоимость и сроки.
+              Сначала посмотрим карточку, потом назовём стоимость.
             </p>
             <ul className="mt-10 space-y-2">
               {[
@@ -249,6 +196,18 @@ export default function HomePage() {
               ))}
             </ul>
           </div>
+        </div>
+      </section>
+
+      {/* OTHER SERVICES */}
+      <section className="border-t border-[var(--border)] bg-white py-24 sm:py-32">
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+          <ServicesShowcase
+            items={otherServices}
+            label="Ещё мы делаем"
+            title="Реклама, поиск и аудит"
+            lead="Если заведению нужны не только карты: настроим Яндекс.Директ, займёмся SEO или разберём сайт."
+          />
         </div>
       </section>
     </main>
