@@ -2,8 +2,8 @@
  * Main offer of the agency: "Репутация на картах под ключ".
  * Single source for the home page, the prices page and the request form.
  *
- * Prices: the only price confirmed by the owner is "от 9 900 ₽/мес".
- * Everything else stays "Индивидуально" / "По проекту" until the owner names a number.
+ * Prices (confirmed by the owner 2026-12-10): "от 9 900 ₽/мес" for the turnkey package,
+ * "Индивидуально" for every other package. New numbers only by the owner's word.
  */
 
 export const OFFER_TITLE = "Репутация на картах под ключ";
@@ -74,7 +74,7 @@ export const offerPackages: OfferPackage[] = [
 /** Smaller lines under the package cards. */
 export const offerExtras: { title: string; desc: string; price: string }[] = [
   { title: "Агентствам", desc: "Ответы на отзывы ваших клиентов под вашим брендом", price: "Индивидуально" },
-  { title: "Сайт или Telegram-бот", desc: "Для заведений, которые уже работают с нами по репутации", price: "По проекту" },
+  { title: "Сайт или Telegram-бот", desc: "Для заведений, которые уже работают с нами по репутации", price: "Индивидуально" },
 ];
 
 /** Value used in the request form when the visitor has not picked a package. */
