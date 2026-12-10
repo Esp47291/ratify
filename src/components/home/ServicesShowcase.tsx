@@ -5,18 +5,32 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import Landscape, { type LandscapeVariant } from "@/components/Landscape";
-import { services } from "@/lib/services-data";
+import { services as allServices, type Service } from "@/lib/services-data";
 
 const scenery: Record<string, LandscapeVariant> = {
   "yandex-direct": "blush",
   seo: "meadow",
   audit: "sage",
-  "yandex-business": "dawn",
+  reputation: "dawn",
 };
 
 type Detail = "includes" | "forWho";
 
-export default function ServicesShowcase() {
+interface ServicesShowcaseProps {
+  /** Services to list; all of them by default. */
+  items?: Service[];
+  label?: string;
+  title?: string;
+  lead?: string;
+}
+
+export default function ServicesShowcase({
+  items = allServices,
+  label = "Услуги",
+  title = "Поиск, реклама и карты в одних руках",
+  lead = "Можно взять одну услугу или собрать связку. Если не знаете, с чего начать, начните с аудита: он покажет, что даст результат быстрее.",
+}: ServicesShowcaseProps) {
+  const services = items;
   const reduceMotion = useReducedMotion();
   const [activeSlug, setActiveSlug] = useState(services[0].slug);
   const [detail, setDetail] = useState<Detail>("includes");
@@ -26,12 +40,9 @@ export default function ServicesShowcase() {
   return (
     <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
       <div>
-        <span className="section-label">Услуги</span>
-        <h2 className="heading-lg max-w-[15ch]">Поиск, реклама и карты в одних руках</h2>
-        <p className="lead mt-5 max-w-[46ch]">
-          Можно взять одну услугу или собрать связку. Если не знаете, с чего начать, начните с аудита: он покажет, что
-          даст результат быстрее.
-        </p>
+        <span className="section-label">{label}</span>
+        <h2 className="heading-lg max-w-[15ch]">{title}</h2>
+        <p className="lead mt-5 max-w-[46ch]">{lead}</p>
 
         <ul className="mt-10 space-y-1.5">
           {services.map((s) => {

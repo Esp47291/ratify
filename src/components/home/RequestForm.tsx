@@ -1,29 +1,62 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { CircleCheck, LoaderCircle } from "lucide-react";
 import PhoneField from "@/components/PhoneField";
 import { submitLead } from "@/lib/leads-client";
+import { offerPackages, PACKAGE_UNSURE, SELECT_PACKAGE_EVENT } from "@/lib/offer-data";
 
 const labelClass = "mb-2 block text-[15px] text-[var(--ink)]";
 
-export default function ContactForm() {
-  const [form, setForm] = useState({ name: "", phone: "", companyUrl: "", message: "" });
+const emptyForm = { name: "", phone: "", companyUrl: "", packageSlug: "", message: "" };
+
+function packageTitle(slug: string): string {
+  return offerPackages.find((p) => p.slug === slug)?.title ?? PACKAGE_UNSURE;
+}
+
+/** Application form for the main offer: contacts, link to the map card and the package. */
+export default function RequestForm() {
+  const [form, setForm] = useState(emptyForm);
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
+  const nameRef = useRef<HTMLInputElement>(null);
+
+  // Package chosen on a card: from ?package= on load, or from the card button on this page.
+  useEffect(() => {
+    const pick = (slug: string | null) => {
+      if (!slug || !offerPackages.some((p) => p.slug === slug)) return;
+      setForm((f) => ({ ...f, packageSlug: slug }));
+      setSent(false);
+    };
+    pick(new URLSearchParams(window.location.search).get("package"));
+
+    const onSelect = (e: Event) => {
+      pick((e as CustomEvent<string>).detail);
+      window.setTimeout(() => nameRef.current?.focus({ preventScroll: true }), 400);
+    };
+    window.addEventListener(SELECT_PACKAGE_EVENT, onSelect);
+    return () => window.removeEventListener(SELECT_PACKAGE_EVENT, onSelect);
+  }, []);
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError("");
-    const err = await submitLead({ ...form, type: "contact" });
+    const err = await submitLead({
+      name: form.name,
+      phone: form.phone,
+      companyUrl: form.companyUrl,
+      service: packageTitle(form.packageSlug),
+      message: form.message,
+      type: "order",
+    });
     setLoading(false);
     if (err) setError(err);
     else {
       setSent(true);
-      setForm({ name: "", phone: "", companyUrl: "", message: "" });
+      setForm(emptyForm);
     }
   };
 
@@ -32,7 +65,7 @@ export default function ContactForm() {
       <div className="flex min-h-[420px] flex-col items-start justify-center">
         <CircleCheck className="mb-4 h-10 w-10 text-[var(--success)]" aria-hidden="true" />
         <p className="heading-md">Заявка принята</p>
-        <p className="mt-2 text-[var(--ink-muted)]">Свяжемся с вами в ближайшее время.</p>
+        <p className="mt-2 text-[var(--ink-muted)]">Посмотрим карточку и свяжемся с вами.</p>
         <button type="button" onClick={() => setSent(false)} className="btn-secondary btn-sm mt-6">
           Отправить ещё одну
         </button>
@@ -44,14 +77,14 @@ export default function ContactForm() {
     <form onSubmit={onSubmit} noValidate className="space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="contact-name" className={labelClass}>
+          <label htmlFor="request-name" className={labelClass}>
             Имя
           </label>
           <input
-            id="contact-name"
+            ref={nameRef}
+            id="request-name"
             type="text"
             autoComplete="name"
-            placeholder="Как к вам обращаться"
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             className="input-field"
@@ -59,11 +92,11 @@ export default function ContactForm() {
           />
         </div>
         <div>
-          <label htmlFor="contact-phone" className={labelClass}>
+          <label htmlFor="request-phone" className={labelClass}>
             Телефон
           </label>
           <PhoneField
-            id="contact-phone"
+            id="request-phone"
             value={form.phone}
             onChange={(phone) => setForm({ ...form, phone })}
             required
@@ -71,27 +104,45 @@ export default function ContactForm() {
         </div>
       </div>
       <div>
-        <label htmlFor="contact-site" className={labelClass}>
-          Сайт или карточка компании <span className="text-[var(--ink-subtle)]">(если есть)</span>
+        <label htmlFor="request-card" className={labelClass}>
+          Ссылка на карточку в Яндекс Картах или 2ГИС
         </label>
         <input
-          id="contact-site"
+          id="request-card"
           type="text"
           inputMode="url"
-          placeholder="example.ru"
+          placeholder="yandex.ru/maps/org/…"
           value={form.companyUrl}
           onChange={(e) => setForm({ ...form, companyUrl: e.target.value })}
           className="input-field"
         />
       </div>
       <div>
-        <label htmlFor="contact-message" className={labelClass}>
-          Коротко о задаче
+        <label htmlFor="request-package" className={labelClass}>
+          Пакет
+        </label>
+        <select
+          id="request-package"
+          value={form.packageSlug}
+          onChange={(e) => setForm({ ...form, packageSlug: e.target.value })}
+          className="input-field"
+        >
+          <option value="">{PACKAGE_UNSURE}</option>
+          {offerPackages.map((p) => (
+            <option key={p.slug} value={p.slug}>
+              {p.title}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label htmlFor="request-message" className={labelClass}>
+          Комментарий <span className="text-[var(--ink-subtle)]">(необязательно)</span>
         </label>
         <textarea
-          id="contact-message"
-          rows={4}
-          placeholder="Например: запускаем рекламу впервые, нужен Директ под интернет-магазин"
+          id="request-message"
+          rows={3}
+          placeholder="Например: кафе, две точки, на негатив сейчас никто не отвечает"
           value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}
           className="input-field resize-y"

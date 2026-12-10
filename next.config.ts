@@ -16,6 +16,12 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      // The map service became the main offer "Репутация на картах" (2026-12-10).
+      { source: "/services/yandex-business", destination: "/services/reputation", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
