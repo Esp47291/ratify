@@ -8,9 +8,7 @@ import Landscape, { type LandscapeVariant } from "@/components/Landscape";
 import { services as allServices, type Service } from "@/lib/services-data";
 
 const scenery: Record<string, LandscapeVariant> = {
-  "yandex-direct": "blush",
-  seo: "meadow",
-  audit: "sage",
+  listings: "meadow",
   reputation: "dawn",
 };
 

@@ -20,6 +20,12 @@ const nextConfig: NextConfig = {
     return [
       // The map service became the main offer "Репутация на картах" (2026-12-10).
       { source: "/services/yandex-business", destination: "/services/reputation", permanent: true },
+      // The ad budget calculator was removed (2026-12-15): it had nothing to do with reviews.
+      { source: "/calculator", destination: "/prices", permanent: true },
+      // Direct, SEO and audit were replaced by one service, listing management (2026-12-15).
+      { source: "/services/yandex-direct", destination: "/services/listings", permanent: true },
+      { source: "/services/seo", destination: "/services/listings", permanent: true },
+      { source: "/services/audit", destination: "/services/listings", permanent: true },
     ];
   },
   async headers() {

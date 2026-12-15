@@ -7,7 +7,7 @@ import { services } from "@/lib/services-data";
 
 export const metadata: Metadata = {
   title: "О нас",
-  description: "ratify — интернет-маркетинг: Яндекс.Директ, SEO, аудит сайта и ведение карточек на картах.",
+  description: "ratify — репутация бизнеса на картах: ответы на отзывы и ведение карточек в Яндекс Картах, 2ГИС и Google.",
 };
 
 const approach = [
@@ -33,11 +33,11 @@ export default function AboutPage() {
           <div className="text-center mb-16">
             <span className="section-label">О компании</span>
             <h1 className="text-4xl sm:text-5xl font-bold text-zinc-900 mb-6">
-              ratify — <span className="gradient-text">интернет-маркетинг</span>
+              ratify — <span className="gradient-text">репутация на картах</span>
             </h1>
             <p className="text-zinc-500 max-w-2xl mx-auto text-lg leading-relaxed">
-              Помогаем бизнесу получать клиентов из поиска и рекламы: настраиваем Яндекс.Директ, продвигаем сайты,
-              разбираем продукты и ведём карточки компаний на картах.
+              Ведём карточки бизнеса в Яндекс Картах, 2ГИС и Google: отвечаем на отзывы, помогаем собирать
+              отзывы настоящих клиентов и следим, чтобы карточка была в порядке.
             </p>
           </div>
         </AnimatedSection>

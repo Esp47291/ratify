@@ -53,9 +53,6 @@ export default async function PricesPage() {
             </AnimatedSection>
           ))}
         </div>
-        <p className="mt-6 text-sm leading-relaxed text-[var(--ink-muted)]">
-          Рекламный бюджет Директа и стоимость работ обсуждаются отдельно. Точную смету готовим после брифа.
-        </p>
       </div>
     </main>
   );

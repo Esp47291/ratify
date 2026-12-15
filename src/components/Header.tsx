@@ -54,7 +54,6 @@ const menus: Record<MenuId, MegaMenu> = {
         title: "Полезное",
         links: [
           { name: "Цены", href: "/prices" },
-          { name: "Калькулятор бюджета", href: "/calculator" },
           { name: "Гарантии", href: "/guarantees" },
           { name: "Частые вопросы", href: "/faq" },
         ],
@@ -102,7 +101,6 @@ type NavEntry = { kind: "menu"; id: MenuId; label: string } | { kind: "link"; hr
 const nav: NavEntry[] = [
   { kind: "menu", id: "services", label: "Услуги" },
   { kind: "link", href: "/prices", label: "Цены" },
-  { kind: "link", href: "/calculator", label: "Калькулятор" },
   { kind: "menu", id: "company", label: "Компания" },
   { kind: "link", href: "/contacts", label: "Контакты" },
 ];

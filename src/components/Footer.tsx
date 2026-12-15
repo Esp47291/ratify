@@ -22,7 +22,6 @@ const columns = [
     title: "Полезное",
     links: [
       { name: "Цены", href: "/prices" },
-      { name: "Калькулятор бюджета", href: "/calculator" },
       { name: "Частые вопросы", href: "/faq" },
     ],
   },
@@ -60,8 +59,8 @@ export default function Footer() {
               <Logo />
             </Link>
             <p className="text-[var(--night-muted)]">
-              Репутация заведений на картах: ответы на отзывы, отзывы настоящих гостей и сигнал о негативе в Telegram.
-              А ещё Яндекс.Директ, SEO и аудит сайта.
+              Репутация бизнеса на картах: ответы на отзывы, отзывы настоящих гостей и ведение карточек
+              в Яндекс Картах, 2ГИС и Google.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">

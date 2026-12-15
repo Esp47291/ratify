@@ -12,8 +12,8 @@
 
 **Два слоя, и путать их нельзя.**
 
-**Слой 1 — витрина.** Сайт маркетингового агентства ratify: Яндекс.Директ, SEO, аудит
-сайта и продукта, ведение карточки в Яндекс.Бизнесе и на картах. Посетитель оставляет
+**Слой 1 — витрина.** Сайт агентства ratify: репутация на картах (ответы на отзывы,
+отзывы настоящих гостей) и ведение карточек в Яндекс Картах, 2ГИС и Google. Посетитель оставляет
 заявку → PostgreSQL → уведомление в Telegram. Это текущий репозиторий.
 
 **Слой 2 — операционный бизнес (главное).** Управление репутацией заведений: ответы на
@@ -122,12 +122,12 @@ npm run db:generate / db:studio
 - `src/app/globals.css` — дизайн-система (токены, классы, `@theme`).
 
 ### Страницы (`src/app/`)
-`/` (главная), `/prices`, `/calculator`, `/guarantees`, `/faq`, `/about`, `/contacts`,
+`/` (главная), `/prices`, `/guarantees`, `/faq`, `/about`, `/contacts`,
 `/offer`, `/privacy`, `/services/[slug]`, `not-found`, `robots.txt`, `sitemap.xml`.
 
 API: `POST /api/leads`, `GET /api/health` (проверка БД, `force-dynamic`).
 
-Услуги (4 шт.): `reputation` (основной оффер, бывший `yandex-business`, старый адрес отдаёт 308), `yandex-direct`, `seo`, `audit`.
+Услуги (2 шт.): `reputation` (основной оффер, бывший `yandex-business`, старый адрес отдаёт 308) и `listings` (ведение карточек; бывшие `yandex-direct`, `seo`, `audit` отдают 308 на неё).
 Основной оффер и пакеты — `src/lib/offer-data.ts`; карточки пакетов — `src/components/PackageCards.tsx`; форма заявки — `src/components/home/RequestForm.tsx`.
 
 ### Платформа (`src/app/`)
@@ -164,7 +164,6 @@ API: `POST /api/leads`, `GET /api/health` (проверка БД, `force-dynamic
 - `Footer`, `ScrollToTop`, `SocialFloatingWidget`
 - `OrderModal` — основная форма заявки; `ExitIntentModal` — «Остались вопросы?»
 - `ServiceCta` — кнопка + модалка для серверных страниц
-- `BudgetCalculator` + `CalculatorWithModal` — калькулятор
 - `PhoneField` — маска телефона; `ServiceIcon`; `AnimatedSection`
 - `Landscape`, `DotArt` — SVG-иллюстрации вместо фото
 - `src/components/home/` — `HeroConsole`, `ServicesShowcase`, `FaqList`, `ContactForm`
@@ -211,7 +210,7 @@ status, dueAt), `ratings` (subjectType, subjectId, score, comment, internalNote)
 ## 6. Поток заявки (как работает сейчас)
 
 ```
-Форма (OrderModal / ContactForm / BudgetCalculator / ExitIntentModal)
+Форма (OrderModal / ContactForm / ExitIntentModal)
   → src/lib/leads-client.ts   (валидация: имя + полный телефон)
   → POST /api/leads           (обрезка полей, лимиты длины, нормализация URL)
   → INSERT в leads            (если БД недоступна — ошибка логируется, поток продолжается)
@@ -533,6 +532,14 @@ task (пачка работы) → task_item (одна позиция = один
 ## 14. Журнал решений
 
 Формат: `ГГГГ-ММ-ДД — решение — причина`.
+
+- `2026-12-15` — **калькулятор рекламного бюджета убран** (страница, компоненты, пункты меню
+  и подвала, sitemap). Владелец: «калькулятор нам вообще не нужен». `/calculator` → 301 на `/prices`.
+  Тип заявки `calculator` оставлен в белом списке ради старых заявок в базе.
+  Услуги Директ, SEO и аудит заменены одной «Ведение карточек под ключ» (`/services/listings`,
+  цена «По запросу» до решения владельца); старые адреса — 301 на неё. Текст оферты (`/offer`) не трогали.
+  Там же: площадки на главной — компактный список с поиском (понимает «гугл», «вб», «озон»),
+  на первом экране две кнопки, убраны повторы.
 
 - `2026-12-15` — **пакеты и цены редактируются в админке** (`/admin/products`, таблица
   `products`), главная упрощена по просьбе владельца: заголовок, «Разбираемся с
