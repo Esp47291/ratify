@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Logo from "@/components/Logo";
 import ServiceCta from "@/components/ServiceCta";
-import { EMAIL, EMAIL_MAILTO, PHONE_DISPLAY, PHONE_TEL, TELEGRAM_HANDLE, TELEGRAM_URL } from "@/lib/contacts";
+import { EMAIL, EMAIL_MAILTO, TELEGRAM_HANDLE, TELEGRAM_URL } from "@/lib/contacts";
 import { services } from "@/lib/services-data";
 
 const columns = [
@@ -90,11 +90,6 @@ export default function Footer() {
           <div>
             <h2 className="mb-4 text-sm font-normal tracking-normal text-[var(--night-muted)]">Контакты</h2>
             <ul className="space-y-3">
-              <li>
-                <a href={PHONE_TEL} className={linkClass}>
-                  {PHONE_DISPLAY}
-                </a>
-              </li>
               <li>
                 <a href={EMAIL_MAILTO} className={`${linkClass} break-all`}>
                   {EMAIL}

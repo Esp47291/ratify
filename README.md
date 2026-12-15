@@ -90,7 +90,7 @@ npm run db:push
 - `src/components/` — шапка с мега-меню, подвал, формы, SVG-иллюстрации,
   `components/platform/` — общая рамка кабинетов.
 - `src/lib/services-data.ts` — услуги, этапы работы и FAQ: всё меню и страницы услуг строятся отсюда.
-- `src/lib/contacts.ts` — телефон, email и мессенджеры.
+- `src/lib/contacts.ts` — email, Telegram и WhatsApp.
 - `src/lib/platform.ts` — деньги и рейтинги: чистые функции без БД.
 - `src/lib/auth.ts` — сессия владельца и токены кабинетов.
 - `src/db/schema.ts` — все таблицы: заявки и платформа.

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Onest, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import SiteChrome from "@/components/SiteChrome";
-import { EMAIL, PHONE_E164 } from "@/lib/contacts";
+import { EMAIL } from "@/lib/contacts";
 
 const siteUrl = process.env.SITE_URL ?? "http://localhost:3000";
 
@@ -54,7 +54,6 @@ const organizationJsonLd = {
   url: siteUrl,
   description:
     "Репутация заведений на картах: ответы на отзывы, отзывы настоящих гостей, сигнал о негативе. Ведение карточек в Яндекс Картах, 2ГИС и Google.",
-  telephone: PHONE_E164,
   email: EMAIL,
   availableLanguage: "Russian",
 };

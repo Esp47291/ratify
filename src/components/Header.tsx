@@ -17,7 +17,7 @@ import {
 import Logo from "@/components/Logo";
 import OrderModal from "@/components/OrderModal";
 import ServiceIcon from "@/components/ServiceIcon";
-import { PHONE_DISPLAY, PHONE_TEL, TELEGRAM_URL } from "@/lib/contacts";
+import { TELEGRAM_URL } from "@/lib/contacts";
 import { services, type ServiceIconName } from "@/lib/services-data";
 
 type MenuId = "services" | "company";
@@ -62,7 +62,6 @@ const menus: Record<MenuId, MegaMenu> = {
         title: "Связаться",
         links: [
           { name: "Написать в Telegram", href: TELEGRAM_URL, external: true },
-          { name: PHONE_DISPLAY, href: PHONE_TEL, external: true },
         ],
       },
     ],

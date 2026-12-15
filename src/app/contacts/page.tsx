@@ -1,19 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Phone, MessageCircle, Send, CheckCircle, Loader2, Clock } from "lucide-react";
+import { Mail, MessageCircle, Send, CheckCircle, Loader2, Clock } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
 import {
   EMAIL,
   EMAIL_MAILTO,
   HOURS_TEXT,
   HOURS_TITLE,
-  MAX_URL,
-  PHONE_DISPLAY,
-  PHONE_TEL,
   TELEGRAM_HANDLE,
   TELEGRAM_URL,
-  VK_URL,
   WHATSAPP_URL,
 } from "@/lib/contacts";
 
@@ -60,7 +56,7 @@ export default function ContactsPage() {
               Свяжитесь с <span className="gradient-text">нами</span>
             </h1>
             <p className="text-zinc-500 max-w-xl mx-auto">
-              Выберите удобный способ: Telegram, телефон или почта.
+              Выберите удобный способ: Telegram, WhatsApp или почта.
             </p>
           </div>
         </AnimatedSection>
@@ -80,11 +76,11 @@ export default function ContactsPage() {
                   border: "border-zinc-200",
                 },
                 {
-                  icon: <Phone className="w-6 h-6" />,
-                  title: "Телефон",
-                  value: PHONE_DISPLAY,
-                  href: PHONE_TEL,
-                  desc: "Звонок, WhatsApp, Max и VK — один номер",
+                  icon: <MessageCircle className="w-6 h-6" />,
+                  title: "WhatsApp",
+                  value: "Написать в WhatsApp",
+                  href: WHATSAPP_URL,
+                  desc: "Если вам удобнее WhatsApp",
                   color: "text-emerald-600",
                   bg: "bg-emerald-500/10",
                   border: "border-emerald-500/20",
@@ -118,32 +114,6 @@ export default function ContactsPage() {
                 </a>
               ))}
 
-              <div className="grid grid-cols-3 gap-3">
-                {[
-                  { href: WHATSAPP_URL, src: null, label: "WhatsApp", bg: "bg-[#25D366]" },
-                  { href: MAX_URL, src: "/icons/max.png", label: "Max", bg: "bg-white" },
-                  { href: VK_URL, src: "/icons/vk.png", label: "VK", bg: "bg-white" },
-                ].map((m) => (
-                  <a
-                    key={m.label}
-                    href={m.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex flex-col items-center gap-2 p-4 card-bg rounded-xl hover:border-zinc-300 transition-colors"
-                  >
-                    {m.src ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={m.src} alt={m.label} className="w-10 h-10 rounded-full object-cover" />
-                    ) : (
-                      <span className={`w-10 h-10 rounded-full ${m.bg} flex items-center justify-center text-white text-xs font-bold`}>
-                        WA
-                      </span>
-                    )}
-                    <span className="text-xs font-semibold text-zinc-700">{m.label}</span>
-                  </a>
-                ))}
-              </div>
-
               <div className="p-6 card-bg rounded-2xl">
                 <div className="flex items-center gap-3 mb-4">
                   <Clock className="w-5 h-5 text-[var(--accent)]" />
@@ -173,12 +143,12 @@ export default function ContactsPage() {
                     </div>
                     <div>
                       <label className="block text-xs font-semibold text-zinc-500 mb-2 uppercase tracking-wide">Телефон *</label>
-                      <input type="tel" placeholder={PHONE_DISPLAY} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 placeholder-gray-400 focus:outline-none focus:border-[var(--accent)] transition-all text-sm" required />
+                      <input type="tel" placeholder="+7 900 000-00-00" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 placeholder-gray-400 focus:outline-none focus:border-[var(--accent)] transition-all text-sm" required />
                     </div>
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-zinc-500 mb-2 uppercase tracking-wide">Email</label>
-                    <input type="email" placeholder={EMAIL} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 placeholder-gray-400 focus:outline-none focus:border-[var(--accent)] transition-all text-sm" />
+                    <input type="email" placeholder="name@example.ru" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 placeholder-gray-400 focus:outline-none focus:border-[var(--accent)] transition-all text-sm" />
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-zinc-500 mb-2 uppercase tracking-wide">Сообщение</label>

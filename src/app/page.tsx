@@ -1,11 +1,11 @@
-import { ArrowRight, ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import Landscape from "@/components/Landscape";
 import PackageCards from "@/components/PackageCards";
 import PlatformCards from "@/components/PlatformCards";
 import RequestForm from "@/components/home/RequestForm";
 import Waves from "@/components/Waves";
-import { EMAIL, EMAIL_MAILTO, PHONE_DISPLAY, PHONE_TEL, TELEGRAM_HANDLE, TELEGRAM_URL } from "@/lib/contacts";
+import { EMAIL, EMAIL_MAILTO, TELEGRAM_HANDLE, TELEGRAM_URL } from "@/lib/contacts";
 import { getCatalog } from "@/lib/products";
 import { services } from "@/lib/services-data";
 import { getSiteTexts, withTexts } from "@/lib/site-texts";
@@ -142,7 +142,6 @@ export default async function HomePage() {
             </p>
             <ul className="mt-10 space-y-2">
               {[
-                { icon: Phone, label: PHONE_DISPLAY, href: PHONE_TEL, external: false },
                 { icon: Mail, label: EMAIL, href: EMAIL_MAILTO, external: false },
                 { icon: MessageCircle, label: TELEGRAM_HANDLE, href: TELEGRAM_URL, external: true },
               ].map(({ icon: Icon, label, href, external }) => (
