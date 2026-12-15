@@ -120,6 +120,20 @@ export const offerPlatforms: OfferPlatform[] = [
   { slug: "hh-answers", title: "Ответы на hh.ru", desc: "Работодатели", price: PLATFORM_PRICE_PENDING },
 ];
 
+/**
+ * "Своя площадка": a platform that is not in the list. The visitor names it,
+ * the price is "По уточнению" and the owner answers whether it can be done.
+ */
+export const CUSTOM_PLATFORM_SLUG = "custom-platform";
+export const CUSTOM_PLATFORM_TITLE = "Своя площадка";
+export const CUSTOM_PLATFORM_PRICE = "По уточнению";
+
+/** Detail of SELECT_PACKAGE_EVENT: the package slug and, for "Своя площадка", its name. */
+export interface SelectPackageDetail {
+  slug: string;
+  platform?: string;
+}
+
 /** Value used in the request form when the visitor has not picked a package. */
 export const PACKAGE_UNSURE = "Пока не знаю, нужен разбор карточки";
 

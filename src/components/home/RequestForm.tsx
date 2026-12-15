@@ -5,36 +5,55 @@ import Link from "next/link";
 import { CircleCheck, LoaderCircle } from "lucide-react";
 import PhoneField from "@/components/PhoneField";
 import { submitLead } from "@/lib/leads-client";
-import { PACKAGE_UNSURE, SELECT_PACKAGE_EVENT } from "@/lib/offer-data";
+import {
+  CUSTOM_PLATFORM_PRICE,
+  CUSTOM_PLATFORM_SLUG,
+  CUSTOM_PLATFORM_TITLE,
+  PACKAGE_UNSURE,
+  SELECT_PACKAGE_EVENT,
+  type SelectPackageDetail,
+} from "@/lib/offer-data";
 
 const labelClass = "mb-2 block text-[15px] text-[var(--ink)]";
 
-const emptyForm = { name: "", phone: "", companyUrl: "", packageSlug: "", message: "" };
+const emptyForm = { name: "", phone: "", companyUrl: "", packageSlug: "", platform: "", message: "" };
 
 type PackageOption = { slug: string; title: string };
 
 /** Application form for the main offer: contacts, link to the map card and the package. */
 export default function RequestForm({ packages }: { packages: PackageOption[] }) {
-  const packageTitle = (slug: string): string =>
-    packages.find((p) => p.slug === slug)?.title ?? PACKAGE_UNSURE;
+  const packageTitle = (slug: string, platform: string): string => {
+    if (slug === CUSTOM_PLATFORM_SLUG) {
+      return `${CUSTOM_PLATFORM_TITLE}: ${platform.trim() || "не указана"}`.slice(0, 120);
+    }
+    return packages.find((p) => p.slug === slug)?.title ?? PACKAGE_UNSURE;
+  };
 
   const [form, setForm] = useState(emptyForm);
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
   const nameRef = useRef<HTMLInputElement>(null);
+  const isCustom = form.packageSlug === CUSTOM_PLATFORM_SLUG;
 
   // Package chosen on a card: from ?package= on load, or from the card button on this page.
   useEffect(() => {
-    const pick = (slug: string | null) => {
-      if (!slug || !packages.some((p) => p.slug === slug)) return;
-      setForm((f) => ({ ...f, packageSlug: slug }));
+    const pick = (slug: string | null, platform?: string | null) => {
+      if (!slug) return;
+      if (slug !== CUSTOM_PLATFORM_SLUG && !packages.some((p) => p.slug === slug)) return;
+      setForm((f) => ({
+        ...f,
+        packageSlug: slug,
+        platform: slug === CUSTOM_PLATFORM_SLUG ? (platform ?? f.platform).slice(0, 100) : f.platform,
+      }));
       setSent(false);
     };
-    pick(new URLSearchParams(window.location.search).get("package"));
+    const params = new URLSearchParams(window.location.search);
+    pick(params.get("package"), params.get("platform"));
 
     const onSelect = (e: Event) => {
-      pick((e as CustomEvent<string>).detail);
+      const detail = (e as CustomEvent<SelectPackageDetail>).detail;
+      pick(detail?.slug, detail?.platform);
       window.setTimeout(() => nameRef.current?.focus({ preventScroll: true }), 400);
     };
     window.addEventListener(SELECT_PACKAGE_EVENT, onSelect);
@@ -43,13 +62,17 @@ export default function RequestForm({ packages }: { packages: PackageOption[] })
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (isCustom && !form.platform.trim()) {
+      setError("Напишите, какая площадка или сайт вам нужны.");
+      return;
+    }
     setLoading(true);
     setError("");
     const err = await submitLead({
       name: form.name,
       phone: form.phone,
       companyUrl: form.companyUrl,
-      service: packageTitle(form.packageSlug),
+      service: packageTitle(form.packageSlug, form.platform),
       message: form.message,
       type: "order",
     });
@@ -120,7 +143,7 @@ export default function RequestForm({ packages }: { packages: PackageOption[] })
       </div>
       <div>
         <label htmlFor="request-package" className={labelClass}>
-          Пакет
+          Пакет или площадка
         </label>
         <select
           id="request-package"
@@ -134,8 +157,31 @@ export default function RequestForm({ packages }: { packages: PackageOption[] })
               {p.title}
             </option>
           ))}
+          <option value={CUSTOM_PLATFORM_SLUG}>
+            {CUSTOM_PLATFORM_TITLE} ({CUSTOM_PLATFORM_PRICE.toLowerCase()})
+          </option>
         </select>
       </div>
+      {isCustom && (
+        <div>
+          <label htmlFor="request-platform" className={labelClass}>
+            Какая площадка или сайт
+          </label>
+          <input
+            id="request-platform"
+            type="text"
+            maxLength={100}
+            placeholder="Название или ссылка"
+            value={form.platform}
+            onChange={(e) => setForm({ ...form, platform: e.target.value })}
+            className="input-field"
+            required
+          />
+          <p className="mt-2 text-sm text-[var(--ink-muted)]">
+            Цена по уточнению: посмотрим площадку и ответим, сможем ли с ней работать.
+          </p>
+        </div>
+      )}
       <div>
         <label htmlFor="request-message" className={labelClass}>
           Комментарий <span className="text-[var(--ink-subtle)]">(необязательно)</span>
