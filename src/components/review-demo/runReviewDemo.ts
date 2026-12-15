@@ -1,5 +1,6 @@
 /**
- * Behaviour of the hero review demo, in plain DOM code.
+ * Behaviour of one hero review card, in plain DOM code.
+ * data-demo-delay on the card holds back its start (side cards start a little later).
  * The markup comes from ReviewDemo.tsx (all replies are rendered in full, so the card makes sense without JS).
  * Kept framework-free so the static preview can run the same code.
  */
@@ -11,6 +12,7 @@ export function runReviewDemo(root: HTMLElement): () => void {
   const status = root.querySelector<HTMLElement>("[data-demo-status]");
   if (slides.length === 0) return () => {};
 
+  const delay = Number(root.dataset.demoDelay) || 0;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const texts = slides.map((s) => s.querySelector<HTMLElement>("[data-demo-reply]")?.textContent ?? "");
   const answered = new Set<number>();
@@ -67,7 +69,7 @@ export function runReviewDemo(root: HTMLElement): () => void {
   function show(i: number) {
     clearTimers();
     current = i;
-    slides.forEach((s, k) => (s.hidden = k !== i));
+    activate(i);
     dots.forEach((d, k) => d.setAttribute("aria-current", k === i ? "true" : "false"));
     if (answered.has(i) || reduce) {
       finish(i);
@@ -76,6 +78,15 @@ export function runReviewDemo(root: HTMLElement): () => void {
     slides[i].dataset.state = "thinking";
     setReply(i, "");
     later(() => type(i), 900);
+  }
+
+  // Inactive reviews stay in the grid cell (invisible), so the card height never changes.
+  function activate(i: number) {
+    slides.forEach((s, k) => {
+      s.dataset.active = k === i ? "true" : "false";
+      if (k === i) s.removeAttribute("aria-hidden");
+      else s.setAttribute("aria-hidden", "true");
+    });
   }
 
   function reset() {
@@ -107,12 +118,12 @@ export function runReviewDemo(root: HTMLElement): () => void {
   } else {
     // Start when the card is on screen, so the visitor sees the reply being written.
     reset();
-    slides.forEach((s, k) => (s.hidden = k !== 0));
+    activate(0);
     io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
           io?.disconnect();
-          later(() => show(0), 600);
+          later(() => show(0), 600 + delay);
         }
       },
       { threshold: 0.35 },

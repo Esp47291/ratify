@@ -534,41 +534,66 @@
 }
 
 /* ---------- Hero review demo (src/components/review-demo) ---------- */
+/* Nothing here changes the card's size while it plays: states switch visibility and opacity only. */
 .review-demo .demo-status {
+  display: inline-grid;
   background: #fbecea;
   color: #a8463b;
   transition: background-color 0.4s ease, color 0.4s ease;
 }
-.review-demo .demo-status[data-all="true"] {
-  background: #e6f1de;
-  color: #3d6a28;
+.review-demo .demo-status > span {
+  grid-area: 1 / 1;
+  text-align: center;
 }
 .review-demo .demo-status-done,
 .review-demo .demo-status[data-all="true"] .demo-status-open {
-  display: none;
+  visibility: hidden;
 }
 .review-demo .demo-status[data-all="true"] .demo-status-done {
-  display: inline;
+  visibility: visible;
 }
-.review-demo .demo-slide:not([hidden]) {
+.review-demo .demo-slides {
+  display: grid;
+}
+.review-demo .demo-slide {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.review-demo .demo-slide[data-active="false"] {
+  visibility: hidden;
+}
+.review-demo .demo-slide[data-active="true"] {
   animation: fadeIn 0.35s ease both;
 }
+.review-demo .demo-reply {
+  display: grid;
+}
+.review-demo .demo-reply-ghost,
+.review-demo .demo-reply-live {
+  grid-area: 1 / 1;
+}
+.review-demo .demo-reply-ghost {
+  visibility: hidden;
+}
 .review-demo .demo-thinking {
-  display: none;
+  display: flex;
+  visibility: hidden;
 }
 .review-demo .demo-slide[data-state="thinking"] .demo-thinking {
-  display: flex;
+  visibility: visible;
   animation: rise 0.35s ease both;
+}
+.review-demo .demo-bubble {
+  transition: opacity 0.3s ease;
 }
 .review-demo .demo-slide[data-state="waiting"] .demo-bubble,
 .review-demo .demo-slide[data-state="thinking"] .demo-bubble {
-  display: none;
-}
-.review-demo .demo-slide[data-state="typing"] .demo-bubble {
-  animation: rise 0.35s ease both;
+  visibility: hidden;
+  opacity: 0;
 }
 .review-demo .demo-caret {
-  display: none;
+  display: inline-block;
+  visibility: hidden;
   width: 2px;
   height: 1em;
   margin-left: 2px;
@@ -577,7 +602,7 @@
   animation: demoBlink 1s steps(1) infinite;
 }
 .review-demo .demo-slide[data-state="typing"] .demo-caret {
-  display: inline-block;
+  visibility: visible;
 }
 .review-demo .demo-done {
   visibility: hidden;
@@ -605,6 +630,27 @@
 .review-demo .demo-pager[aria-current="true"] {
   width: 22px;
   background: var(--ink);
+}
+/* Side cards (desktop): smaller, quieter, tucked behind the middle one. */
+.demo-side {
+  position: relative;
+  z-index: 0;
+  margin-top: 2.5rem;
+  opacity: 0.72;
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.demo-side-left {
+  margin-right: -2.5rem;
+  transform: rotate(-3deg) scale(0.92);
+  transform-origin: right top;
+}
+.demo-side-right {
+  margin-left: -2.5rem;
+  transform: rotate(3deg) scale(0.92);
+  transform-origin: left top;
+}
+.demo-side:hover {
+  opacity: 1;
 }
 @keyframes demoBlink {
   50% { opacity: 0; }
@@ -638,7 +684,10 @@
   .lift:hover {
     transform: none;
   }
-  .review-demo .demo-slide:not([hidden]),
+  .demo-side {
+    transition: none;
+  }
+  .review-demo .demo-slide[data-active="true"],
   .review-demo .demo-bubble,
   .review-demo .demo-thinking,
   .review-demo .demo-caret,
