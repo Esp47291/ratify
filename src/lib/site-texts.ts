@@ -1,0 +1,144 @@
+import { db } from "@/db";
+import { siteTexts } from "@/db/schema";
+import { CUSTOM_PLATFORM_PRICE, OFFER_TITLE } from "@/lib/offer-data";
+import { processSteps } from "@/lib/services-data";
+
+/**
+ * Texts of the home page sections that the owner edits in /admin/texts.
+ *
+ * Only text: layout, order and prices live elsewhere (prices in /admin/products).
+ * A key without a row in site_texts shows its default below.
+ */
+export interface TextField {
+  key: string;
+  label: string;
+  default: string;
+  max: number;
+  /** A paragraph: shown as a textarea in the admin. */
+  long?: boolean;
+}
+
+export interface TextSection {
+  id: string;
+  title: string;
+  fields: TextField[];
+}
+
+const step = (i: number): TextField[] => [
+  { key: `process.step${i + 1}.title`, label: `Шаг ${i + 1}: заголовок`, default: processSteps[i]?.title ?? "", max: 80 },
+  { key: `process.step${i + 1}.desc`, label: `Шаг ${i + 1}: текст`, default: processSteps[i]?.desc ?? "", max: 300, long: true },
+];
+
+export const TEXT_SECTIONS: TextSection[] = [
+  {
+    id: "hero",
+    title: "Первый экран",
+    fields: [
+      { key: "hero.title", label: "Заголовок", default: OFFER_TITLE, max: 120 },
+      { key: "hero.lead", label: "Подзаголовок", default: "Разбираемся с негативными отзывами.", max: 300, long: true },
+      { key: "hero.button.request", label: "Кнопка заявки", default: "Оставить заявку", max: 40 },
+      { key: "hero.button.services", label: "Кнопка услуг", default: "Услуги и цены", max: 40 },
+    ],
+  },
+  {
+    id: "services",
+    title: "Что мы делаем: площадки",
+    fields: [
+      { key: "services.label", label: "Метка над заголовком", default: "Услуги", max: 40 },
+      { key: "services.title", label: "Заголовок", default: "Что мы делаем", max: 120 },
+      {
+        key: "services.lead",
+        label: "Текст под заголовком",
+        default: "Отвечаем на отзывы на отдельных площадках. Найдите свою и оставьте заявку.",
+        max: 400,
+        long: true,
+      },
+      { key: "services.search", label: "Подсказка в поиске", default: "Найти: 2ГИС, Авито, Озон…", max: 60 },
+      {
+        key: "services.custom.hint",
+        label: "«Своя площадка»: текст",
+        default: "Нет в списке? Спросите, сможем ли",
+        max: 80,
+      },
+      { key: "services.custom.price", label: "«Своя площадка»: цена", default: CUSTOM_PLATFORM_PRICE, max: 40 },
+    ],
+  },
+  {
+    id: "process",
+    title: "Как мы это делаем",
+    fields: [
+      { key: "process.label", label: "Метка над заголовком", default: "Как мы работаем", max: 40 },
+      { key: "process.title", label: "Заголовок", default: "Как мы это делаем", max: 120 },
+      {
+        key: "process.lead",
+        label: "Текст под заголовком",
+        default: "Работаем только с отзывами настоящих гостей: не пишем и не покупаем отзывы.",
+        max: 400,
+        long: true,
+      },
+      ...step(0),
+      ...step(1),
+      ...step(2),
+      ...step(3),
+    ],
+  },
+  {
+    id: "packages",
+    title: "Пакеты",
+    fields: [
+      { key: "packages.label", label: "Метка над заголовком", default: "Пакеты", max: 40 },
+      { key: "packages.title", label: "Заголовок", default: "Если нужно всё сразу", max: 120 },
+      {
+        key: "packages.lead",
+        label: "Текст под заголовком",
+        default: "Цену пакета называем после разбора карточки: она зависит от числа точек и потока отзывов.",
+        max: 400,
+        long: true,
+      },
+    ],
+  },
+  {
+    id: "request",
+    title: "Заявка и контакты",
+    fields: [
+      { key: "request.title", label: "Заголовок", default: "Оставить заявку", max: 120 },
+      {
+        key: "request.lead",
+        label: "Текст под заголовком",
+        default: "Пришлите ссылку на карточку заведения: посмотрим отзывы без ответа и предложим подходящий пакет.",
+        max: 400,
+        long: true,
+      },
+      { key: "request.panel", label: "Крупный текст над контактами", default: "Удобнее написать сразу? Мы на связи.", max: 120 },
+    ],
+  },
+];
+
+export const TEXT_FIELDS: Map<string, TextField> = new Map(
+  TEXT_SECTIONS.flatMap((s) => s.fields).map((f) => [f.key, f]),
+);
+
+export type SiteTexts = Record<string, string>;
+
+export function defaultTexts(): SiteTexts {
+  return Object.fromEntries([...TEXT_FIELDS.values()].map((f) => [f.key, f.default]));
+}
+
+/**
+ * Texts for the public site: the owner's edits over the defaults.
+ * No database, or a failed query: the defaults, so a text never breaks the page.
+ */
+export async function getSiteTexts(): Promise<SiteTexts> {
+  const texts = defaultTexts();
+  if (!process.env.DATABASE_URL) return texts;
+
+  try {
+    const rows = await db.select({ key: siteTexts.key, value: siteTexts.value }).from(siteTexts);
+    for (const row of rows) {
+      if (TEXT_FIELDS.has(row.key) && row.value.trim()) texts[row.key] = row.value;
+    }
+  } catch (error) {
+    console.error("site_texts query failed, showing default texts:", error);
+  }
+  return texts;
+}

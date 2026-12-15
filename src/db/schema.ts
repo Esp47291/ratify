@@ -287,3 +287,15 @@ export const products = pgTable(
   },
   (table) => [uniqueIndex("products_slug_idx").on(table.slug)],
 );
+
+/**
+ * Тексты сайта-витрины, которые владелец правит в /admin/texts.
+ *
+ * Ключи и исходные тексты описаны в `src/lib/site-texts.ts`. Строки нет —
+ * на сайте исходный текст; владелец очистил поле — строка удаляется.
+ */
+export const siteTexts = pgTable("site_texts", {
+  key: text("key").primaryKey(),
+  value: text("value").notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});

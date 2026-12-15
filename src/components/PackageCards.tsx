@@ -1,10 +1,9 @@
 import { ArrowRight, Check } from "lucide-react";
-import PlatformCards from "@/components/PlatformCards";
 import SelectPackageLink from "@/components/SelectPackageLink";
 import type { Catalog } from "@/lib/products";
 
-/** Package cards with a button that preselects the package in the request form. */
-export default function PackageCards({ packages, platforms, extras }: Catalog) {
+/** Package cards (and the extras line) with a button that preselects the package in the request form. */
+export default function PackageCards({ packages, extras }: Pick<Catalog, "packages" | "extras">) {
   return (
     <div>
       <ul className={`grid gap-3 ${packages.length >= 3 ? "lg:grid-cols-3" : packages.length === 2 ? "md:grid-cols-2" : ""}`}>
@@ -52,8 +51,6 @@ export default function PackageCards({ packages, platforms, extras }: Catalog) {
           );
         })}
       </ul>
-
-      {platforms.length > 0 && <PlatformCards platforms={platforms} />}
 
       {extras.length > 0 && (
       <ul className="mt-6 divide-y divide-[var(--border)] border-y border-[var(--border)]">

@@ -200,3 +200,10 @@ CREATE TABLE IF NOT EXISTS products (
 );
 
 CREATE UNIQUE INDEX IF NOT EXISTS products_slug_idx ON products (slug);
+
+-- ---------- Site: тексты разделов, владелец правит в /admin/texts ----------
+CREATE TABLE IF NOT EXISTS site_texts (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+);

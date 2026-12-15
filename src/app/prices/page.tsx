@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AnimatedSection from "@/components/AnimatedSection";
 import PackageCards from "@/components/PackageCards";
+import PlatformCards from "@/components/PlatformCards";
 import ServiceIcon from "@/components/ServiceIcon";
 import { getCatalog } from "@/lib/products";
+import { getSiteTexts } from "@/lib/site-texts";
 import { services } from "@/lib/services-data";
 
 export const metadata: Metadata = {
@@ -18,7 +20,7 @@ const otherServices = services.filter((s) => s.slug !== "reputation");
 export const revalidate = 60;
 
 export default async function PricesPage() {
-  const catalog = await getCatalog();
+  const [catalog, t] = await Promise.all([getCatalog(), getSiteTexts()]);
   return (
     <main className="pt-28 pb-24">
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
@@ -33,7 +35,16 @@ export default async function PricesPage() {
           </div>
         </AnimatedSection>
 
-        <PackageCards {...catalog} />
+        <h2 className="heading-md mb-6">Ответы на отдельных площадках</h2>
+        <PlatformCards
+          platforms={catalog.platforms}
+          searchPlaceholder={t["services.search"]}
+          customHint={t["services.custom.hint"]}
+          customPrice={t["services.custom.price"]}
+        />
+
+        <h2 className="heading-md mb-6 mt-20">{t["packages.title"]}</h2>
+        <PackageCards packages={catalog.packages} extras={catalog.extras} />
 
         <h2 className="heading-md mb-6 mt-20">Другие услуги</h2>
         <div className="grid gap-3 sm:grid-cols-3">

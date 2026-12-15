@@ -51,7 +51,20 @@ const rowClass =
  * Platforms with a price come first; the last row is always "Своя площадка".
  * The data-* attributes let the static preview filter the list without React.
  */
-export default function PlatformCards({ platforms }: { platforms: OfferPlatform[] }) {
+interface PlatformCardsProps {
+  platforms: OfferPlatform[];
+  /** Texts from /admin/texts; the defaults below match the admin's defaults. */
+  searchPlaceholder?: string;
+  customHint?: string;
+  customPrice?: string;
+}
+
+export default function PlatformCards({
+  platforms,
+  searchPlaceholder = "Найти: 2ГИС, Авито, Озон…",
+  customHint = "Нет в списке? Спросите, сможем ли",
+  customPrice = CUSTOM_PLATFORM_PRICE,
+}: PlatformCardsProps) {
   const [query, setQuery] = useState("");
   const q = normalize(query);
   const typed = query.trim();
@@ -63,14 +76,8 @@ export default function PlatformCards({ platforms }: { platforms: OfferPlatform[
   const shown = q ? ordered.filter((p) => searchText(p).includes(q)) : ordered;
 
   return (
-    <div className="mt-14" data-platforms="">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h3 className="text-lg font-medium text-[var(--ink)]">Ответы на отдельных площадках</h3>
-          <p className="mt-1 text-[15px] text-[var(--ink-muted)]">
-            Если пакет не нужен: отвечаем только там, где вам важно.
-          </p>
-        </div>
+    <div data-platforms="">
+      <div className="flex justify-end">
         <label className="relative block w-full sm:max-w-xs">
           <span className="sr-only">Найти площадку</span>
           <Search
@@ -81,7 +88,7 @@ export default function PlatformCards({ platforms }: { platforms: OfferPlatform[
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Найти: 2ГИС, Авито, Озон…"
+            placeholder={searchPlaceholder}
             className="input-field pl-9"
             data-platform-search=""
           />
@@ -122,12 +129,14 @@ export default function PlatformCards({ platforms }: { platforms: OfferPlatform[
           >
             <span className="min-w-0 flex-1">
               <span className="block font-medium leading-snug text-[var(--ink)]">{CUSTOM_PLATFORM_TITLE}</span>
-              <span className="block truncate text-sm text-[var(--ink-subtle)]" data-platform-custom-name="">
-                {typed ? `«${typed}»: узнать, сможем ли` : "Нет в списке? Спросите, сможем ли"}
+              <span className="block truncate text-sm text-[var(--ink-subtle)]" data-platform-custom-name=""
+                data-empty={customHint}
+              >
+                {typed ? `«${typed}»: узнать, сможем ли` : customHint}
               </span>
             </span>
             <span className="shrink-0 whitespace-nowrap text-right text-sm text-[var(--ink-subtle)]">
-              {CUSTOM_PLATFORM_PRICE}
+              {customPrice}
             </span>
             <ArrowRight
               className="h-4 w-4 shrink-0 text-[var(--ink-subtle)] transition-colors group-hover:text-[var(--ink)]"
