@@ -111,7 +111,7 @@ export const offerPlatforms: OfferPlatform[] = [
   { slug: "zoon-answers", title: "Ответы на Zoon", desc: "Отзовик", price: "280 ₽ за ответ" },
   { slug: "prodoctorov-answers", title: "Ответы на ПроДокторов", desc: "Клиники", price: "780 ₽ за ответ" },
   { slug: "avito-answers", title: "Ответы на Авито", desc: "Объявления", price: "1200 ₽ за ответ" },
-  { slug: "yandex-market-answers", title: "Ответы на Яндекс Маркете", desc: "Маркетплейс", price: "280 ₽ за ответ" },
+  { slug: "yandex-market-answers", title: "Ответы на Яндекс Маркете", desc: "Маркетплейс", price: "580 ₽ за ответ" },
   { slug: "ozon-answers", title: "Ответы на Ozon", desc: "Маркетплейс", price: "850 ₽ за ответ" },
   { slug: "wildberries-answers", title: "Ответы на Wildberries", desc: "Маркетплейс", price: "850 ₽ за ответ" },
   { slug: "banki-answers", title: "Ответы на Banki.ru", desc: "Финансы", price: "560 ₽ за ответ" },
