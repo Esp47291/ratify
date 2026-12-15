@@ -1,6 +1,6 @@
 import { db } from "@/db";
 import { siteTexts } from "@/db/schema";
-import { CUSTOM_PLATFORM_PRICE, OFFER_TITLE } from "@/lib/offer-data";
+import { CUSTOM_PLATFORM_PRICE } from "@/lib/offer-data";
 import { processSteps } from "@/lib/services-data";
 
 /**
@@ -34,10 +34,8 @@ export const TEXT_SECTIONS: TextSection[] = [
     id: "hero",
     title: "Первый экран",
     fields: [
-      { key: "hero.title", label: "Заголовок", default: OFFER_TITLE, max: 120 },
-      { key: "hero.lead", label: "Подзаголовок", default: "Разбираемся с негативными отзывами.", max: 300, long: true },
-      { key: "hero.button.request", label: "Кнопка заявки", default: "Оставить заявку", max: 40 },
-      { key: "hero.button.services", label: "Кнопка услуг", default: "Услуги и цены", max: 40 },
+      // Owner, 2026-12-15: only this line on the first screen, no subtitle and no buttons.
+      { key: "hero.title", label: "Заголовок", default: "Управляем вашей репутацией", max: 120 },
     ],
   },
   {
