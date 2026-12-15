@@ -54,8 +54,6 @@ const menus: Record<MenuId, MegaMenu> = {
         title: "Полезное",
         links: [
           { name: "Цены", href: "/prices" },
-          { name: "Гарантии", href: "/guarantees" },
-          { name: "Частые вопросы", href: "/faq" },
         ],
       },
       {
