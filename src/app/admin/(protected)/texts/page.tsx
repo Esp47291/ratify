@@ -57,7 +57,7 @@ export default async function AdminTextsPage() {
                       {field.long ? (
                         <textarea
                           name={field.key}
-                          rows={field.max > 600 ? 6 : 2}
+                          rows={field.max > 3000 ? 16 : field.max > 600 ? 6 : 2}
                           maxLength={field.max}
                           defaultValue={value}
                           placeholder={field.default}

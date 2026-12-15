@@ -11,18 +11,12 @@ const columns = [
     links: services.map((s) => ({ name: s.title, href: `/services/${s.slug}` })),
   },
   {
-    title: "Компания",
+    title: "О нас",
     links: [
       { name: "О нас", href: "/about" },
-      { name: "Гарантии", href: "/guarantees" },
-      { name: "Контакты", href: "/contacts" },
-    ],
-  },
-  {
-    title: "Полезное",
-    links: [
+      { name: "Гарантии", href: "/about#guarantees" },
+      { name: "Частые вопросы", href: "/about#faq" },
       { name: "Цены", href: "/prices" },
-      { name: "Частые вопросы", href: "/faq" },
     ],
   },
 ];

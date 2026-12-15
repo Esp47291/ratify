@@ -2,6 +2,7 @@ import { db } from "@/db";
 import { siteTexts } from "@/db/schema";
 import { CUSTOM_PLATFORM_PRICE, OFFER_TITLE } from "@/lib/offer-data";
 import { processSteps, services, type Service } from "@/lib/services-data";
+import { aboutApproach, FAQ_TEXT, guaranteeNotPromised, guaranteePromises } from "@/lib/about-data";
 
 /**
  * Texts of the home page sections that the owner edits in /admin/texts.
@@ -163,7 +164,90 @@ const serviceSections: TextSection[] = services.map((s) => ({
 
 TEXT_SECTIONS.push(...serviceSections);
 
-function lines(value: string): string[] {
+/** The "О нас" page: about, guarantees, FAQ and contacts, in that order. */
+TEXT_SECTIONS.push(
+  {
+    id: "about",
+    title: "О нас",
+    fields: [
+      { key: "about.title", label: "Заголовок страницы", default: "ratify — репутация на картах", max: 120 },
+      {
+        key: "about.lead",
+        label: "Текст под заголовком",
+        default:
+          "Ведём карточки бизнеса в Яндекс Картах, 2ГИС и Google: отвечаем на отзывы, помогаем собирать отзывы настоящих клиентов и следим, чтобы карточка была в порядке.",
+        max: 600,
+        long: true,
+      },
+      ...aboutApproach.flatMap((a, i): TextField[] => [
+        { key: `about.approach${i + 1}.title`, label: `Как работаем ${i + 1}: заголовок`, default: a.title, max: 80 },
+        { key: `about.approach${i + 1}.text`, label: `Как работаем ${i + 1}: текст`, default: a.text, max: 300, long: true },
+      ]),
+    ],
+  },
+  {
+    id: "guarantees",
+    title: "Гарантии",
+    fields: [
+      { key: "guarantees.title", label: "Заголовок", default: "Что мы обещаем и чего нет", max: 120 },
+      {
+        key: "guarantees.lead",
+        label: "Текст под заголовком",
+        default:
+          "Рейтинг зависит от ваших гостей и от того, как работает заведение. Мы гарантируем то, что зависит от нас: ответы на отзывы, честные методы и понятные отчёты.",
+        max: 600,
+        long: true,
+      },
+      ...guaranteePromises.flatMap((p, i): TextField[] => [
+        { key: `guarantees.promise${i + 1}.title`, label: `Обещание ${i + 1}: заголовок`, default: p.title, max: 80 },
+        { key: `guarantees.promise${i + 1}.text`, label: `Обещание ${i + 1}: текст`, default: p.text, max: 300, long: true },
+      ]),
+      {
+        key: "guarantees.not",
+        label: "Чего не обещаем: каждый пункт с новой строки",
+        default: guaranteeNotPromised.join("\n"),
+        max: 1000,
+        long: true,
+      },
+      {
+        key: "guarantees.note",
+        label: "Текст под списком",
+        default: "Если вам обещают убрать все плохие отзывы или гарантированный топ, стоит насторожиться.",
+        max: 400,
+        long: true,
+      },
+    ],
+  },
+  {
+    id: "faq",
+    title: "Частые вопросы",
+    fields: [
+      {
+        key: "faq.items",
+        label: "Вопросы: вопрос на первой строке, ответ под ним, между вопросами пустая строка",
+        default: FAQ_TEXT,
+        max: 8000,
+        long: true,
+      },
+    ],
+  },
+  {
+    id: "contacts",
+    title: "Контакты (внизу страницы «О нас»)",
+    fields: [
+      { key: "contacts.title", label: "Заголовок", default: "Как с нами связаться", max: 120 },
+      {
+        key: "contacts.lead",
+        label: "Текст под заголовком",
+        default: "Пишите в Telegram, WhatsApp или на почту. Можно сразу оставить заявку со ссылкой на карточку.",
+        max: 400,
+        long: true,
+      },
+    ],
+  },
+);
+
+export function lines(value: string): string[] {
   return value
     .split("\n")
     .map((line) => line.trim())

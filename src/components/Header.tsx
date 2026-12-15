@@ -6,10 +6,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
-  BadgeCheck,
   ChevronDown,
-  CircleQuestionMark,
-  Info,
   Menu,
   X,
   type LucideIcon,
@@ -20,7 +17,7 @@ import ServiceIcon from "@/components/ServiceIcon";
 import { TELEGRAM_URL } from "@/lib/contacts";
 import { services, type ServiceIconName } from "@/lib/services-data";
 
-type MenuId = "services" | "company";
+type MenuId = "services";
 
 interface MenuItem {
   title: string;
@@ -64,33 +61,6 @@ const menus: Record<MenuId, MegaMenu> = {
       },
     ],
   },
-  company: {
-    title: "Компания",
-    items: [
-      { title: "О нас", desc: "Чем занимаемся и как подходим к работе.", href: "/about", icon: { lucide: Info } },
-      {
-        title: "Гарантии",
-        desc: "Что мы обещаем и чего обещать нельзя.",
-        href: "/guarantees",
-        icon: { lucide: BadgeCheck },
-      },
-      {
-        title: "Частые вопросы",
-        desc: "Про цены, сроки, отчёты и методы работы.",
-        href: "/faq",
-        icon: { lucide: CircleQuestionMark },
-      },
-    ],
-    aside: [
-      {
-        title: "Документы",
-        links: [
-          { name: "Оферта", href: "/offer" },
-          { name: "Политика конфиденциальности", href: "/privacy" },
-        ],
-      },
-    ],
-  },
 };
 
 type NavEntry = { kind: "menu"; id: MenuId; label: string } | { kind: "link"; href: string; label: string };
@@ -98,8 +68,7 @@ type NavEntry = { kind: "menu"; id: MenuId; label: string } | { kind: "link"; hr
 const nav: NavEntry[] = [
   { kind: "menu", id: "services", label: "Услуги" },
   { kind: "link", href: "/prices", label: "Цены" },
-  { kind: "menu", id: "company", label: "Компания" },
-  { kind: "link", href: "/contacts", label: "Контакты" },
+  { kind: "link", href: "/about", label: "О нас" },
 ];
 
 function ItemIcon({ icon }: { icon: MenuItem["icon"] }) {

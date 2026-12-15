@@ -26,6 +26,10 @@ const nextConfig: NextConfig = {
       { source: "/services/yandex-direct", destination: "/services/listings", permanent: true },
       { source: "/services/seo", destination: "/services/listings", permanent: true },
       { source: "/services/audit", destination: "/services/listings", permanent: true },
+      // Guarantees, FAQ and contacts became sections of one page "О нас" (2026-12-15).
+      { source: "/guarantees", destination: "/about#guarantees", permanent: true },
+      { source: "/faq", destination: "/about#faq", permanent: true },
+      { source: "/contacts", destination: "/about#contacts", permanent: true },
     ];
   },
   async headers() {
