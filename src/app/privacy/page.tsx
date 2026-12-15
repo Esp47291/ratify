@@ -50,13 +50,13 @@ export default function PrivacyPage() {
             <h2 className="text-xl font-bold text-zinc-900 mt-8 mb-4">6. Ваши права</h2>
             <p>
               Вы имеете право на доступ, исправление и удаление ваших персональных данных. Для этого обратитесь
-              по адресу: <a href="mailto:gipno262@gmail.com" className="text-teal-700 hover:underline">gipno262@gmail.com</a>
+              по адресу: <a href="mailto:local.seo@mail.ru" className="text-teal-700 hover:underline">local.seo@mail.ru</a>
             </p>
 
             <h2 className="text-xl font-bold text-zinc-900 mt-8 mb-4">7. Контакты</h2>
             <p>
               По вопросам, связанным с обработкой персональных данных, обращайтесь:{" "}
-              <a href="mailto:gipno262@gmail.com" className="text-teal-700 hover:underline">gipno262@gmail.com</a>
+              <a href="mailto:local.seo@mail.ru" className="text-teal-700 hover:underline">local.seo@mail.ru</a>
             </p>
           </div>
         </div>
