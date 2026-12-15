@@ -97,26 +97,26 @@ export const PLATFORM_PRICE_PENDING = "По запросу";
 
 /**
  * Small per-platform cards next to the packages, with a search on the page.
- * The only price from the owner (2026-12-15) is "Ответы на Яндекс Картах" 480 ₽ for
- * one answer; the rest show PLATFORM_PRICE_PENDING until the owner sets them in
- * /admin/products. Platform list: the most visible review and rating platforms in
+ * Prices per answer from the owner (2026-12-15), in this order top to bottom.
+ * The owner can change them in /admin/products; PLATFORM_PRICE_PENDING is for a
+ * platform added later without a price. Platform list: the most visible review and rating platforms in
  * Russia (workspace.ru visibility index, Aug–Nov 2026), plus maps and marketplaces.
  */
 export const offerPlatforms: OfferPlatform[] = [
   { slug: "yandex-answers", title: "Ответы на Яндекс Картах", desc: "Карты", price: "480 ₽ за ответ" },
-  { slug: "2gis-answers", title: "Ответы в 2ГИС", desc: "Карты", price: PLATFORM_PRICE_PENDING },
-  { slug: "google-maps-answers", title: "Ответы на Google Картах", desc: "Карты", price: PLATFORM_PRICE_PENDING },
-  { slug: "otzovik-answers", title: "Ответы на Отзовике", desc: "Отзовик", price: PLATFORM_PRICE_PENDING },
-  { slug: "irecommend-answers", title: "Ответы на IRecommend", desc: "Отзовик", price: PLATFORM_PRICE_PENDING },
-  { slug: "zoon-answers", title: "Ответы на Zoon", desc: "Отзовик", price: PLATFORM_PRICE_PENDING },
-  { slug: "prodoctorov-answers", title: "Ответы на ПроДокторов", desc: "Клиники", price: PLATFORM_PRICE_PENDING },
-  { slug: "avito-answers", title: "Ответы на Авито", desc: "Объявления", price: PLATFORM_PRICE_PENDING },
-  { slug: "yandex-market-answers", title: "Ответы на Яндекс Маркете", desc: "Маркетплейс", price: PLATFORM_PRICE_PENDING },
-  { slug: "ozon-answers", title: "Ответы на Ozon", desc: "Маркетплейс", price: PLATFORM_PRICE_PENDING },
-  { slug: "wildberries-answers", title: "Ответы на Wildberries", desc: "Маркетплейс", price: PLATFORM_PRICE_PENDING },
-  { slug: "banki-answers", title: "Ответы на Banki.ru", desc: "Финансы", price: PLATFORM_PRICE_PENDING },
-  { slug: "dreamjob-answers", title: "Ответы на DreamJob", desc: "Работодатели", price: PLATFORM_PRICE_PENDING },
-  { slug: "hh-answers", title: "Ответы на hh.ru", desc: "Работодатели", price: PLATFORM_PRICE_PENDING },
+  { slug: "2gis-answers", title: "Ответы в 2ГИС", desc: "Карты", price: "250 ₽ за ответ" },
+  { slug: "google-maps-answers", title: "Ответы на Google Картах", desc: "Карты", price: "250 ₽ за ответ" },
+  { slug: "otzovik-answers", title: "Ответы на Отзовике", desc: "Отзовик", price: "780 ₽ за ответ" },
+  { slug: "irecommend-answers", title: "Ответы на IRecommend", desc: "Отзовик", price: "560 ₽ за ответ" },
+  { slug: "zoon-answers", title: "Ответы на Zoon", desc: "Отзовик", price: "850 ₽ за ответ" },
+  { slug: "prodoctorov-answers", title: "Ответы на ПроДокторов", desc: "Клиники", price: "340 ₽ за ответ" },
+  { slug: "avito-answers", title: "Ответы на Авито", desc: "Объявления", price: "180 ₽ за ответ" },
+  { slug: "yandex-market-answers", title: "Ответы на Яндекс Маркете", desc: "Маркетплейс", price: "280 ₽ за ответ" },
+  { slug: "ozon-answers", title: "Ответы на Ozon", desc: "Маркетплейс", price: "245 ₽ за ответ" },
+  { slug: "wildberries-answers", title: "Ответы на Wildberries", desc: "Маркетплейс", price: "230 ₽ за ответ" },
+  { slug: "banki-answers", title: "Ответы на Banki.ru", desc: "Финансы", price: "1200 ₽ за ответ" },
+  { slug: "dreamjob-answers", title: "Ответы на DreamJob", desc: "Работодатели", price: "780 ₽ за ответ" },
+  { slug: "hh-answers", title: "Ответы на hh.ru", desc: "Работодатели", price: "480 ₽ за ответ" },
 ];
 
 /**
