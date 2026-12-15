@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CheckCircle, ChevronDown, Clock, Mail, MessageCircle, X } from "lucide-react";
+import { CheckCircle, ChevronDown, X } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
 import ServiceCta from "@/components/ServiceCta";
 import ServiceIcon from "@/components/ServiceIcon";
 import { aboutApproach, guaranteePromises, parseFaq } from "@/lib/about-data";
-import { EMAIL, EMAIL_MAILTO, HOURS_TEXT, HOURS_TITLE, TELEGRAM_HANDLE, TELEGRAM_URL, WHATSAPP_URL } from "@/lib/contacts";
 import { services } from "@/lib/services-data";
 import { getSiteTexts, lines, withTexts } from "@/lib/site-texts";
 
 export const metadata: Metadata = {
   title: "О нас",
   description:
-    "ratify — репутация бизнеса на картах: кто мы, что гарантируем, ответы на частые вопросы и контакты.",
+    "ratify — репутация бизнеса на картах: кто мы, что гарантируем и ответы на частые вопросы.",
 };
 
 // Texts can change in /admin/texts.
@@ -22,18 +21,11 @@ const sectionNav = [
   { href: "#about", label: "О нас" },
   { href: "#guarantees", label: "Гарантии" },
   { href: "#faq", label: "Частые вопросы" },
-  { href: "#contacts", label: "Контакты" },
 ];
 
 export default async function AboutPage() {
   const t = await getSiteTexts();
   const faq = parseFaq(t["faq.items"]);
-
-  const contactCards = [
-    { icon: MessageCircle, title: "Telegram", value: TELEGRAM_HANDLE, href: TELEGRAM_URL, external: true },
-    { icon: MessageCircle, title: "WhatsApp", value: "Написать в WhatsApp", href: WHATSAPP_URL, external: true },
-    { icon: Mail, title: "Почта", value: EMAIL, href: EMAIL_MAILTO, external: false },
-  ];
 
   return (
     <main className="pt-28 pb-24">
@@ -141,7 +133,7 @@ export default async function AboutPage() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="scroll-mt-28 mb-24">
+        <section id="faq" className="scroll-mt-28 mb-16">
           <AnimatedSection>
             <div className="text-center mb-10">
               <span className="section-label">Вопросы</span>
@@ -162,47 +154,10 @@ export default async function AboutPage() {
           </div>
         </section>
 
-        {/* Contacts */}
-        <section id="contacts" className="scroll-mt-28">
-          <AnimatedSection>
-            <div className="text-center mb-10">
-              <span className="section-label">Контакты</span>
-              <h2 className="text-3xl sm:text-4xl font-bold text-zinc-900 mb-5">{t["contacts.title"]}</h2>
-              <p className="text-zinc-500 max-w-xl mx-auto leading-relaxed whitespace-pre-line">{t["contacts.lead"]}</p>
-            </div>
-          </AnimatedSection>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
-            {contactCards.map(({ icon: Icon, title, value, href, external }) => (
-              <a
-                key={title}
-                href={href}
-                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="card-bg card-bg-hover rounded-xl p-6 flex gap-4"
-              >
-                <div className="w-11 h-11 rounded-xl bg-teal-50 text-[var(--accent)] flex items-center justify-center flex-shrink-0">
-                  <Icon className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-sm text-zinc-500 mb-1">{title}</p>
-                  <p className="font-bold text-zinc-900 break-all">{value}</p>
-                </div>
-              </a>
-            ))}
-          </div>
-
-          <div className="card-bg rounded-xl p-6 mb-10 flex gap-4">
-            <Clock className="w-5 h-5 mt-0.5 flex-shrink-0 text-[var(--accent)]" aria-hidden="true" />
-            <div>
-              <p className="font-semibold text-zinc-900 mb-1">{HOURS_TITLE}</p>
-              <p className="text-sm text-zinc-500 leading-relaxed">{HOURS_TEXT}</p>
-            </div>
-          </div>
-
-          <div className="text-center">
-            <ServiceCta label="Оставить заявку" />
-          </div>
-        </section>
+        <div className="text-center">
+          <p className="text-zinc-500 mb-4">Не нашли ответ? Задайте вопрос.</p>
+          <ServiceCta label="Задать вопрос" />
+        </div>
       </div>
     </main>
   );

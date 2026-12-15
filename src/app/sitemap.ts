@@ -6,6 +6,7 @@ const siteUrl = process.env.SITE_URL ?? "http://localhost:3000";
 const staticRoutes = [
   "/",
   "/about",
+  "/contacts",
   "/offer",
   "/prices",
   "/privacy",

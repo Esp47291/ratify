@@ -69,6 +69,7 @@ const nav: NavEntry[] = [
   { kind: "menu", id: "services", label: "Услуги" },
   { kind: "link", href: "/prices", label: "Цены" },
   { kind: "link", href: "/about", label: "О нас" },
+  { kind: "link", href: "/contacts", label: "Контакты" },
 ];
 
 function ItemIcon({ icon }: { icon: MenuItem["icon"] }) {

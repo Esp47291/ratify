@@ -16,6 +16,7 @@ const columns = [
       { name: "О нас", href: "/about" },
       { name: "Гарантии", href: "/about#guarantees" },
       { name: "Частые вопросы", href: "/about#faq" },
+      { name: "Контакты", href: "/contacts" },
       { name: "Цены", href: "/prices" },
     ],
   },

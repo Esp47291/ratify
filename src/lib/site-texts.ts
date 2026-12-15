@@ -164,7 +164,7 @@ const serviceSections: TextSection[] = services.map((s) => ({
 
 TEXT_SECTIONS.push(...serviceSections);
 
-/** The "О нас" page: about, guarantees, FAQ and contacts, in that order. */
+/** The "О нас" page (about, guarantees, FAQ) and the "Контакты" page. */
 TEXT_SECTIONS.push(
   {
     id: "about",
@@ -233,13 +233,13 @@ TEXT_SECTIONS.push(
   },
   {
     id: "contacts",
-    title: "Контакты (внизу страницы «О нас»)",
+    title: "Страница «Контакты»",
     fields: [
-      { key: "contacts.title", label: "Заголовок", default: "Как с нами связаться", max: 120 },
+      { key: "contacts.title", label: "Заголовок", default: "Свяжитесь с нами", max: 120 },
       {
         key: "contacts.lead",
         label: "Текст под заголовком",
-        default: "Пишите в Telegram, WhatsApp или на почту. Можно сразу оставить заявку со ссылкой на карточку.",
+        default: "Выберите удобный способ: Telegram, WhatsApp или почта.",
         max: 400,
         long: true,
       },
