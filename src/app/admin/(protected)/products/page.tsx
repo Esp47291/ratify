@@ -43,7 +43,7 @@ function ProductFields({ product }: { product?: Product }) {
           required
           maxLength={60}
           defaultValue={product?.price}
-          placeholder="от 9 900 ₽/мес или Индивидуально"
+          placeholder="480 ₽ за ответ, от 9 900 ₽/мес или Индивидуально"
           className={inputClass}
         />
       </label>
@@ -52,13 +52,14 @@ function ProductFields({ product }: { product?: Product }) {
         <textarea name="description" rows={2} maxLength={400} defaultValue={product?.description} className={inputClass} />
       </label>
       <label className="block sm:col-span-2">
-        <span className={labelClass}>Что входит: каждый пункт с новой строки</span>
+        <span className={labelClass}>Что входит, только для пакета: каждый пункт с новой строки</span>
         <textarea name="includes" rows={4} maxLength={1500} defaultValue={product?.includes} className={inputClass} />
       </label>
       <label className="block">
         <span className={labelClass}>Где показывать</span>
         <select name="kind" defaultValue={product?.kind ?? "package"} className={inputClass}>
           <option value="package">Карточка пакета</option>
+          <option value="platform">Мини-карточка площадки</option>
           <option value="extra">Строка под карточками</option>
         </select>
       </label>

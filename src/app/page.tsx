@@ -80,7 +80,9 @@ export default async function HomePage() {
             <p className="lead mb-10 mt-5 max-w-[44ch]">
               Пришлите ссылку на карточку заведения: посмотрим отзывы без ответа и предложим подходящий пакет.
             </p>
-            <RequestForm packages={catalog.packages.map(({ slug, title }) => ({ slug, title }))} />
+            <RequestForm
+              packages={[...catalog.packages, ...catalog.platforms].map(({ slug, title }) => ({ slug, title }))}
+            />
           </div>
 
           <div className="relative isolate flex min-h-[480px] flex-col justify-between overflow-hidden rounded-[28px] p-6 sm:p-10">

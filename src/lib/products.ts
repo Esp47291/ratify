@@ -1,14 +1,22 @@
 import { asc } from "drizzle-orm";
 import { db } from "@/db";
 import { products } from "@/db/schema";
-import { offerExtras, offerPackages, type OfferExtra, type OfferPackage } from "@/lib/offer-data";
+import {
+  offerExtras,
+  offerPackages,
+  offerPlatforms,
+  type OfferExtra,
+  type OfferPackage,
+  type OfferPlatform,
+} from "@/lib/offer-data";
 
 export interface Catalog {
   packages: OfferPackage[];
+  platforms: OfferPlatform[];
   extras: OfferExtra[];
 }
 
-const defaults: Catalog = { packages: offerPackages, extras: offerExtras };
+const defaults: Catalog = { packages: offerPackages, platforms: offerPlatforms, extras: offerExtras };
 
 export function splitLines(value: string): string[] {
   return value
@@ -47,6 +55,9 @@ export async function getCatalog(): Promise<Catalog> {
           price: row.price,
           featured: row.featured === 1,
         })),
+      platforms: shown
+        .filter((row) => row.kind === "platform")
+        .map((row) => ({ slug: row.slug, title: row.title, desc: row.description, price: row.price })),
       extras: shown
         .filter((row) => row.kind === "extra")
         .map((row) => ({ title: row.title, desc: row.description, price: row.price })),

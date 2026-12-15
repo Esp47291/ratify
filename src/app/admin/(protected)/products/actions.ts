@@ -6,7 +6,7 @@ import { eq, ne, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { products } from "@/db/schema";
 import { isAdmin } from "@/lib/auth";
-import { offerExtras, offerPackages } from "@/lib/offer-data";
+import { offerExtras, offerPackages, offerPlatforms } from "@/lib/offer-data";
 
 async function assertAdmin(): Promise<void> {
   if (!(await isAdmin())) {
@@ -20,7 +20,8 @@ function field(formData: FormData, key: string, max: number): string {
 }
 
 function readProduct(formData: FormData) {
-  const kind = field(formData, "kind", 20) === "extra" ? "extra" : "package";
+  const rawKind = field(formData, "kind", 20);
+  const kind = rawKind === "extra" || rawKind === "platform" ? rawKind : "package";
   const order = Number(formData.get("sortOrder"));
   return {
     kind,
@@ -101,13 +102,21 @@ export async function importDefaultProductsAction(): Promise<void> {
       featured: p.featured ? 1 : 0,
       sortOrder: (i + 1) * 10,
     })),
+    ...offerPlatforms.map((x, i) => ({
+      slug: x.slug,
+      kind: "platform",
+      title: x.title,
+      description: x.desc,
+      price: x.price,
+      sortOrder: (offerPackages.length + i + 1) * 10,
+    })),
     ...offerExtras.map((x, i) => ({
       slug: `extra-${i + 1}`,
       kind: "extra",
       title: x.title,
       description: x.desc,
       price: x.price,
-      sortOrder: (offerPackages.length + i + 1) * 10,
+      sortOrder: (offerPackages.length + offerPlatforms.length + i + 1) * 10,
     })),
   ]);
   refresh();

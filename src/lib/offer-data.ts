@@ -86,6 +86,22 @@ export const offerExtras: OfferExtra[] = [
   { title: "Сайт или Telegram-бот", desc: "Для заведений, которые уже работают с нами по репутации", price: "Индивидуально" },
 ];
 
+export interface OfferPlatform {
+  slug: string;
+  title: string;
+  desc: string;
+  price: string;
+}
+
+/**
+ * Small per-platform cards next to the packages. Price given by the owner on
+ * 2026-12-15: "Ответы на Яндекс Картах" 480 ₽ for one answer. The price stays free text
+ * the owner edits in /admin/products.
+ */
+export const offerPlatforms: OfferPlatform[] = [
+  { slug: "yandex-answers", title: "Ответы на Яндекс Картах", desc: "", price: "480 ₽ за ответ" },
+];
+
 /** Value used in the request form when the visitor has not picked a package. */
 export const PACKAGE_UNSURE = "Пока не знаю, нужен разбор карточки";
 
