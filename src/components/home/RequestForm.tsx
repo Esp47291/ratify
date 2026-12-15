@@ -5,18 +5,19 @@ import Link from "next/link";
 import { CircleCheck, LoaderCircle } from "lucide-react";
 import PhoneField from "@/components/PhoneField";
 import { submitLead } from "@/lib/leads-client";
-import { offerPackages, PACKAGE_UNSURE, SELECT_PACKAGE_EVENT } from "@/lib/offer-data";
+import { PACKAGE_UNSURE, SELECT_PACKAGE_EVENT } from "@/lib/offer-data";
 
 const labelClass = "mb-2 block text-[15px] text-[var(--ink)]";
 
 const emptyForm = { name: "", phone: "", companyUrl: "", packageSlug: "", message: "" };
 
-function packageTitle(slug: string): string {
-  return offerPackages.find((p) => p.slug === slug)?.title ?? PACKAGE_UNSURE;
-}
+type PackageOption = { slug: string; title: string };
 
 /** Application form for the main offer: contacts, link to the map card and the package. */
-export default function RequestForm() {
+export default function RequestForm({ packages }: { packages: PackageOption[] }) {
+  const packageTitle = (slug: string): string =>
+    packages.find((p) => p.slug === slug)?.title ?? PACKAGE_UNSURE;
+
   const [form, setForm] = useState(emptyForm);
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
@@ -26,7 +27,7 @@ export default function RequestForm() {
   // Package chosen on a card: from ?package= on load, or from the card button on this page.
   useEffect(() => {
     const pick = (slug: string | null) => {
-      if (!slug || !offerPackages.some((p) => p.slug === slug)) return;
+      if (!slug || !packages.some((p) => p.slug === slug)) return;
       setForm((f) => ({ ...f, packageSlug: slug }));
       setSent(false);
     };
@@ -38,7 +39,7 @@ export default function RequestForm() {
     };
     window.addEventListener(SELECT_PACKAGE_EVENT, onSelect);
     return () => window.removeEventListener(SELECT_PACKAGE_EVENT, onSelect);
-  }, []);
+  }, [packages]);
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -128,7 +129,7 @@ export default function RequestForm() {
           className="input-field"
         >
           <option value="">{PACKAGE_UNSURE}</option>
-          {offerPackages.map((p) => (
+          {packages.map((p) => (
             <option key={p.slug} value={p.slug}>
               {p.title}
             </option>

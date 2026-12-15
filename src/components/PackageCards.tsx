@@ -1,13 +1,13 @@
 import { ArrowRight, Check } from "lucide-react";
 import SelectPackageLink from "@/components/SelectPackageLink";
-import { offerExtras, offerPackages } from "@/lib/offer-data";
+import type { Catalog } from "@/lib/products";
 
 /** Package cards with a button that preselects the package in the request form. */
-export default function PackageCards() {
+export default function PackageCards({ packages, extras }: Catalog) {
   return (
     <div>
-      <ul className="grid gap-3 lg:grid-cols-3">
-        {offerPackages.map((p) => {
+      <ul className={`grid gap-3 ${packages.length >= 3 ? "lg:grid-cols-3" : packages.length === 2 ? "md:grid-cols-2" : ""}`}>
+        {packages.map((p) => {
           const dark = p.featured;
           return (
             <li
@@ -52,8 +52,9 @@ export default function PackageCards() {
         })}
       </ul>
 
+      {extras.length > 0 && (
       <ul className="mt-6 divide-y divide-[var(--border)] border-y border-[var(--border)]">
-        {offerExtras.map((x) => (
+        {extras.map((x) => (
           <li key={x.title} className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-6">
             <span className="shrink-0 font-medium text-[var(--ink)] sm:w-56">{x.title}</span>
             <span className="flex-1 text-[15px] text-[var(--ink-muted)]">{x.desc}</span>
@@ -61,6 +62,7 @@ export default function PackageCards() {
           </li>
         ))}
       </ul>
+      )}
     </div>
   );
 }

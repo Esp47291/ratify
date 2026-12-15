@@ -4,6 +4,9 @@
  *
  * Prices (confirmed by the owner 2026-12-10): "от 9 900 ₽/мес" for the turnkey package,
  * "Индивидуально" for every other package. New numbers only by the owner's word.
+ *
+ * Packages and extras below are the defaults. Once the owner saves products in
+ * /admin/products, the site shows those instead (see `src/lib/products.ts`).
  */
 
 export const OFFER_TITLE = "Репутация на картах под ключ";
@@ -71,8 +74,14 @@ export const offerPackages: OfferPackage[] = [
   },
 ];
 
+export interface OfferExtra {
+  title: string;
+  desc: string;
+  price: string;
+}
+
 /** Smaller lines under the package cards. */
-export const offerExtras: { title: string; desc: string; price: string }[] = [
+export const offerExtras: OfferExtra[] = [
   { title: "Агентствам", desc: "Ответы на отзывы ваших клиентов под вашим брендом", price: "Индивидуально" },
   { title: "Сайт или Telegram-бот", desc: "Для заведений, которые уже работают с нами по репутации", price: "Индивидуально" },
 ];

@@ -3,6 +3,7 @@ import Link from "next/link";
 import AnimatedSection from "@/components/AnimatedSection";
 import PackageCards from "@/components/PackageCards";
 import ServiceIcon from "@/components/ServiceIcon";
+import { getCatalog } from "@/lib/products";
 import { services } from "@/lib/services-data";
 
 export const metadata: Metadata = {
@@ -13,7 +14,11 @@ export const metadata: Metadata = {
 
 const otherServices = services.filter((s) => s.slug !== "reputation");
 
-export default function PricesPage() {
+// Prices come from /admin/products; the page re-reads them at most once a minute.
+export const revalidate = 60;
+
+export default async function PricesPage() {
+  const catalog = await getCatalog();
   return (
     <main className="pt-28 pb-24">
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
@@ -28,7 +33,7 @@ export default function PricesPage() {
           </div>
         </AnimatedSection>
 
-        <PackageCards />
+        <PackageCards {...catalog} />
 
         <h2 className="heading-md mb-6 mt-20">Другие услуги</h2>
         <div className="grid gap-3 sm:grid-cols-3">
