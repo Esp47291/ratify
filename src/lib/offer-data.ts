@@ -93,13 +93,31 @@ export interface OfferPlatform {
   price: string;
 }
 
+/** Shown until the owner sets a price for a platform in /admin/products. */
+export const PLATFORM_PRICE_PENDING = "По запросу";
+
 /**
- * Small per-platform cards next to the packages. Price given by the owner on
- * 2026-12-15: "Ответы на Яндекс Картах" 480 ₽ for one answer. The price stays free text
- * the owner edits in /admin/products.
+ * Small per-platform cards next to the packages, with a search on the page.
+ * The only price from the owner (2026-12-15) is "Ответы на Яндекс Картах" 480 ₽ for
+ * one answer; the rest show PLATFORM_PRICE_PENDING until the owner sets them in
+ * /admin/products. Platform list: the most visible review and rating platforms in
+ * Russia (workspace.ru visibility index, Aug–Nov 2026), plus maps and marketplaces.
  */
 export const offerPlatforms: OfferPlatform[] = [
-  { slug: "yandex-answers", title: "Ответы на Яндекс Картах", desc: "", price: "480 ₽ за ответ" },
+  { slug: "yandex-answers", title: "Ответы на Яндекс Картах", desc: "Карты", price: "480 ₽ за ответ" },
+  { slug: "2gis-answers", title: "Ответы в 2ГИС", desc: "Карты", price: PLATFORM_PRICE_PENDING },
+  { slug: "google-maps-answers", title: "Ответы на Google Картах", desc: "Карты", price: PLATFORM_PRICE_PENDING },
+  { slug: "otzovik-answers", title: "Ответы на Отзовике", desc: "Отзовик", price: PLATFORM_PRICE_PENDING },
+  { slug: "irecommend-answers", title: "Ответы на IRecommend", desc: "Отзовик", price: PLATFORM_PRICE_PENDING },
+  { slug: "zoon-answers", title: "Ответы на Zoon", desc: "Отзовик", price: PLATFORM_PRICE_PENDING },
+  { slug: "prodoctorov-answers", title: "Ответы на ПроДокторов", desc: "Клиники", price: PLATFORM_PRICE_PENDING },
+  { slug: "avito-answers", title: "Ответы на Авито", desc: "Объявления", price: PLATFORM_PRICE_PENDING },
+  { slug: "yandex-market-answers", title: "Ответы на Яндекс Маркете", desc: "Маркетплейс", price: PLATFORM_PRICE_PENDING },
+  { slug: "ozon-answers", title: "Ответы на Ozon", desc: "Маркетплейс", price: PLATFORM_PRICE_PENDING },
+  { slug: "wildberries-answers", title: "Ответы на Wildberries", desc: "Маркетплейс", price: PLATFORM_PRICE_PENDING },
+  { slug: "banki-answers", title: "Ответы на Banki.ru", desc: "Финансы", price: PLATFORM_PRICE_PENDING },
+  { slug: "dreamjob-answers", title: "Ответы на DreamJob", desc: "Работодатели", price: PLATFORM_PRICE_PENDING },
+  { slug: "hh-answers", title: "Ответы на hh.ru", desc: "Работодатели", price: PLATFORM_PRICE_PENDING },
 ];
 
 /** Value used in the request form when the visitor has not picked a package. */

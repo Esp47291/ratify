@@ -1,4 +1,5 @@
 import { ArrowRight, Check } from "lucide-react";
+import PlatformCards from "@/components/PlatformCards";
 import SelectPackageLink from "@/components/SelectPackageLink";
 import type { Catalog } from "@/lib/products";
 
@@ -52,26 +53,7 @@ export default function PackageCards({ packages, platforms, extras }: Catalog) {
         })}
       </ul>
 
-      {platforms.length > 0 && (
-        <div className="mt-10">
-          <h3 className="text-lg font-medium text-[var(--ink)]">Отдельно по площадкам</h3>
-          <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {platforms.map((x) => (
-              <li key={x.slug} className="card-bg flex flex-col p-5">
-                <span className="font-medium leading-snug text-[var(--ink)]">{x.title}</span>
-                {x.desc && <span className="mt-1.5 text-sm leading-snug text-[var(--ink-muted)]">{x.desc}</span>}
-                <span className="mt-4 whitespace-nowrap text-[1.375rem] font-medium leading-none tracking-[-0.02em] text-[var(--ink)]">
-                  {x.price}
-                </span>
-                <SelectPackageLink slug={x.slug} className="mt-4 inline-flex items-center gap-1.5 text-sm text-[var(--ink-muted)] hover:text-[var(--ink)]">
-                  Оставить заявку
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </SelectPackageLink>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      {platforms.length > 0 && <PlatformCards platforms={platforms} />}
 
       {extras.length > 0 && (
       <ul className="mt-6 divide-y divide-[var(--border)] border-y border-[var(--border)]">
