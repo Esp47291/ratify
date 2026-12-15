@@ -4,6 +4,7 @@ import Landscape from "@/components/Landscape";
 import PackageCards from "@/components/PackageCards";
 import PlatformCards from "@/components/PlatformCards";
 import RequestForm from "@/components/home/RequestForm";
+import Waves from "@/components/Waves";
 import { EMAIL, EMAIL_MAILTO, PHONE_DISPLAY, PHONE_TEL, TELEGRAM_HANDLE, TELEGRAM_URL } from "@/lib/contacts";
 import { getCatalog } from "@/lib/products";
 import { getSiteTexts } from "@/lib/site-texts";
@@ -47,7 +48,8 @@ export default async function HomePage() {
       </section>
 
       {/* WHAT WE DO: per-platform services, prices from /admin/products */}
-      <section id="services" className="scroll-mt-24 bg-white py-24 sm:py-32">
+      <section id="services" className="relative isolate scroll-mt-24 overflow-hidden py-24 sm:py-32">
+        <Waves id="services" variant="pink" className="absolute inset-0 -z-10" />
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
           <div className="mb-8 max-w-2xl">
             <span className="section-label">{t["services.label"]}</span>
@@ -64,7 +66,8 @@ export default async function HomePage() {
       </section>
 
       {/* PROCESS */}
-      <section className="bg-white pb-24 sm:pb-32">
+      <section className="relative isolate overflow-hidden py-24 sm:py-32">
+        <Waves id="process" variant="green" className="absolute inset-0 -z-10" />
         <div className="mx-auto grid max-w-[1240px] gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
           <div>
             <span className="section-label">{t["process.label"]}</span>
@@ -85,9 +88,10 @@ export default async function HomePage() {
 
       {/* PACKAGES */}
       {(catalog.packages.length > 0 || catalog.extras.length > 0) && (
-        <section id="packages" className="scroll-mt-24 bg-white pb-24 sm:pb-32">
+        <section id="packages" className="relative isolate scroll-mt-24 overflow-hidden py-24 sm:py-32">
+          <Waves id="packages" variant="mix" className="absolute inset-0 -z-10" />
           <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-            <div className="mb-12 max-w-2xl">
+            <div className="mb-8 max-w-2xl">
               <span className="section-label">{t["packages.label"]}</span>
               <h2 className="heading-lg">{t["packages.title"]}</h2>
               <p className="lead mt-5 max-w-[52ch] whitespace-pre-line">{t["packages.lead"]}</p>
@@ -98,7 +102,8 @@ export default async function HomePage() {
       )}
 
       {/* CONTACT */}
-      <section id="request" className="scroll-mt-24 bg-white py-24 sm:py-32">
+      <section id="request" className="relative isolate scroll-mt-24 overflow-hidden py-24 sm:py-32">
+        <Waves id="request" variant="pink" className="absolute inset-0 -z-10" />
         <div className="mx-auto grid max-w-[1240px] gap-6 px-5 sm:px-8 lg:grid-cols-2 lg:gap-10">
           <div className="lg:py-6 lg:pr-8">
             <h2 className="heading-lg">{t["request.title"]}</h2>
