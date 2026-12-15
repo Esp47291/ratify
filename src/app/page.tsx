@@ -28,9 +28,12 @@ export default async function HomePage() {
           <p className="lead rise mx-auto mt-6 max-w-[56ch]" style={delay(90)}>
             Разбираемся с негативными отзывами.
           </p>
-          <div className="rise mt-9 flex justify-center" style={delay(180)}>
-            <a href="#services" className="btn-primary min-w-[200px]">
-              Что мы делаем
+          <div className="rise mt-9 flex flex-col justify-center gap-3 sm:flex-row" style={delay(180)}>
+            <a href="#request" className="btn-primary sm:min-w-[200px]">
+              Оставить заявку
+            </a>
+            <a href="#services" className="btn-secondary sm:min-w-[200px]">
+              Услуги и цены
             </a>
           </div>
         </div>
@@ -43,7 +46,7 @@ export default async function HomePage() {
             <span className="section-label">Услуги</span>
             <h2 className="heading-lg">Что мы делаем</h2>
             <p className="lead mt-5 max-w-[52ch]">
-              Точную стоимость называем после разбора карточки: она зависит от числа точек и потока отзывов.
+              Цену пакета называем после разбора карточки: она зависит от числа точек и потока отзывов.
             </p>
           </div>
           <PackageCards {...catalog} />
@@ -57,7 +60,7 @@ export default async function HomePage() {
             <span className="section-label">Как мы работаем</span>
             <h2 className="heading-lg max-w-[14ch]">Как мы это делаем</h2>
             <p className="lead mt-5 max-w-[40ch]">
-              Сначала смотрим вашу карточку, потом называем стоимость. Никаких работ без согласованного плана.
+              Работаем только с отзывами настоящих гостей: не пишем и не покупаем отзывы.
             </p>
           </div>
           <ol className="grid gap-x-10 sm:grid-cols-2">
@@ -88,7 +91,7 @@ export default async function HomePage() {
           <div className="relative isolate flex min-h-[480px] flex-col justify-between overflow-hidden rounded-[28px] p-6 sm:p-10">
             <Landscape id="contact" variant="dawn" className="absolute inset-0 -z-10 h-full w-full" />
             <p className="max-w-[18ch] text-[clamp(1.75rem,3.2vw,2.5rem)] font-medium leading-[1.12] tracking-[-0.03em] text-[var(--ink)]">
-              Сначала посмотрим карточку, потом назовём стоимость.
+              Удобнее написать сразу? Мы на связи.
             </p>
             <ul className="mt-10 space-y-2">
               {[

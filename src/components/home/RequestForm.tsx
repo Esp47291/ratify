@@ -129,7 +129,7 @@ export default function RequestForm({ packages }: { packages: PackageOption[] })
       </div>
       <div>
         <label htmlFor="request-card" className={labelClass}>
-          Ссылка на карточку в Яндекс Картах или 2ГИС
+          Ссылка на карточку или страницу на площадке
         </label>
         <input
           id="request-card"

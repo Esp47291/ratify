@@ -9,7 +9,7 @@ import { services } from "@/lib/services-data";
 export const metadata: Metadata = {
   title: "Цены",
   description:
-    "Репутация на картах под ключ — от 9 900 ₽/мес. Ответы на отзывы, сеть заведений и другие услуги считаем индивидуально.",
+    "Цены на пакеты «Репутация на картах» и на ответы на отзывы на отдельных площадках: Яндекс Карты, 2ГИС, Авито, маркетплейсы и другие.",
 };
 
 const otherServices = services.filter((s) => s.slug !== "reputation");

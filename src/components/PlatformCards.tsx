@@ -7,6 +7,7 @@ import {
   CUSTOM_PLATFORM_PRICE,
   CUSTOM_PLATFORM_SLUG,
   CUSTOM_PLATFORM_TITLE,
+  PLATFORM_PRICE_PENDING,
   type OfferPlatform,
 } from "@/lib/offer-data";
 
@@ -16,20 +17,60 @@ function normalize(value: string): string {
 }
 
 /**
- * Small per-platform price cards with a search field.
- * The data-* attributes let the static preview filter the cards without React.
+ * People type platform names the way they say them: "гугл", "вб", "озон".
+ * If the left part is in a platform's name, the right part finds it too.
+ * Works for platforms added in /admin as well, as long as the name contains the left part.
+ */
+const SEARCH_ALIASES: [string, string][] = [
+  ["google", "гугл гугол"],
+  ["яндекс", "yandex"],
+  ["2гис", "2gis дубльгис дубль гис"],
+  ["ozon", "озон"],
+  ["wildberries", "вайлдберриз валдберис вб wb"],
+  ["zoon", "зун"],
+  ["irecommend", "айрекоменд ирекоменд"],
+  ["отзовик", "otzovik"],
+  ["авито", "avito"],
+  ["hh.ru", "hh хх хедхантер headhunter"],
+  ["banki.ru", "банки"],
+  ["dreamjob", "дримджоб"],
+  ["продокторов", "prodoctorov"],
+];
+
+function searchText(p: { title: string; desc: string }): string {
+  const base = normalize(`${p.title} ${p.desc}`);
+  const extra = SEARCH_ALIASES.filter(([key]) => base.includes(key)).map(([, alias]) => alias);
+  return [base, ...extra].join(" ");
+}
+
+const rowClass =
+  "group flex h-full items-center gap-4 rounded-xl border px-4 py-3 transition-colors hover:border-[var(--ink)]";
+
+/**
+ * Per-platform prices as a compact list with a search field.
+ * Platforms with a price come first; the last row is always "Своя площадка".
+ * The data-* attributes let the static preview filter the list without React.
  */
 export default function PlatformCards({ platforms }: { platforms: OfferPlatform[] }) {
   const [query, setQuery] = useState("");
   const q = normalize(query);
-  const shown = q
-    ? platforms.filter((p) => normalize(`${p.title} ${p.desc}`).includes(q))
-    : platforms;
+  const typed = query.trim();
+
+  // Stable sort: priced platforms first, the admin's order otherwise.
+  const ordered = [...platforms].sort(
+    (a, b) => Number(a.price === PLATFORM_PRICE_PENDING) - Number(b.price === PLATFORM_PRICE_PENDING),
+  );
+  const shown = q ? ordered.filter((p) => searchText(p).includes(q)) : ordered;
 
   return (
-    <div className="mt-10" data-platforms="">
+    <div className="mt-14" data-platforms="">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <h3 className="text-lg font-medium text-[var(--ink)]">Отдельно по площадкам</h3>
+        <div>
+          <h3 className="text-lg font-medium text-[var(--ink)]">Ответы на отдельных площадках</h3>
+          <p className="mt-1 text-[15px] text-[var(--ink-muted)]">
+            Если пакет не нужен: отвечаем только там, где вам важно.
+          </p>
+        </div>
         <label className="relative block w-full sm:max-w-xs">
           <span className="sr-only">Найти площадку</span>
           <Search
@@ -40,61 +81,61 @@ export default function PlatformCards({ platforms }: { platforms: OfferPlatform[
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Найти площадку: 2ГИС, Авито…"
+            placeholder="Найти: 2ГИС, Авито, Озон…"
             className="input-field pl-9"
             data-platform-search=""
           />
         </label>
       </div>
 
-      <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {shown.map((x) => (
-          <li
-            key={x.slug}
-            className="card-bg flex flex-col p-5"
-            data-platform={normalize(`${x.title} ${x.desc}`)}
-          >
-            <span className="font-medium leading-snug text-[var(--ink)]">{x.title}</span>
-            {x.desc && <span className="mt-1 text-sm text-[var(--ink-subtle)]">{x.desc}</span>}
-            <span className="mt-4 whitespace-nowrap text-[1.375rem] font-medium leading-none tracking-[-0.02em] text-[var(--ink)]">
-              {x.price}
-            </span>
-            <SelectPackageLink
-              slug={x.slug}
-              className="mt-4 inline-flex items-center gap-1.5 text-sm text-[var(--ink-muted)] hover:text-[var(--ink)]"
-            >
-              Оставить заявку
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </SelectPackageLink>
-          </li>
-        ))}
-        <li
-          className="flex flex-col rounded-[var(--round-lg)] border border-dashed border-[var(--border-strong)] p-5"
-          data-platform-custom=""
-        >
-          <span className="font-medium leading-snug text-[var(--ink)]">{CUSTOM_PLATFORM_TITLE}</span>
-          <span className="mt-1 text-sm text-[var(--ink-subtle)]" data-platform-custom-name="">
-            {query.trim() ? `«${query.trim()}»` : "Нет в списке? Укажите в заявке"}
-          </span>
-          <span className="mt-4 whitespace-nowrap text-[1.375rem] font-medium leading-none tracking-[-0.02em] text-[var(--ink)]">
-            {CUSTOM_PLATFORM_PRICE}
-          </span>
+      <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+        {shown.map((x) => {
+          const pending = x.price === PLATFORM_PRICE_PENDING;
+          return (
+            <li key={x.slug} data-platform={searchText(x)}>
+              <SelectPackageLink slug={x.slug} className={`${rowClass} border-[var(--border)] bg-white`}>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-medium leading-snug text-[var(--ink)]">{x.title}</span>
+                  {x.desc && <span className="block text-sm text-[var(--ink-subtle)]">{x.desc}</span>}
+                </span>
+                <span
+                  className={`shrink-0 whitespace-nowrap text-right ${
+                    pending ? "text-sm text-[var(--ink-subtle)]" : "font-medium text-[var(--ink)]"
+                  }`}
+                >
+                  {x.price}
+                </span>
+                <ArrowRight
+                  className="h-4 w-4 shrink-0 text-[var(--ink-subtle)] transition-colors group-hover:text-[var(--ink)]"
+                  aria-hidden="true"
+                />
+                <span className="sr-only">: оставить заявку</span>
+              </SelectPackageLink>
+            </li>
+          );
+        })}
+        <li data-platform-custom="">
           <SelectPackageLink
             slug={CUSTOM_PLATFORM_SLUG}
-            platform={query.trim() || undefined}
-            className="mt-4 inline-flex items-center gap-1.5 text-sm text-[var(--ink-muted)] hover:text-[var(--ink)]"
+            platform={typed || undefined}
+            className={`${rowClass} border-dashed border-[var(--border-strong)]`}
           >
-            Узнать, сможем ли
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="min-w-0 flex-1">
+              <span className="block font-medium leading-snug text-[var(--ink)]">{CUSTOM_PLATFORM_TITLE}</span>
+              <span className="block truncate text-sm text-[var(--ink-subtle)]" data-platform-custom-name="">
+                {typed ? `«${typed}»: узнать, сможем ли` : "Нет в списке? Спросите, сможем ли"}
+              </span>
+            </span>
+            <span className="shrink-0 whitespace-nowrap text-right text-sm text-[var(--ink-subtle)]">
+              {CUSTOM_PLATFORM_PRICE}
+            </span>
+            <ArrowRight
+              className="h-4 w-4 shrink-0 text-[var(--ink-subtle)] transition-colors group-hover:text-[var(--ink)]"
+              aria-hidden="true"
+            />
           </SelectPackageLink>
         </li>
       </ul>
-
-      {q && shown.length === 0 && (
-        <p className="mt-3 text-sm text-[var(--ink-muted)]">
-          Такой площадки нет в списке. Оставьте заявку на свою площадку, и мы ответим, сможем ли с ней работать.
-        </p>
-      )}
     </div>
   );
 }
