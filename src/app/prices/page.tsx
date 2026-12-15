@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
+import PageHero from "@/components/PageHero";
 import PackageCards from "@/components/PackageCards";
 import PlatformCards from "@/components/PlatformCards";
 import ServiceIcon from "@/components/ServiceIcon";
@@ -26,16 +27,13 @@ export default async function PricesPage() {
   return (
     <main className="pt-28 pb-24">
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-        <AnimatedSection>
-          <div className="mb-12 max-w-2xl">
-            <span className="section-label">Цены</span>
-            <h1 className="heading-lg">Сколько это стоит</h1>
-            <p className="lead mt-5">
-              Там, где цену можно назвать заранее, мы её называем. Остальное считаем после разбора карточки или
-              короткого брифа.
-            </p>
-          </div>
-        </AnimatedSection>
+        <PageHero
+          id="prices"
+          variant="sage"
+          label="Цены"
+          title="Сколько это стоит"
+          lead="Там, где цену можно назвать заранее, мы её называем. Остальное считаем после разбора карточки или короткого брифа."
+        />
 
         <h2 className="heading-md mb-6">Ответы на отдельных площадках</h2>
         <PlatformCards

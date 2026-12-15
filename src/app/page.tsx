@@ -140,16 +140,17 @@ export default async function HomePage() {
             />
           </div>
 
-          <div className="relative isolate flex min-h-[480px] flex-col justify-between overflow-hidden rounded-[28px] p-6 sm:p-10">
+          <div className="relative isolate flex min-h-[480px] flex-col overflow-hidden rounded-[28px] p-6 sm:p-10">
             <Landscape id="contact" variant="dawn" className="absolute inset-0 -z-10 h-full w-full" />
             <p className="max-w-[18ch] text-[clamp(1.75rem,3.2vw,2.5rem)] font-medium leading-[1.12] tracking-[-0.03em] text-[var(--ink)]">
               {t["request.panel"]}
             </p>
-            <ul className="mt-10 space-y-2">
+            <p className="mt-4 max-w-[34ch] text-[15px] leading-relaxed text-[var(--ink-muted)]">{t["request.panelNote"]}</p>
+            <ul className="mt-auto space-y-2 pt-10">
               {[
-                { icon: Mail, label: EMAIL, href: EMAIL_MAILTO, external: false },
-                { icon: MessageCircle, label: TELEGRAM_HANDLE, href: TELEGRAM_URL, external: true },
-              ].map(({ icon: Icon, label, href, external }) => (
+                { icon: Mail, name: "Почта", label: EMAIL, href: EMAIL_MAILTO, external: false },
+                { icon: MessageCircle, name: "Telegram", label: TELEGRAM_HANDLE, href: TELEGRAM_URL, external: true },
+              ].map(({ icon: Icon, name, label, href, external }) => (
                 <li key={href}>
                   <a
                     href={href}
@@ -157,7 +158,10 @@ export default async function HomePage() {
                     className="flex items-center gap-3 rounded-xl border border-white/70 bg-white/60 px-4 py-3 text-[15px] text-[var(--ink)] backdrop-blur-md transition-colors hover:bg-white/85"
                   >
                     <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span className="min-w-0 truncate">{label}</span>
+                    <span className="flex min-w-0 flex-col">
+                      <span className="text-xs text-[var(--ink-muted)]">{name}</span>
+                      <span className="truncate">{label}</span>
+                    </span>
                     {external && <ArrowUpRight className="ml-auto h-4 w-4 opacity-50" aria-hidden="true" />}
                   </a>
                 </li>

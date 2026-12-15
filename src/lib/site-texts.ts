@@ -129,6 +129,12 @@ export const TEXT_SECTIONS: TextSection[] = [
         long: true,
       },
       { key: "request.panel", label: "Крупный текст над контактами", default: "Удобнее написать сразу? Мы на связи.", max: 120 },
+      {
+        key: "request.panelNote",
+        label: "Текст под ним",
+        default: "Напишите на почту или в Telegram: посмотрим ваши отзывы и подскажем, с чего начать.",
+        max: 200,
+      },
     ],
   },
 ];

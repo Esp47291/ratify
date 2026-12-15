@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Mail, MessageCircle, Send, CheckCircle, Loader2, Clock } from "lucide-react";
+import PageHero from "@/components/PageHero";
 import AnimatedSection from "@/components/AnimatedSection";
 import {
   EMAIL,
@@ -55,13 +56,7 @@ export default function ContactsView({ title, lead }: ContactsViewProps) {
   return (
     <main className="pt-28 pb-24">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AnimatedSection>
-          <div className="text-center mb-16">
-            <span className="section-label">Контакты</span>
-            <h1 className="text-4xl sm:text-5xl font-bold text-zinc-900 mb-5">{title}</h1>
-            <p className="text-zinc-500 max-w-xl mx-auto whitespace-pre-line">{lead}</p>
-          </div>
-        </AnimatedSection>
+        <PageHero id="contacts" variant="dawn" label="Контакты" title={title} lead={lead} align="center" />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           <AnimatedSection direction="left">

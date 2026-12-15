@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle, ChevronDown, X } from "lucide-react";
+import PageHero from "@/components/PageHero";
 import AnimatedSection from "@/components/AnimatedSection";
 import ServiceCta from "@/components/ServiceCta";
 import ServiceIcon from "@/components/ServiceIcon";
@@ -32,27 +33,19 @@ export default async function AboutPage() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* About */}
         <section id="about" className="scroll-mt-28">
-          <AnimatedSection>
-            <div className="text-center mb-8">
-              <span className="section-label">О нас</span>
-              <h1 className="text-4xl sm:text-5xl font-bold text-zinc-900 mb-6">{t["about.title"]}</h1>
-              <p className="text-zinc-500 max-w-2xl mx-auto text-lg leading-relaxed whitespace-pre-line">
-                {t["about.lead"]}
-              </p>
-            </div>
-          </AnimatedSection>
-
-          <nav aria-label="Разделы страницы" className="mb-16 flex flex-wrap justify-center gap-2">
-            {sectionNav.map((s) => (
-              <a
-                key={s.href}
-                href={s.href}
-                className="rounded-full border border-zinc-200 px-4 py-2 text-sm text-[var(--ink)] transition-colors hover:bg-[var(--surface-muted)]"
-              >
-                {s.label}
-              </a>
-            ))}
-          </nav>
+          <PageHero id="about" variant="meadow" label="О нас" title={t["about.title"]} lead={t["about.lead"]} align="center">
+            <nav aria-label="Разделы страницы" className="mt-8 flex flex-wrap justify-center gap-2">
+              {sectionNav.map((s) => (
+                <a
+                  key={s.href}
+                  href={s.href}
+                  className="rounded-full border border-white/80 bg-white/70 px-4 py-2 text-sm text-[var(--ink)] backdrop-blur-md transition-colors hover:bg-white"
+                >
+                  {s.label}
+                </a>
+              ))}
+            </nav>
+          </PageHero>
 
           <AnimatedSection>
             <h2 className="text-2xl font-bold text-zinc-900 mb-6">Чем занимаемся</h2>
