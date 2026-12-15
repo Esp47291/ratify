@@ -43,5 +43,8 @@ export async function saveTextsAction(formData: FormData): Promise<void> {
   }
 
   revalidatePath("/");
+  revalidatePath("/prices");
+  revalidatePath("/about");
+  revalidatePath("/services/[slug]", "page");
   revalidatePath("/admin/texts");
 }

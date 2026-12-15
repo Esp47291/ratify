@@ -60,7 +60,7 @@ export default function ContactsPage() {
               Свяжитесь с <span className="gradient-text">нами</span>
             </h1>
             <p className="text-zinc-500 max-w-xl mx-auto">
-              Работаем круглосуточно. Ответим в мессенджере в любое время суток — день и ночь.
+              Выберите удобный способ: Telegram, телефон или почта.
             </p>
           </div>
         </AnimatedSection>

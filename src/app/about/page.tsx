@@ -4,6 +4,7 @@ import AnimatedSection from "@/components/AnimatedSection";
 import ServiceCta from "@/components/ServiceCta";
 import ServiceIcon from "@/components/ServiceIcon";
 import { services } from "@/lib/services-data";
+import { getSiteTexts, withTexts } from "@/lib/site-texts";
 
 export const metadata: Metadata = {
   title: "О нас",
@@ -12,20 +13,24 @@ export const metadata: Metadata = {
 
 const approach = [
   {
-    title: "Сначала разбираемся",
-    text: "Прежде чем что-то запускать, изучаем продукт, сайт и текущую рекламу, чтобы не тратить бюджет впустую.",
+    title: "Сначала смотрим карточку",
+    text: "Прежде чем назвать цену, смотрим отзывы без ответа, рейтинг и данные заведения на картах.",
   },
   {
-    title: "Работаем с цифрами",
-    text: "Решения принимаем по данным: расходам, заявкам, позициям и трафику, а не по ощущениям.",
+    title: "Только настоящие отзывы",
+    text: "Отвечаем на отзывы и помогаем собирать новые от настоящих гостей. Не пишем и не покупаем отзывы.",
   },
   {
-    title: "Говорим как есть",
-    text: "Если сайт мешает продажам или ниша сложная, скажем об этом сразу и предложим, что менять.",
+    title: "Показываем, что сделано",
+    text: "Раз в неделю присылаем отчёт: сколько пришло отзывов, что мы ответили и на что жалуются гости.",
   },
 ];
 
-export default function AboutPage() {
+// Service texts can change in /admin/texts.
+export const revalidate = 60;
+
+export default async function AboutPage() {
+  const t = await getSiteTexts();
   return (
     <main className="pt-28 pb-24">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -46,7 +51,7 @@ export default function AboutPage() {
           <h2 className="text-2xl font-bold text-zinc-900 mb-6">Чем занимаемся</h2>
         </AnimatedSection>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-16">
-          {services.map((s, i) => (
+          {services.map((base) => withTexts(base, t)).map((s, i) => (
             <AnimatedSection key={s.slug} delay={i * 80}>
               <Link href={`/services/${s.slug}`} className="card-bg card-bg-hover rounded-xl p-6 flex gap-4 h-full">
                 <div className="w-11 h-11 rounded-xl bg-teal-50 text-[var(--accent)] flex items-center justify-center flex-shrink-0">

@@ -5,7 +5,7 @@ import PackageCards from "@/components/PackageCards";
 import PlatformCards from "@/components/PlatformCards";
 import ServiceIcon from "@/components/ServiceIcon";
 import { getCatalog } from "@/lib/products";
-import { getSiteTexts } from "@/lib/site-texts";
+import { getSiteTexts, withTexts } from "@/lib/site-texts";
 import { services } from "@/lib/services-data";
 
 export const metadata: Metadata = {
@@ -14,13 +14,13 @@ export const metadata: Metadata = {
     "Цены на пакеты «Репутация на картах» и на ответы на отзывы на отдельных площадках: Яндекс Карты, 2ГИС, Авито, маркетплейсы и другие.",
 };
 
-const otherServices = services.filter((s) => s.slug !== "reputation");
 
 // Prices come from /admin/products; the page re-reads them at most once a minute.
 export const revalidate = 60;
 
 export default async function PricesPage() {
   const [catalog, t] = await Promise.all([getCatalog(), getSiteTexts()]);
+  const otherServices = services.filter((s) => s.slug !== "reputation").map((s) => withTexts(s, t));
   return (
     <main className="pt-28 pb-24">
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">

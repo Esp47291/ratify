@@ -6,6 +6,10 @@ import AnimatedSection from "@/components/AnimatedSection";
 import ServiceCta from "@/components/ServiceCta";
 import ServiceIcon from "@/components/ServiceIcon";
 import { getService, services } from "@/lib/services-data";
+import { getSiteTexts, withTexts } from "@/lib/site-texts";
+
+// Texts and price can change in /admin/texts.
+export const revalidate = 60;
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -15,8 +19,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const service = getService(slug);
-  if (!service) return {};
+  const base = getService(slug);
+  if (!base) return {};
+  const service = withTexts(base, await getSiteTexts());
   return {
     title: service.title,
     description: service.intro,
@@ -26,8 +31,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ServicePage({ params }: PageProps) {
   const { slug } = await params;
-  const service = getService(slug);
-  if (!service) return notFound();
+  const base = getService(slug);
+  if (!base) return notFound();
+  const service = withTexts(base, await getSiteTexts());
 
   return (
     <main className="pt-28 pb-24">

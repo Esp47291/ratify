@@ -8,7 +8,7 @@ import Waves from "@/components/Waves";
 import { EMAIL, EMAIL_MAILTO, PHONE_DISPLAY, PHONE_TEL, TELEGRAM_HANDLE, TELEGRAM_URL } from "@/lib/contacts";
 import { getCatalog } from "@/lib/products";
 import { services } from "@/lib/services-data";
-import { getSiteTexts } from "@/lib/site-texts";
+import { getSiteTexts, withTexts } from "@/lib/site-texts";
 
 
 // Prices come from /admin/products, texts from /admin/texts; the page re-reads them at most once a minute.
@@ -62,7 +62,7 @@ export default async function HomePage() {
                 </span>
               </a>
             </li>
-            {services.map((s) => (
+            {services.map((base) => withTexts(base, t)).map((s) => (
               <li key={s.slug}>
                 <Link href={`/services/${s.slug}`} className={tileClass}>
                   <span className="font-medium text-[var(--ink)]">{s.title}</span>

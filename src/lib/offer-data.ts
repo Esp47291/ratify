@@ -83,7 +83,6 @@ export interface OfferExtra {
 /** Smaller lines under the package cards. */
 export const offerExtras: OfferExtra[] = [
   { title: "Агентствам", desc: "Ответы на отзывы ваших клиентов под вашим брендом", price: "Индивидуально" },
-  { title: "Сайт или Telegram-бот", desc: "Для заведений, которые уже работают с нами по репутации", price: "Индивидуально" },
 ];
 
 export interface OfferPlatform {

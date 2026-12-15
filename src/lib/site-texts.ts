@@ -1,7 +1,7 @@
 import { db } from "@/db";
 import { siteTexts } from "@/db/schema";
 import { CUSTOM_PLATFORM_PRICE, OFFER_TITLE } from "@/lib/offer-data";
-import { processSteps } from "@/lib/services-data";
+import { processSteps, services, type Service } from "@/lib/services-data";
 
 /**
  * Texts of the home page sections that the owner edits in /admin/texts.
@@ -131,6 +131,58 @@ export const TEXT_SECTIONS: TextSection[] = [
     ],
   },
 ];
+
+/**
+ * Service pages (/services/...): text and price. The name stays in code, because the
+ * menu and footer show it too and would otherwise disagree with the page.
+ */
+const serviceSections: TextSection[] = services.map((s) => ({
+  id: `service-${s.slug}`,
+  title: `Услуга «${s.title}»`,
+  fields: [
+    { key: `service.${s.slug}.price`, label: "Цена", default: s.price, max: 60 },
+    { key: `service.${s.slug}.short`, label: "Коротко: в карточке на главной и в ценах", default: s.short, max: 200, long: true },
+    { key: `service.${s.slug}.intro`, label: "Текст вверху страницы услуги", default: s.intro, max: 600, long: true },
+    {
+      key: `service.${s.slug}.includes`,
+      label: "Что входит: каждый пункт с новой строки",
+      default: s.includes.join("\n"),
+      max: 1500,
+      long: true,
+    },
+    {
+      key: `service.${s.slug}.forWho`,
+      label: "Кому подойдёт: каждый пункт с новой строки",
+      default: s.forWho.join("\n"),
+      max: 1000,
+      long: true,
+    },
+    { key: `service.${s.slug}.note`, label: "Примечание внизу", default: s.note ?? "", max: 400, long: true },
+  ],
+}));
+
+TEXT_SECTIONS.push(...serviceSections);
+
+function lines(value: string): string[] {
+  return value
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
+/** A service with the owner's texts and price from /admin/texts. */
+export function withTexts(s: Service, t: SiteTexts): Service {
+  const k = (field: string) => t[`service.${s.slug}.${field}`];
+  return {
+    ...s,
+    price: k("price") ?? s.price,
+    short: k("short") ?? s.short,
+    intro: k("intro") ?? s.intro,
+    includes: k("includes") !== undefined ? lines(k("includes")) : s.includes,
+    forWho: k("forWho") !== undefined ? lines(k("forWho")) : s.forWho,
+    note: k("note") || undefined,
+  };
+}
 
 export const TEXT_FIELDS: Map<string, TextField> = new Map(
   TEXT_SECTIONS.flatMap((s) => s.fields).map((f) => [f.key, f]),
