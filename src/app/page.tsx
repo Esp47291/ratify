@@ -49,8 +49,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1240px] px-5 text-center sm:px-8">
           <h1 className="heading-xl rise mx-auto max-w-[16ch]">{OFFER_TITLE}</h1>
           <p className="lead rise mx-auto mt-6 max-w-[56ch]" style={delay(90)}>
-            Отвечаем на отзывы в Яндекс Картах и 2ГИС, собираем отзывы настоящих гостей через QR-бота и сразу сообщаем
-            вам о негативе в Telegram. Раз в месяц присылаем отчёт.
+            Разбираемся с негативными отзывами.
           </p>
           <div className="rise mt-9 flex flex-col justify-center gap-3 sm:flex-row" style={delay(180)}>
             <a href="#request" className="btn-primary min-w-[200px]">
