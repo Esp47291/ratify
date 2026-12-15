@@ -532,3 +532,117 @@
     }
   }
 }
+
+/* ---------- Hero review demo (src/components/review-demo) ---------- */
+.review-demo .demo-status {
+  background: #fbecea;
+  color: #a8463b;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+.review-demo .demo-status[data-all="true"] {
+  background: #e6f1de;
+  color: #3d6a28;
+}
+.review-demo .demo-status-done,
+.review-demo .demo-status[data-all="true"] .demo-status-open {
+  display: none;
+}
+.review-demo .demo-status[data-all="true"] .demo-status-done {
+  display: inline;
+}
+.review-demo .demo-slide:not([hidden]) {
+  animation: fadeIn 0.35s ease both;
+}
+.review-demo .demo-thinking {
+  display: none;
+}
+.review-demo .demo-slide[data-state="thinking"] .demo-thinking {
+  display: flex;
+  animation: rise 0.35s ease both;
+}
+.review-demo .demo-slide[data-state="waiting"] .demo-bubble,
+.review-demo .demo-slide[data-state="thinking"] .demo-bubble {
+  display: none;
+}
+.review-demo .demo-slide[data-state="typing"] .demo-bubble {
+  animation: rise 0.35s ease both;
+}
+.review-demo .demo-caret {
+  display: none;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: var(--ink);
+  animation: demoBlink 1s steps(1) infinite;
+}
+.review-demo .demo-slide[data-state="typing"] .demo-caret {
+  display: inline-block;
+}
+.review-demo .demo-done {
+  visibility: hidden;
+}
+.review-demo .demo-slide[data-state="done"] .demo-done {
+  visibility: visible;
+}
+.review-demo .demo-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--ink-subtle);
+  animation: demoDot 1s ease-in-out infinite;
+}
+.review-demo .demo-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.review-demo .demo-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.review-demo .demo-pager {
+  width: 8px;
+  background: #d9d9d4;
+}
+.review-demo .demo-pager[aria-current="true"] {
+  width: 22px;
+  background: var(--ink);
+}
+@keyframes demoBlink {
+  50% { opacity: 0; }
+}
+@keyframes demoDot {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(-3px); opacity: 1; }
+}
+
+/* ---------- A little life: hover lift and reveal on scroll ---------- */
+.lift {
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease, border-color 0.2s ease;
+}
+.lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -24px rgba(10, 10, 11, 0.35);
+}
+
+/* Blocks rise into place as they scroll in. Browsers without scroll-driven animations just show them. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lift:hover {
+    transform: none;
+  }
+  .review-demo .demo-slide:not([hidden]),
+  .review-demo .demo-bubble,
+  .review-demo .demo-thinking,
+  .review-demo .demo-caret,
+  .review-demo .demo-dot {
+    animation: none !important;
+  }
+}

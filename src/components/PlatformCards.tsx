@@ -44,7 +44,7 @@ function searchText(p: { title: string; desc: string }): string {
 }
 
 const rowClass =
-  "group flex h-full items-center gap-4 rounded-xl border px-4 py-3 transition-colors hover:border-[var(--ink)]";
+  "lift group flex h-full items-center gap-4 rounded-xl border px-4 py-3 hover:border-[var(--ink)]";
 
 /**
  * Per-platform prices as a compact list with a search field.

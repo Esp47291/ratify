@@ -17,7 +17,7 @@ export default function PackageCards({ packages, extras }: Pick<Catalog, "packag
           return (
             <li
               key={p.slug}
-              className={`flex flex-col rounded-xl border p-5 ${
+              className={`lift flex flex-col rounded-xl border p-5 ${
                 dark
                   ? "border-[var(--night-line)] bg-[var(--night)] text-[var(--night-ink)]"
                   : "border-[var(--border)] bg-white text-[var(--ink)]"

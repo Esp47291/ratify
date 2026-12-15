@@ -1,9 +1,11 @@
+import type { CSSProperties } from "react";
 import { ArrowRight, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import Landscape from "@/components/Landscape";
 import PackageCards from "@/components/PackageCards";
 import PlatformCards from "@/components/PlatformCards";
 import RequestForm from "@/components/home/RequestForm";
+import ReviewDemo from "@/components/review-demo/ReviewDemo";
 import Waves from "@/components/Waves";
 import { EMAIL, EMAIL_MAILTO, TELEGRAM_HANDLE, TELEGRAM_URL } from "@/lib/contacts";
 import { getCatalog } from "@/lib/products";
@@ -17,7 +19,7 @@ export const revalidate = 60;
 const STEP_COUNT = 4;
 
 const tileClass =
-  "flex h-full flex-col rounded-xl border border-[var(--border)] bg-white p-5 transition-colors hover:border-[var(--ink)]";
+  "lift flex h-full flex-col rounded-xl border border-[var(--border)] bg-white p-5 hover:border-[var(--ink)]";
 const tileLinkClass = "mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink)]";
 
 // Owner's order (2026-12-15): per-platform services, how we do it, packages, then the request form.
@@ -38,6 +40,9 @@ export default async function HomePage() {
         <div className="mx-auto max-w-[1240px] px-5 text-center sm:px-8">
           <h1 className="heading-xl rise mx-auto max-w-[16ch]">{t["hero.title"]}</h1>
           <p className="lead rise mx-auto mt-6 max-w-[56ch] whitespace-pre-line">{t["hero.lead"]}</p>
+          <div className="rise mt-10 sm:mt-12" style={{ "--d": "180ms" } as CSSProperties}>
+            <ReviewDemo />
+          </div>
         </div>
       </section>
 
@@ -45,12 +50,12 @@ export default async function HomePage() {
       <section id="services" className="relative isolate scroll-mt-24 overflow-hidden py-24 sm:py-32">
         <Waves id="services" variant="pink" className="absolute inset-0 -z-10" />
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-          <div className="mb-8 max-w-2xl">
+          <div className="reveal mb-8 max-w-2xl">
             <span className="section-label">{t["services.label"]}</span>
             <h2 className="heading-lg">{t["services.title"]}</h2>
             <p className="lead mt-5 max-w-[52ch] whitespace-pre-line">{t["services.lead"]}</p>
           </div>
-          <ul className="mb-14 grid gap-3 md:grid-cols-3">
+          <ul className="reveal mb-14 grid gap-3 md:grid-cols-3">
             <li>
               <a href="#platforms" className={tileClass}>
                 <span className="font-medium text-[var(--ink)]">{t["services.answers.title"]}</span>
@@ -98,7 +103,7 @@ export default async function HomePage() {
           </div>
           <ol className="grid gap-x-10 sm:grid-cols-2">
             {steps.map((step, i) => (
-              <li key={i} className="border-t border-[var(--ink)] pb-10 pt-5">
+              <li key={i} className="reveal border-t border-[var(--ink)] pb-10 pt-5">
                 <span className="mono text-sm text-[var(--ink-subtle)]">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-6 text-xl font-medium text-[var(--ink)]">{step.title}</h3>
                 <p className="mt-2 whitespace-pre-line text-[15px] leading-relaxed text-[var(--ink-muted)]">{step.desc}</p>
@@ -113,7 +118,7 @@ export default async function HomePage() {
         <section id="packages" className="relative isolate scroll-mt-24 overflow-hidden py-24 sm:py-32">
           <Waves id="packages" variant="mix" className="absolute inset-0 -z-10" />
           <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-            <div className="mb-8 max-w-2xl">
+            <div className="reveal mb-8 max-w-2xl">
               <span className="section-label">{t["packages.label"]}</span>
               <h2 className="heading-lg">{t["packages.title"]}</h2>
               <p className="lead mt-5 max-w-[52ch] whitespace-pre-line">{t["packages.lead"]}</p>
@@ -127,7 +132,7 @@ export default async function HomePage() {
       <section id="request" className="relative isolate scroll-mt-24 overflow-hidden py-24 sm:py-32">
         <Waves id="request" variant="pink" className="absolute inset-0 -z-10" />
         <div className="mx-auto grid max-w-[1240px] gap-6 px-5 sm:px-8 lg:grid-cols-2 lg:gap-10">
-          <div className="lg:py-6 lg:pr-8">
+          <div className="reveal lg:py-6 lg:pr-8">
             <h2 className="heading-lg">{t["request.title"]}</h2>
             <p className="lead mb-10 mt-5 max-w-[44ch] whitespace-pre-line">{t["request.lead"]}</p>
             <RequestForm
