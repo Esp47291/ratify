@@ -34,9 +34,11 @@ export const TEXT_SECTIONS: TextSection[] = [
     id: "hero",
     title: "Первый экран",
     fields: [
-      // Owner, 2026-12-15: big black title, grey line under it, no buttons.
+      // Owner, 2026-12-15: first screen as it was, only the grey line reads "Управляем вашей репутацией".
       { key: "hero.title", label: "Заголовок", default: OFFER_TITLE, max: 120 },
       { key: "hero.lead", label: "Серая строка под заголовком", default: "Управляем вашей репутацией", max: 300, long: true },
+      { key: "hero.button.request", label: "Кнопка заявки", default: "Оставить заявку", max: 40 },
+      { key: "hero.button.services", label: "Кнопка услуг", default: "Услуги и цены", max: 40 },
     ],
   },
   {

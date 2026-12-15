@@ -38,6 +38,14 @@ export default async function HomePage() {
         <div className="mx-auto max-w-[1240px] px-5 text-center sm:px-8">
           <h1 className="heading-xl rise mx-auto max-w-[16ch]">{t["hero.title"]}</h1>
           <p className="lead rise mx-auto mt-6 max-w-[56ch] whitespace-pre-line">{t["hero.lead"]}</p>
+          <div className="rise mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+            <a href="#request" className="btn-primary sm:min-w-[200px]">
+              {t["hero.button.request"]}
+            </a>
+            <a href="#services" className="btn-secondary sm:min-w-[200px]">
+              {t["hero.button.services"]}
+            </a>
+          </div>
         </div>
       </section>
 
