@@ -57,7 +57,7 @@ export default function PlatformShell({
               <Link
                 key={item.href}
                 href={item.href}
-                className="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-muted)] hover:text-[var(--ink)]"
+                className="whitespace-nowrap rounded-lg px-3 py-2.5 text-sm sm:py-1.5 text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-muted)] hover:text-[var(--ink)]"
               >
                 {item.label}
               </Link>

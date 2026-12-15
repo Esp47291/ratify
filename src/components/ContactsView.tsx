@@ -129,23 +129,23 @@ export default function ContactsView({ title, lead }: ContactsViewProps) {
                 <div className="text-center py-12">
                   <CheckCircle className="w-16 h-16 text-green-600 mx-auto mb-5" />
                   <h3 className="text-2xl font-bold text-zinc-900 mb-3">Сообщение отправлено!</h3>
-                  <p className="text-zinc-500">Свяжемся в ближайшее время — мы на связи 24/7.</p>
+                  <p className="text-zinc-500">Свяжемся в ближайшее время.</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                       <label className="block text-xs font-semibold text-zinc-500 mb-2 uppercase tracking-wide">Имя *</label>
-                      <input type="text" placeholder="Иван" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 placeholder-gray-400 focus:outline-none focus:border-[var(--accent)] transition-all text-sm" required />
+                      <input type="text" autoComplete="name" placeholder="Иван" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 placeholder-gray-400 focus:outline-none focus:border-[var(--accent)] transition-all text-sm" required />
                     </div>
                     <div>
                       <label className="block text-xs font-semibold text-zinc-500 mb-2 uppercase tracking-wide">Телефон *</label>
-                      <input type="tel" placeholder="+7 900 000-00-00" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 placeholder-gray-400 focus:outline-none focus:border-[var(--accent)] transition-all text-sm" required />
+                      <input type="tel" inputMode="tel" autoComplete="tel" placeholder="+7 900 000-00-00" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 placeholder-gray-400 focus:outline-none focus:border-[var(--accent)] transition-all text-sm" required />
                     </div>
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-zinc-500 mb-2 uppercase tracking-wide">Email</label>
-                    <input type="email" placeholder="name@example.ru" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 placeholder-gray-400 focus:outline-none focus:border-[var(--accent)] transition-all text-sm" />
+                    <input type="email" autoComplete="email" placeholder="name@example.ru" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 placeholder-gray-400 focus:outline-none focus:border-[var(--accent)] transition-all text-sm" />
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-zinc-500 mb-2 uppercase tracking-wide">Сообщение</label>

@@ -13,7 +13,11 @@ export function runReviewDemo(root: HTMLElement): () => void {
   if (slides.length === 0) return () => {};
 
   const delay = Number(root.dataset.demoDelay) || 0;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Reduced motion, or a weak device / data saver (data-lite on <html>, set in layout.tsx):
+  // no typing and no autoplay, every example is shown already answered.
+  const reduce =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    document.documentElement.hasAttribute("data-lite");
   const texts = slides.map((s) => s.querySelector<HTMLElement>("[data-demo-reply]")?.textContent ?? "");
   const answered = new Set<number>();
   let current = 0;
@@ -111,29 +115,47 @@ export function runReviewDemo(root: HTMLElement): () => void {
   next?.addEventListener("click", onNext);
 
   let io: IntersectionObserver | null = null;
+  let started = false;
+  let onScreen = false;
+  const resume = () => {
+    if (onScreen && !document.hidden) show(current);
+  };
+  const onVisibility = () => {
+    if (document.hidden) clearTimers();
+    else if (started) resume();
+  };
   if (reduce) {
-    // No typing and no autoplay: every example is shown already answered.
     slides.forEach((_, k) => answered.add(k));
     show(0);
   } else {
-    // Start when the card is on screen, so the visitor sees the reply being written.
     reset();
     activate(0);
+    // Start when the card is on screen, so the visitor sees the reply being written.
+    // Off screen or in a background tab the card stops and picks up again when it is back.
     io = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          io?.disconnect();
+        const visible = entries.some((e) => e.isIntersecting);
+        if (visible === onScreen) return;
+        onScreen = visible;
+        if (!visible) {
+          clearTimers();
+        } else if (!started) {
+          started = true;
           later(() => show(0), 600 + delay);
+        } else {
+          resume();
         }
       },
       { threshold: 0.35 },
     );
     io.observe(root);
+    document.addEventListener("visibilitychange", onVisibility);
   }
 
   return () => {
     clearTimers();
     io?.disconnect();
+    document.removeEventListener("visibilitychange", onVisibility);
     dots.forEach((d) => d.removeEventListener("click", onDot));
     next?.removeEventListener("click", onNext);
   };

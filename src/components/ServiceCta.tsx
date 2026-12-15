@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import OrderModal from "@/components/OrderModal";
+import OrderModal from "@/components/LazyOrderModal";
 
 interface ServiceCtaProps {
   label?: string;
@@ -22,7 +22,7 @@ export default function ServiceCta({
       <button type="button" onClick={() => setOpen(true)} className={className}>
         <span>{label}</span>
       </button>
-      <OrderModal isOpen={open} onClose={() => setOpen(false)} defaultService={serviceTitle} />
+      {open && <OrderModal isOpen onClose={() => setOpen(false)} defaultService={serviceTitle} />}
     </>
   );
 }

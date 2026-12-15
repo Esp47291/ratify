@@ -3,10 +3,9 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
-import OrderModal from "@/components/OrderModal";
+import OrderModal, { preloadOrderModal } from "@/components/LazyOrderModal";
 import { TELEGRAM_URL } from "@/lib/contacts";
 
 /**
@@ -22,7 +21,6 @@ const nav = [
 
 export default function Header() {
   const pathname = usePathname();
-  const reduceMotion = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [orderOpen, setOrderOpen] = useState(false);
@@ -46,6 +44,17 @@ export default function Header() {
     };
   }, []);
 
+  // Fetch the order form's code once the page is idle, so it opens without a wait
+  useEffect(() => {
+    if (document.documentElement.hasAttribute("data-lite")) return; // data saver: load on click only
+    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
+    if (w.requestIdleCallback) w.requestIdleCallback(preloadOrderModal);
+    else {
+      const t = window.setTimeout(preloadOrderModal, 2500);
+      return () => window.clearTimeout(t);
+    }
+  }, []);
+
   // Escape closes the mobile menu
   useEffect(() => {
     if (!mobileOpen) return;
@@ -67,25 +76,18 @@ export default function Header() {
   }, [mobileOpen]);
 
   const solid = scrolled || mobileOpen;
-  const fade = reduceMotion ? { duration: 0 } : { duration: 0.18, ease: [0.2, 0.7, 0.2, 1] as const };
   const isActive = (href: string) => !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`));
 
   return (
     <>
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            key="mobile-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={fade}
-            className="fixed inset-0 z-40 bg-[var(--ink)]/25 backdrop-blur-[2px] lg:hidden"
-            onClick={closeMobile}
-            aria-hidden="true"
-          />
-        )}
-      </AnimatePresence>
+      {/* Plain CSS animations (menu-fade, menu-drop in globals.css): no animation library on every page */}
+      {mobileOpen && (
+        <div
+          className="menu-fade fixed inset-0 z-40 bg-[var(--ink)]/25 lg:hidden"
+          onClick={closeMobile}
+          aria-hidden="true"
+        />
+      )}
 
       <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4">
         <div className="relative mx-auto max-w-[1240px]">
@@ -126,7 +128,7 @@ export default function Header() {
 
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[var(--ink)] transition-colors hover:bg-[var(--surface-muted)] lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[var(--ink)] transition-colors hover:bg-[var(--surface-muted)] lg:hidden"
               onClick={() => setMobileOpen((v) => !v)}
               aria-expanded={mobileOpen}
               aria-controls="header-mobile-menu"
@@ -137,15 +139,10 @@ export default function Header() {
           </div>
 
           {/* Mobile menu */}
-          <AnimatePresence>
-            {mobileOpen && (
-              <motion.div
+          {mobileOpen && (
+              <div
                 id="header-mobile-menu"
-                initial={{ opacity: 0, y: -8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={fade}
-                className="absolute inset-x-0 top-[calc(100%+8px)] flex max-h-[calc(100dvh-92px)] flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-[0_24px_60px_-20px_rgba(10,10,11,0.25)] lg:hidden"
+                className="menu-drop absolute inset-x-0 top-[calc(100%+8px)] flex max-h-[calc(100dvh-92px)] flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-[0_24px_60px_-20px_rgba(10,10,11,0.25)] lg:hidden"
               >
                 <div className="flex-1 overflow-y-auto overscroll-contain px-2 py-2">
                   {nav.map((entry) => (
@@ -174,13 +171,12 @@ export default function Header() {
                     Оставить заявку
                   </button>
                 </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+              </div>
+          )}
         </div>
       </header>
 
-      <OrderModal isOpen={orderOpen} onClose={() => setOrderOpen(false)} />
+      {orderOpen && <OrderModal isOpen onClose={() => setOrderOpen(false)} />}
     </>
   );
 }

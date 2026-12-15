@@ -59,7 +59,7 @@
 
 @theme inline {
   --font-sans: var(--font-onest), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 @layer base {
@@ -179,7 +179,7 @@
   }
 
   .mono {
-    font-family: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
     font-feature-settings: "zero" 0;
     letter-spacing: -0.01em;
   }
@@ -693,5 +693,72 @@
   .review-demo .demo-caret,
   .review-demo .demo-dot {
     animation: none !important;
+  }
+}
+
+/* ---------- Mobile menu (Header.tsx): CSS only ---------- */
+.menu-fade {
+  animation: fadeIn 0.18s ease both;
+}
+.menu-drop {
+  animation: menuDrop 0.18s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes menuDrop {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Phones and tablets ---------- */
+/* Nothing may push the page sideways on a narrow screen (clip, unlike hidden, keeps sticky elements working). */
+html,
+body {
+  overflow-x: clip;
+}
+/* iOS Safari zooms into a field whose text is under 16px; keep fields at 16px on touch screens. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+/* The demo's page dots are small; give them a finger-sized hit area. */
+.review-demo .demo-pager {
+  position: relative;
+}
+.review-demo .demo-pager::after {
+  content: "";
+  position: absolute;
+  inset: -14px -3px;
+}
+
+/* ---------- Weak devices and data saver: <html data-lite>, set in layout.tsx ---------- */
+/* Blur is the heaviest effect for a weak GPU; the panels are already half-opaque without it. */
+html[data-lite] *,
+html[data-lite] *::before,
+html[data-lite] *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-lite] .reveal,
+html[data-lite] .rise,
+html[data-lite] .menu-fade,
+html[data-lite] .menu-drop {
+  animation: none !important;
+}
+html[data-lite] .lift {
+  transition: none;
+}
+html[data-lite] .lift:hover {
+  transform: none;
+}
+html[data-lite] .demo-side {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-fade,
+  .menu-drop {
+    animation: none;
   }
 }
