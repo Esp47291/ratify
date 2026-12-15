@@ -1,6 +1,6 @@
 export const PHONE_DIGITS = "79373717757";
 
-export const EMAIL = "gipno262@gmail.com";
+export const EMAIL = "local.seo@mail.ru";
 export const EMAIL_MAILTO = `mailto:${EMAIL}`;
 
 export const TELEGRAM_HANDLE = "@Manager_Seo_Smm";
