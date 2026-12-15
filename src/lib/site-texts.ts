@@ -36,7 +36,7 @@ export const TEXT_SECTIONS: TextSection[] = [
     fields: [
       // Owner, 2026-12-15: big black title and one grey line under it, no buttons.
       { key: "hero.title", label: "Заголовок", default: OFFER_TITLE, max: 120 },
-      { key: "hero.lead", label: "Серая строка под заголовком", default: "Отдайте управление репутацией нам, и мы сделаем всё отлично.", max: 300, long: true },
+      { key: "hero.lead", label: "Серая строка под заголовком", default: "Доверьте репутацию нам, а сами занимайтесь своим делом.", max: 300, long: true },
     ],
   },
   {
