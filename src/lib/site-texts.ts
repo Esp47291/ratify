@@ -42,16 +42,35 @@ export const TEXT_SECTIONS: TextSection[] = [
   },
   {
     id: "services",
-    title: "Что мы делаем: площадки",
+    title: "Наши услуги и площадки",
     fields: [
       { key: "services.label", label: "Метка над заголовком", default: "Услуги", max: 40 },
-      { key: "services.title", label: "Заголовок", default: "Что мы делаем", max: 120 },
+      { key: "services.title", label: "Заголовок", default: "Наши услуги", max: 120 },
       {
         key: "services.lead",
         label: "Текст под заголовком",
-        default: "Отвечаем на отзывы на отдельных площадках. Найдите свою и оставьте заявку.",
+        default: "Отвечаем на отзывы, ведём карточки на картах и помогаем собирать отзывы настоящих гостей.",
         max: 400,
         long: true,
+      },
+      {
+        key: "services.answers.title",
+        label: "Карточка «Ответы на отзывы»: название",
+        default: "Ответы на отзывы",
+        max: 80,
+      },
+      {
+        key: "services.answers.desc",
+        label: "Карточка «Ответы на отзывы»: текст",
+        default: "Поштучно, на любой площадке из списка ниже. Цена за ответ.",
+        max: 200,
+        long: true,
+      },
+      {
+        key: "services.platforms.title",
+        label: "Заголовок над списком площадок",
+        default: "Ответы на отзывы по площадкам",
+        max: 120,
       },
       { key: "services.search", label: "Подсказка в поиске", default: "Найти: 2ГИС, Авито, Озон…", max: 60 },
       {

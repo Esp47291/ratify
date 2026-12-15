@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
-import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
+import Link from "next/link";
 import Landscape from "@/components/Landscape";
 import PackageCards from "@/components/PackageCards";
 import PlatformCards from "@/components/PlatformCards";
@@ -7,6 +8,7 @@ import RequestForm from "@/components/home/RequestForm";
 import Waves from "@/components/Waves";
 import { EMAIL, EMAIL_MAILTO, PHONE_DISPLAY, PHONE_TEL, TELEGRAM_HANDLE, TELEGRAM_URL } from "@/lib/contacts";
 import { getCatalog } from "@/lib/products";
+import { services } from "@/lib/services-data";
 import { getSiteTexts } from "@/lib/site-texts";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
@@ -15,6 +17,10 @@ const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 export const revalidate = 60;
 
 const STEP_COUNT = 4;
+
+const tileClass =
+  "flex h-full flex-col rounded-xl border border-[var(--border)] bg-white p-5 transition-colors hover:border-[var(--ink)]";
+const tileLinkClass = "mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink)]";
 
 // Owner's order (2026-12-15): per-platform services, how we do it, packages, then the request form.
 export default async function HomePage() {
@@ -56,6 +62,34 @@ export default async function HomePage() {
             <h2 className="heading-lg">{t["services.title"]}</h2>
             <p className="lead mt-5 max-w-[52ch] whitespace-pre-line">{t["services.lead"]}</p>
           </div>
+          <ul className="mb-14 grid gap-3 md:grid-cols-3">
+            <li>
+              <a href="#platforms" className={tileClass}>
+                <span className="font-medium text-[var(--ink)]">{t["services.answers.title"]}</span>
+                <span className="mt-2 flex-1 whitespace-pre-line text-sm leading-snug text-[var(--ink-muted)]">
+                  {t["services.answers.desc"]}
+                </span>
+                <span className={tileLinkClass}>
+                  Цены по площадкам <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </a>
+            </li>
+            {services.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/services/${s.slug}`} className={tileClass}>
+                  <span className="font-medium text-[var(--ink)]">{s.title}</span>
+                  <span className="mt-2 flex-1 text-sm leading-snug text-[var(--ink-muted)]">{s.short}</span>
+                  <span className={tileLinkClass}>
+                    Что входит <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <h3 id="platforms" className="mb-4 scroll-mt-24 text-xl font-medium text-[var(--ink)]">
+            {t["services.platforms.title"]}
+          </h3>
           <PlatformCards
             platforms={catalog.platforms}
             searchPlaceholder={t["services.search"]}
