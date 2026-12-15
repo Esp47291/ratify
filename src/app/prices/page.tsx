@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MessageCircle } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
 import PackageCards from "@/components/PackageCards";
 import PlatformCards from "@/components/PlatformCards";
 import ServiceIcon from "@/components/ServiceIcon";
+import { TELEGRAM_URL } from "@/lib/contacts";
 import { getCatalog } from "@/lib/products";
 import { getSiteTexts, withTexts } from "@/lib/site-texts";
 import { services } from "@/lib/services-data";
@@ -20,7 +22,7 @@ export const revalidate = 60;
 
 export default async function PricesPage() {
   const [catalog, t] = await Promise.all([getCatalog(), getSiteTexts()]);
-  const otherServices = services.filter((s) => s.slug !== "reputation").map((s) => withTexts(s, t));
+  const allServices = services.map((s) => withTexts(s, t));
   return (
     <main className="pt-28 pb-24">
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
@@ -46,9 +48,9 @@ export default async function PricesPage() {
         <h2 className="heading-md mb-6 mt-20">{t["packages.title"]}</h2>
         <PackageCards packages={catalog.packages} extras={catalog.extras} />
 
-        <h2 className="heading-md mb-6 mt-20">Другие услуги</h2>
+        <h2 className="heading-md mb-6 mt-20">Подробнее об услугах</h2>
         <div className="grid gap-3 sm:grid-cols-3">
-          {otherServices.map((s, i) => (
+          {allServices.map((s, i) => (
             <AnimatedSection key={s.slug} delay={i * 80}>
               <div className="card-bg card-bg-hover flex h-full flex-col p-6">
                 <div className="mb-3 flex items-center gap-3">
@@ -63,6 +65,23 @@ export default async function PricesPage() {
               </div>
             </AnimatedSection>
           ))}
+          <AnimatedSection delay={allServices.length * 80}>
+            <a
+              href={TELEGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card-bg card-bg-hover flex h-full flex-col p-6"
+            >
+              <div className="mb-3 flex items-center gap-3">
+                <MessageCircle className="h-5 w-5 text-[var(--ink)]" aria-hidden="true" />
+                <h3 className="font-medium text-[var(--ink)]">Остались вопросы?</h3>
+              </div>
+              <p className="mb-5 flex-1 text-sm leading-relaxed text-[var(--ink-muted)]">
+                Напишите нам в Telegram: подскажем, что подойдёт вашему бизнесу.
+              </p>
+              <span className="text-sm font-medium text-[var(--ink)]">Написать в Telegram ↗</span>
+            </a>
+          </AnimatedSection>
         </div>
       </div>
     </main>
