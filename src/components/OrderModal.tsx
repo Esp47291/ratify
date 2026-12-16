@@ -71,7 +71,7 @@ export default function OrderModal({ isOpen, onClose, defaultService = "" }: Ord
   return (
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center p-4 modal-overlay"
-      style={{ background: "rgba(27,42,74,0.45)", backdropFilter: "blur(8px)" }}
+      style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div className="modal-content w-full max-w-lg max-h-[92dvh] overflow-y-auto bg-white border border-zinc-200 rounded-xl shadow-xl shadow-zinc-900/8">

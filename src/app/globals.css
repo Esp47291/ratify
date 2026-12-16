@@ -2,59 +2,64 @@
 
 /*
  * Ratify design system.
- * Monochrome base (white, near-black ink, neutral greys) + pastel landscape tones.
+ * Dark monochrome: black page, near-white ink, neutral greys; grey landscapes.
  * Tailwind palettes below are remapped to these tokens so existing utility
  * classes (text-zinc-*, bg-teal-*, ...) follow the system automatically.
  */
 
 @theme {
-  --color-white: #FFFFFF;
-  --color-black: #0A0A0B;
+  /*
+   * Dark monochrome (owner's choice 2026-12-16): black page, white text, greys in between.
+   * Tailwind's white/black and colour palettes are remapped so existing classes follow:
+   * "white" is the raised dark surface, "black" and every accent colour are the light ink.
+   */
+  --color-white: #111113;
+  --color-black: #F4F4F1;
 
-  --color-zinc-50: #F7F7F5;
-  --color-zinc-100: #F1F1EE;
-  --color-zinc-200: #E6E6E2;
-  --color-zinc-300: #D2D2CC;
-  --color-zinc-400: #96969C;
-  --color-zinc-500: #5C5C63;
-  --color-zinc-600: #45454B;
-  --color-zinc-700: #2B2A30;
-  --color-zinc-800: #1C1C1F;
-  --color-zinc-900: #0A0A0B;
-  --color-zinc-950: #000000;
+  --color-zinc-50: #111113;
+  --color-zinc-100: #18181B;
+  --color-zinc-200: #2A2A2E;
+  --color-zinc-300: #3A3A3F;
+  --color-zinc-400: #96959B;
+  --color-zinc-500: #A8A7AD;
+  --color-zinc-600: #BDBCC2;
+  --color-zinc-700: #D2D2CC;
+  --color-zinc-800: #E6E6E2;
+  --color-zinc-900: #F4F4F1;
+  --color-zinc-950: #FFFFFF;
 
-  --color-gray-50: #F7F7F5;
-  --color-gray-200: #E6E6E2;
-  --color-gray-400: #96969C;
-  --color-gray-600: #45454B;
+  --color-gray-50: #111113;
+  --color-gray-200: #2A2A2E;
+  --color-gray-400: #96959B;
+  --color-gray-600: #BDBCC2;
 
-  /* "teal" was the old accent; it now maps to ink so legacy classes stay monochrome */
-  --color-teal-50: #F1F1EE;
-  --color-teal-600: #0A0A0B;
-  --color-teal-700: #0A0A0B;
-  --color-teal-800: #2B2A30;
+  --color-teal-50: #1A1A1D;
+  --color-teal-600: #F4F4F1;
+  --color-teal-700: #F4F4F1;
+  --color-teal-800: #D2D2CC;
 
-  --color-emerald-500: #2F7D4F;
-  --color-emerald-600: #2F7D4F;
-  --color-green-500: #2F7D4F;
-  --color-green-600: #2F7D4F;
-  --color-blue-500: #0A0A0B;
-  --color-blue-600: #0A0A0B;
-  --color-purple-50: #F7F7F5;
-  --color-purple-300: #D2D2CC;
-  --color-purple-500: #0A0A0B;
-  --color-purple-600: #0A0A0B;
-  --color-pink-300: #D2D2CC;
-  --color-pink-500: #0A0A0B;
-  --color-pink-600: #0A0A0B;
-  --color-rose-500: #0A0A0B;
-  --color-cyan-500: #0A0A0B;
-  --color-red-500: #C2362F;
-  --color-red-600: #A82C26;
-  --color-amber-400: #0A0A0B;
-  --color-amber-500: #0A0A0B;
-  --color-amber-600: #2B2A30;
-  --color-orange-500: #0A0A0B;
+  --color-emerald-500: #E6E6E2;
+  --color-emerald-600: #E6E6E2;
+  --color-green-500: #E6E6E2;
+  --color-green-600: #E6E6E2;
+  --color-blue-500: #F4F4F1;
+  --color-blue-600: #F4F4F1;
+  --color-purple-50: #111113;
+  --color-purple-300: #45454B;
+  --color-purple-500: #F4F4F1;
+  --color-purple-600: #F4F4F1;
+  --color-pink-300: #45454B;
+  --color-pink-500: #F4F4F1;
+  --color-pink-600: #F4F4F1;
+  --color-rose-500: #F4F4F1;
+  --color-cyan-500: #F4F4F1;
+  /* Errors keep a muted red: the one colour left, so a failed form is never missed */
+  --color-red-500: #F0857D;
+  --color-red-600: #F4A29B;
+  --color-amber-400: #F4F4F1;
+  --color-amber-500: #F4F4F1;
+  --color-amber-600: #D2D2CC;
+  --color-orange-500: #F4F4F1;
 }
 
 @theme inline {
@@ -65,37 +70,38 @@
 @layer base {
   :root {
     /* Core */
-    --bg: #FFFFFF;
-    --ink: #0A0A0B;
-    --ink-muted: #5C5C63;
-    --ink-subtle: #96969C;
-    --accent: #0A0A0B;
-    --accent-hover: #2B2A30;
-    --accent-light: #F1F1EE;
-    --on-accent: #FFFFFF;
-    --surface: #FFFFFF;
-    --surface-muted: #F4F4F1;
-    --surface-warm: #FFFFFF;
-    --border: #E6E6E2;
-    --border-strong: #C4C4BE;
-    --success: #2F7D4F;
-    --danger: #C2362F;
+    /* Contrast on black: ink 19:1, muted 8.8:1, subtle 7:1; subtle stays above 4.5:1 (WCAG AA) on every grey surface */
+    --bg: #000000;
+    --ink: #F4F4F1;
+    --ink-muted: #A8A7AD;
+    --ink-subtle: #96959B;
+    --accent: #F4F4F1;
+    --accent-hover: #D6D6D1;
+    --accent-light: #1A1A1D;
+    --on-accent: #0A0A0B;
+    --surface: #111113;
+    --surface-muted: #1A1A1D;
+    --surface-warm: #000000;
+    --border: #2A2A2E;
+    --border-strong: #45454B;
+    --success: #E6E6E2;
+    --danger: #F0857D;
 
     /* Dark sections */
-    --night: #000000;
-    --night-card: #2A292E;
-    --night-raised: #0E0E10;
+    --night: #0B0B0C;
+    --night-card: #1E1E21;
+    --night-raised: #111113;
     --night-line: rgba(255, 255, 255, 0.12);
     --night-ink: #F4F4F1;
     --night-muted: #A3A2A8;
 
     /* Landscape tones (illustrations only, not for text) */
-    --haze: #EEF2EC;
-    --sky: #C4DAEF;
-    --meadow: #A9C79A;
-    --meadow-deep: #3E6B3B;
-    --blush: #E8B4C1;
-    --blush-deep: #C76F8A;
+    --haze: #141416;
+    --sky: #1C1C1F;
+    --meadow: #3A3A3F;
+    --meadow-deep: #26262A;
+    --blush: #45454B;
+    --blush-deep: #2E2E33;
 
     /* Named --round-* so they don't override Tailwind's --radius-* (rounded-lg etc.) */
     --round-sm: 0.5rem;
@@ -104,13 +110,15 @@
     --round-xl: 1.75rem;
 
     /* legacy aliases */
-    --cream: #FFFFFF;
-    --deep-brown: #0A0A0B;
-    --warm-sand: #F1F1EE;
+    --cream: #000000;
+    --deep-brown: #F4F4F1;
+    --warm-sand: #1A1A1D;
   }
 
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
+    background: var(--bg);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -202,7 +210,7 @@
 
   .section-dark .section-label {
     background: var(--night-ink);
-    color: var(--ink);
+    color: #0A0A0B;
   }
 
   .heading-xl {
@@ -271,8 +279,8 @@
 
   /* Frosted panel that sits on top of a landscape */
   .glass-panel {
-    background: rgba(255, 255, 255, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.75);
+    background: rgba(17, 17, 19, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: var(--round-xl);
     box-shadow: 0 24px 60px -24px rgba(30, 50, 30, 0.25);
     backdrop-filter: blur(18px) saturate(1.2);
@@ -354,7 +362,7 @@
   /* White button for dark backgrounds */
   .btn-inverse {
     background: var(--night-ink);
-    color: var(--ink);
+    color: #0A0A0B;
     border: 1px solid var(--night-ink);
   }
 
@@ -393,7 +401,7 @@
   .input-field:focus {
     outline: none;
     border-color: var(--ink);
-    box-shadow: 0 0 0 3px rgba(10, 10, 11, 0.08);
+    box-shadow: 0 0 0 3px rgba(244, 244, 241, 0.14);
   }
 
   .range-input {
@@ -454,7 +462,7 @@
   }
 
   .range-input:focus-visible::-webkit-slider-thumb {
-    box-shadow: 0 0 0 4px rgba(10, 10, 11, 0.15);
+    box-shadow: 0 0 0 4px rgba(244, 244, 241, 0.2);
   }
 
   /* ---------- Misc ---------- */
@@ -537,9 +545,14 @@
 /* Nothing here changes the card's size while it plays: states switch visibility and opacity only. */
 .review-demo .demo-status {
   display: inline-grid;
-  background: #fbecea;
-  color: #a8463b;
+  background: var(--ink);
+  color: var(--on-accent);
   transition: background-color 0.4s ease, color 0.4s ease;
+}
+/* Bright pill while reviews wait, quiet grey once all are answered */
+.review-demo .demo-status[data-all="true"] {
+  background: var(--border);
+  color: var(--ink);
 }
 .review-demo .demo-status > span {
   grid-area: 1 / 1;
@@ -625,7 +638,7 @@
 }
 .review-demo .demo-pager {
   width: 8px;
-  background: #d9d9d4;
+  background: var(--border-strong);
 }
 .review-demo .demo-pager[aria-current="true"] {
   width: 22px;
@@ -666,7 +679,7 @@
 }
 .lift:hover {
   transform: translateY(-3px);
-  box-shadow: 0 18px 40px -24px rgba(10, 10, 11, 0.35);
+  box-shadow: 0 18px 40px -24px rgba(255, 255, 255, 0.12);
 }
 
 /* Blocks rise into place as they scroll in. Browsers without scroll-driven animations just show them. */
@@ -760,5 +773,73 @@ html[data-lite] .demo-side {
   .menu-fade,
   .menu-drop {
     animation: none;
+  }
+}
+
+/* ---------- Print: back to black on white, so a printed report doesn't use a page of toner ---------- */
+@media print {
+  :root {
+    --color-white: #FFFFFF;
+    --color-black: #0A0A0B;
+    --color-zinc-50: #F7F7F5;
+    --color-zinc-100: #F1F1EE;
+    --color-zinc-200: #E6E6E2;
+    --color-zinc-300: #D2D2CC;
+    --color-zinc-400: #96969C;
+    --color-zinc-500: #5C5C63;
+    --color-zinc-600: #45454B;
+    --color-zinc-700: #2B2A30;
+    --color-zinc-800: #1C1C1F;
+    --color-zinc-900: #0A0A0B;
+    --color-zinc-950: #000000;
+    --color-gray-50: #F7F7F5;
+    --color-gray-200: #E6E6E2;
+    --color-gray-400: #96969C;
+    --color-gray-600: #45454B;
+    --color-teal-50: #F1F1EE;
+    --color-teal-600: #0A0A0B;
+    --color-teal-700: #0A0A0B;
+    --color-teal-800: #2B2A30;
+    --color-emerald-500: #2F7D4F;
+    --color-emerald-600: #2F7D4F;
+    --color-green-500: #2F7D4F;
+    --color-green-600: #2F7D4F;
+    --color-blue-500: #0A0A0B;
+    --color-blue-600: #0A0A0B;
+    --color-purple-50: #F7F7F5;
+    --color-purple-300: #D2D2CC;
+    --color-purple-500: #0A0A0B;
+    --color-purple-600: #0A0A0B;
+    --color-pink-300: #D2D2CC;
+    --color-pink-500: #0A0A0B;
+    --color-pink-600: #0A0A0B;
+    --color-rose-500: #0A0A0B;
+    --color-cyan-500: #0A0A0B;
+    --color-red-500: #C2362F;
+    --color-red-600: #A82C26;
+    --color-amber-400: #0A0A0B;
+    --color-amber-500: #0A0A0B;
+    --color-amber-600: #2B2A30;
+    --color-orange-500: #0A0A0B;
+    --bg: #FFFFFF;
+    --ink: #0A0A0B;
+    --ink-muted: #5C5C63;
+    --ink-subtle: #96969C;
+    --accent: #0A0A0B;
+    --accent-hover: #2B2A30;
+    --accent-light: #F1F1EE;
+    --on-accent: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-muted: #F4F4F1;
+    --surface-warm: #FFFFFF;
+    --border: #E6E6E2;
+    --border-strong: #C4C4BE;
+    --success: #2F7D4F;
+    --danger: #C2362F;
+    color-scheme: light;
+  }
+  html,
+  body {
+    background: #FFFFFF !important;
   }
 }

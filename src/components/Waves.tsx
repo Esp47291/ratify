@@ -1,6 +1,6 @@
 /**
- * Soft section background in the style of the hero: wide waves of pale pink and green
- * with thin white diagonal hatching on top. Kept pale so text on it stays readable.
+ * Soft section background in the style of the hero: two wide grey waves on black
+ * with faint diagonal hatching on top. Kept dark so light text on it stays readable.
  * The waves are SVG stretched to the section; the hatching is CSS so its angle stays the same at any size.
  */
 
@@ -13,10 +13,11 @@ interface WavesProps {
   className?: string;
 }
 
+// Dark monochrome (2026-12-16): "pink" and "green" are now two greys, kept as names so callers stay the same.
 const colors = {
-  base: ["#FFFFFF", "#F7F8F5"],
-  pink: ["#F6E3E2", "#ECCBCB"],
-  green: ["#D3E4C8", "#A3C592"],
+  base: ["#000000", "#050506"],
+  pink: ["#0F0F11", "#151517"],
+  green: ["#18181B", "#1F1F22"],
 };
 
 // Two long waves: an upper one and a lower one, like the hills in the hero.
@@ -26,7 +27,7 @@ const lower =
 
 const HATCH = {
   backgroundImage:
-    "repeating-linear-gradient(-14deg, rgba(255,255,255,0.55) 0 1px, transparent 1px 13px)",
+    "repeating-linear-gradient(-14deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 13px)",
 } as const;
 
 export default function Waves({
@@ -63,7 +64,7 @@ export default function Waves({
             <stop offset="1" stopColor={bottom[1]} />
           </linearGradient>
           <linearGradient id={g("sheen")} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.45" />
+            <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.06" />
             <stop offset="0.3" stopColor="#FFFFFF" stopOpacity="0" />
           </linearGradient>
         </defs>
@@ -76,10 +77,10 @@ export default function Waves({
         <path d={lower} fill={`url(#${g("lower")})`} />
         <path d={lower} fill={`url(#${g("sheen")})`} />
       </svg>
-      {/* Thin white diagonal lines over everything, as in the hero fields; invisible on the white base */}
+      {/* Faint diagonal lines over everything, as in the hero fields */}
       <div className="absolute inset-0" style={HATCH} />
-      {/* Fade to white at the bottom, so the next section starts without a hard edge */}
-      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white" />
+      {/* Fade to the page colour at the bottom, so the next section starts without a hard edge */}
+      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[var(--bg)]" />
     </div>
   );
 }

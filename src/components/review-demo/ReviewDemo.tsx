@@ -105,7 +105,7 @@ function Stars({ value }: { value: number }) {
       {[1, 2, 3, 4, 5].map((n) => (
         <Star
           key={n}
-          className={`h-3.5 w-3.5 ${n <= value ? "fill-[#F5B301] text-[#F5B301]" : "fill-zinc-200 text-zinc-200"}`}
+          className={`h-3.5 w-3.5 ${n <= value ? "fill-[var(--ink)] text-[var(--ink)]" : "fill-zinc-300 text-zinc-300"}`}
           aria-hidden="true"
         />
       ))}
@@ -145,7 +145,7 @@ function ReviewCard({
       ref={ref}
       data-review-demo
       data-demo-delay={delay}
-      className={`review-demo rounded-[24px] border border-white/80 bg-white/85 p-4 text-left shadow-[0_30px_80px_-30px_rgba(10,10,11,0.35)] backdrop-blur-md sm:p-5 ${className}`}
+      className={`review-demo rounded-[24px] border border-[var(--border)] bg-white/85 p-4 text-left shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] backdrop-blur-md sm:p-5 ${className}`}
     >
       {/* Venue */}
       <div className="flex items-center justify-between gap-3">

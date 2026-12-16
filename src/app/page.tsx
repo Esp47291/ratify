@@ -35,7 +35,7 @@ export default async function HomePage() {
       {/* HERO */}
       <section className="relative isolate overflow-hidden pb-16 pt-36 sm:pb-24 sm:pt-44">
         <Landscape id="hero" variant="meadow" className="absolute inset-0 -z-10 h-full w-full" />
-        <div className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent to-white" aria-hidden="true" />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent to-[var(--bg)]" aria-hidden="true" />
 
         <div className="mx-auto max-w-[1240px] px-5 text-center sm:px-8">
           <h1 className="heading-xl rise mx-auto max-w-[16ch]">{t["hero.title"]}</h1>

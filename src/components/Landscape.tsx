@@ -14,42 +14,43 @@ interface Palette {
   front: [string, string];
 }
 
+// Dark monochrome (2026-12-16): night sky and grey hills. Variants differ only in how light the hills are.
 const palettes: Record<LandscapeVariant, Palette> = {
-  // Hero: white haze, pale hills, a pink field on the left, deep green on the right
+  // Hero
   meadow: {
-    sky: ["#FFFFFF", "#EEF2EC"],
-    far: "#D5DFD8",
-    mid: ["#E4EBDC", "#CBDBBE"],
-    field: ["#F4E1DF", "#E2BFC0"],
-    hill: ["#A7C695", "#5E8C52"],
-    front: ["#86AE74", "#3E6B3B"],
+    sky: ["#060607", "#1A1A1D"],
+    far: "#1C1C1F",
+    mid: ["#222225", "#19191C"],
+    field: ["#2C2C30", "#1F1F22"],
+    hill: ["#3C3C41", "#27272B"],
+    front: ["#4A4A50", "#2F2F34"],
   },
-  // Pink flower field under a blue sky
+  // Lightest
   blush: {
-    sky: ["#B9D3EC", "#E4EEF5"],
-    far: "#CFDCE6",
-    mid: ["#EBCBD3", "#DDA9B8"],
-    field: ["#E6AFC0", "#C76F8A"],
-    hill: ["#D98AA3", "#A8506E"],
-    front: ["#C46A88", "#8E3E5B"],
+    sky: ["#08080A", "#202023"],
+    far: "#232326",
+    mid: ["#2A2A2E", "#202023"],
+    field: ["#3A3A3F", "#2A2A2E"],
+    hill: ["#4C4C52", "#333338"],
+    front: ["#5C5C63", "#3A3A3F"],
   },
-  // Clear morning: blue sky, soft green
+  // Contacts and the contact card
   dawn: {
-    sky: ["#C4DAEF", "#F1F5F2"],
-    far: "#D6E2E2",
-    mid: ["#DDE8D3", "#C2D6B2"],
-    field: ["#F2DCD9", "#E3C1C3"],
-    hill: ["#B4CFA2", "#6E9A60"],
-    front: ["#93B781", "#4F7E47"],
+    sky: ["#070708", "#1E1E21"],
+    far: "#202023",
+    mid: ["#26262A", "#1C1C1F"],
+    field: ["#303035", "#222225"],
+    hill: ["#424247", "#2A2A2E"],
+    front: ["#52525A", "#323237"],
   },
-  // Muted green-grey, for quieter places
+  // Quietest, for long text pages
   sage: {
-    sky: ["#F4F5F2", "#E7ECE6"],
-    far: "#DAE1DB",
-    mid: ["#DCE4D6", "#C7D3C0"],
-    field: ["#E9E3DA", "#D6CBBE"],
-    hill: ["#B7C9AE", "#7D9673"],
-    front: ["#9CB492", "#5C7653"],
+    sky: ["#050506", "#161618"],
+    far: "#18181B",
+    mid: ["#1E1E21", "#161618"],
+    field: ["#262629", "#1B1B1E"],
+    hill: ["#333338", "#222225"],
+    front: ["#3F3F45", "#29292D"],
   },
 };
 
@@ -86,7 +87,7 @@ export default function Landscape({ id, variant = "meadow", className = "" }: La
           <stop offset="0.7" stopColor={p.sky[1]} />
         </linearGradient>
         <radialGradient id={g("glow")} cx="0.5" cy="0.32" r="0.55">
-          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.9" />
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.07" />
           <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
         </radialGradient>
         <linearGradient id={g("mid")} x1="0" y1="0" x2="0" y2="1">
@@ -107,19 +108,19 @@ export default function Landscape({ id, variant = "meadow", className = "" }: La
         </linearGradient>
         {/* Thin furrows: the striped texture of ploughed or planted fields */}
         <pattern id={g("rows")} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
-          <rect width="9" height="1.4" fill="#FFFFFF" fillOpacity="0.22" />
+          <rect width="9" height="1.4" fill="#FFFFFF" fillOpacity="0.07" />
         </pattern>
         <pattern id={g("rows-fine")} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(9)">
-          <rect width="6" height="1" fill="#FFFFFF" fillOpacity="0.16" />
+          <rect width="6" height="1" fill="#FFFFFF" fillOpacity="0.05" />
         </pattern>
         <linearGradient id={g("fog")} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#FFFFFF" stopOpacity="0" />
-          <stop offset="0.55" stopColor="#FFFFFF" stopOpacity="0.4" />
+          <stop offset="0.55" stopColor="#FFFFFF" stopOpacity="0.05" />
           <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
         </linearGradient>
         {/* Light catching the crest of each hill */}
         <linearGradient id={g("sheen")} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.28" />
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.1" />
           <stop offset="0.35" stopColor="#FFFFFF" stopOpacity="0" />
         </linearGradient>
         <filter id={g("haze")} x="-5%" y="-20%" width="110%" height="140%">
