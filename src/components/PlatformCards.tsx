@@ -43,8 +43,7 @@ function searchText(p: { title: string; desc: string }): string {
   return [base, ...extra].join(" ");
 }
 
-const rowClass =
-  "lift group flex h-full items-center gap-4 rounded-xl border px-4 py-3 hover:border-[var(--ink)]";
+const rowClass = "lift group flex h-full items-center gap-4 rounded-xl border px-4 py-3";
 
 /**
  * Per-platform prices as a compact list with a search field.
@@ -100,7 +99,7 @@ export default function PlatformCards({
           const pending = x.price === PLATFORM_PRICE_PENDING;
           return (
             <li key={x.slug} data-platform={searchText(x)}>
-              <SelectPackageLink slug={x.slug} className={`${rowClass} border-[var(--border)] bg-white`}>
+              <SelectPackageLink slug={x.slug} className={`${rowClass} paper-card`}>
                 <span className="min-w-0 flex-1">
                   <span className="block font-medium leading-snug text-[var(--ink)]">{x.title}</span>
                   {x.desc && <span className="block text-sm text-[var(--ink-subtle)]">{x.desc}</span>}
@@ -125,7 +124,7 @@ export default function PlatformCards({
           <SelectPackageLink
             slug={CUSTOM_PLATFORM_SLUG}
             platform={typed || undefined}
-            className={`${rowClass} border-dashed border-[var(--border-strong)]`}
+            className={`${rowClass} border-dashed border-[var(--border-strong)] hover:border-[var(--ink)]`}
           >
             <span className="min-w-0 flex-1">
               <span className="block font-medium leading-snug text-[var(--ink)]">{CUSTOM_PLATFORM_TITLE}</span>

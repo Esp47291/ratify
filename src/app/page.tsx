@@ -20,6 +20,8 @@ const STEP_COUNT = 4;
 
 const tileClass =
   "lift flex h-full flex-col rounded-xl border border-[var(--border)] bg-white p-5 hover:border-[var(--ink)]";
+// The review-answers tile matches the light per-platform price cards it links to.
+const paperTileClass = "lift flex h-full flex-col rounded-xl border paper-card p-5";
 const tileLinkClass = "mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink)]";
 
 // Owner's order (2026-12-15): per-platform services, how we do it, packages, then the request form.
@@ -58,7 +60,7 @@ export default async function HomePage() {
           </div>
           <ul className="reveal mb-14 grid gap-3 md:grid-cols-3">
             <li>
-              <a href="#platforms" className={tileClass}>
+              <a href="#platforms" className={paperTileClass}>
                 <span className="font-medium text-[var(--ink)]">{t["services.answers.title"]}</span>
                 <span className="mt-2 flex-1 whitespace-pre-line text-sm leading-snug text-[var(--ink-muted)]">
                   {t["services.answers.desc"]}

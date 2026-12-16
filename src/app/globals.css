@@ -87,6 +87,12 @@
     --success: #E6E6E2;
     --danger: #F0857D;
 
+    /* Light "paper" cards: the per-platform price list stands out on the black page */
+    --paper: #EDEDEA;
+    --paper-hover: #FFFFFF;
+    --paper-ink: #0A0A0B;
+    --paper-muted: #55555C;
+
     /* Dark sections */
     --night: #0B0B0C;
     --night-card: #1E1E23;
@@ -788,6 +794,33 @@ html[data-lite] .demo-side {
     inset 0 1px 0 rgba(255, 255, 255, 0.05),
     0 0 0 1px rgba(255, 255, 255, 0.02),
     0 18px 50px -24px rgba(255, 255, 255, 0.14);
+}
+
+/* ---------- Light price cards (2026-12-16) ---------- */
+/* Per-platform answer prices are the main offer, so they are light plates with dark text.
+   The card redefines the text tokens for everything inside it, so children keep using var(--ink). */
+.paper-card {
+  --ink: var(--paper-ink);
+  --ink-muted: var(--paper-muted);
+  --ink-subtle: var(--paper-muted);
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--paper-ink);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 14px 40px -18px rgba(255, 255, 255, 0.28);
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.2s ease, box-shadow 0.3s ease;
+}
+.paper-card:hover {
+  background: var(--paper-hover);
+  border-color: var(--paper-hover);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.2),
+    0 18px 50px -16px rgba(255, 255, 255, 0.4);
+}
+.paper-card:focus-visible {
+  outline: 2px solid var(--paper-hover);
+  outline-offset: 3px;
 }
 
 /* ---------- Space: a starfield behind every page (dark theme, 2026-12-16) ---------- */
