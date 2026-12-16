@@ -36,6 +36,7 @@ export default async function HomePage() {
       <section className="relative isolate overflow-hidden pb-16 pt-36 sm:pb-24 sm:pt-44">
         <Landscape id="hero" variant="meadow" className="absolute inset-0 -z-10 h-full w-full" />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent to-[var(--bg)]" aria-hidden="true" />
+        <span className="shooting-star -z-10 left-[12%] top-[18%]" aria-hidden="true" />
 
         <div className="mx-auto max-w-[1240px] px-5 text-center sm:px-8">
           <h1 className="heading-xl rise mx-auto max-w-[16ch]">{t["hero.title"]}</h1>
@@ -155,7 +156,7 @@ export default async function HomePage() {
                   <a
                     href={href}
                     {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="flex items-center gap-3 rounded-xl border border-white/70 bg-white/60 px-4 py-3 text-[15px] text-[var(--ink)] backdrop-blur-md transition-colors hover:bg-white/85"
+                    className="flex items-center gap-3 rounded-xl border border-[var(--border-strong)] bg-white/80 px-4 py-3 text-[15px] text-[var(--ink)] backdrop-blur-md transition-colors hover:bg-white/85"
                   >
                     <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span className="flex min-w-0 flex-col">

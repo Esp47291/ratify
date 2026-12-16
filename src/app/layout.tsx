@@ -79,7 +79,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
       </head>
-      <body className="bg-[var(--surface-warm)] text-[var(--ink)] antialiased">
+      <body className="text-[var(--ink)] antialiased">
+        {/* Space theme: fixed starfield behind every page (pure CSS, see globals.css) */}
+        <div className="starfield" aria-hidden="true" />
         <SiteChrome
           header={<Header />}
           footer={

@@ -145,7 +145,7 @@ function ReviewCard({
       ref={ref}
       data-review-demo
       data-demo-delay={delay}
-      className={`review-demo rounded-[24px] border border-[var(--border)] bg-white/85 p-4 text-left shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] backdrop-blur-md sm:p-5 ${className}`}
+      className={`review-demo rounded-[24px] border border-[var(--border-strong)] bg-white/85 p-4 text-left shadow-[0_0_0_1px_rgba(255,255,255,0.03),0_30px_80px_-30px_rgba(255,255,255,0.18)] backdrop-blur-md sm:p-5 ${className}`}
     >
       {/* Venue */}
       <div className="flex items-center justify-between gap-3">

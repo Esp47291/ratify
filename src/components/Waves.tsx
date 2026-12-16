@@ -1,6 +1,7 @@
 /**
- * Soft section background in the style of the hero: two wide grey waves on black
- * with faint diagonal hatching on top. Kept dark so light text on it stays readable.
+ * Soft section background in the style of the hero: two wide, see-through grey bands
+ * (like faint nebulae) over the page starfield, with faint diagonal hatching on top.
+ * Kept dark so light text on it stays readable.
  * The waves are SVG stretched to the section; the hatching is CSS so its angle stays the same at any size.
  */
 
@@ -13,11 +14,12 @@ interface WavesProps {
   className?: string;
 }
 
-// Dark monochrome (2026-12-16): "pink" and "green" are now two greys, kept as names so callers stay the same.
+// Space theme (2026-12-16): no solid base, so the page stars show through.
+// "pink" and "green" are two strengths of white haze, kept as names so callers stay the same.
+// Each pair is [opacity at the top of the band, opacity at the bottom].
 const colors = {
-  base: ["#000000", "#050506"],
-  pink: ["#0F0F11", "#151517"],
-  green: ["#18181B", "#1F1F22"],
+  pink: [0.05, 0.02],
+  green: [0.075, 0.03],
 };
 
 // Two long waves: an upper one and a lower one, like the hills in the hero.
@@ -27,7 +29,7 @@ const lower =
 
 const HATCH = {
   backgroundImage:
-    "repeating-linear-gradient(-14deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 13px)",
+    "repeating-linear-gradient(-14deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 13px)",
 } as const;
 
 export default function Waves({
@@ -51,25 +53,19 @@ export default function Waves({
         focusable="false"
       >
         <defs>
-          <linearGradient id={g("base")} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor={colors.base[0]} />
-            <stop offset="1" stopColor={colors.base[1]} />
-          </linearGradient>
           <linearGradient id={g("upper")} x1="0" y1="0" x2="0.2" y2="1">
-            <stop offset="0" stopColor={top[0]} />
-            <stop offset="1" stopColor={top[1]} />
+            <stop offset="0" stopColor="#FFFFFF" stopOpacity={top[0]} />
+            <stop offset="1" stopColor="#FFFFFF" stopOpacity={top[1]} />
           </linearGradient>
           <linearGradient id={g("lower")} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor={bottom[0]} />
-            <stop offset="1" stopColor={bottom[1]} />
+            <stop offset="0" stopColor="#FFFFFF" stopOpacity={bottom[0]} />
+            <stop offset="1" stopColor="#FFFFFF" stopOpacity={bottom[1]} />
           </linearGradient>
           <linearGradient id={g("sheen")} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.06" />
             <stop offset="0.3" stopColor="#FFFFFF" stopOpacity="0" />
           </linearGradient>
         </defs>
-
-        <rect width="1440" height="720" fill={`url(#${g("base")})`} />
 
         <path d={upper} fill={`url(#${g("upper")})`} />
         <path d={upper} fill={`url(#${g("sheen")})`} />
@@ -79,8 +75,6 @@ export default function Waves({
       </svg>
       {/* Faint diagonal lines over everything, as in the hero fields */}
       <div className="absolute inset-0" style={HATCH} />
-      {/* Fade to the page colour at the bottom, so the next section starts without a hard edge */}
-      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[var(--bg)]" />
     </div>
   );
 }
