@@ -74,8 +74,8 @@ export default function OrderModal({ isOpen, onClose, defaultService = "" }: Ord
       style={{ background: "rgba(27,42,74,0.45)", backdropFilter: "blur(8px)" }}
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="modal-content w-full max-w-lg max-h-[92vh] overflow-y-auto bg-white border border-zinc-200 rounded-xl shadow-xl shadow-zinc-900/8">
-        <div className="px-8 pt-8 pb-6 border-b border-zinc-200 flex items-start justify-between gap-4">
+      <div className="modal-content w-full max-w-lg max-h-[92dvh] overflow-y-auto bg-white border border-zinc-200 rounded-xl shadow-xl shadow-zinc-900/8">
+        <div className="px-5 pt-6 pb-5 sm:px-8 sm:pt-8 sm:pb-6 border-b border-zinc-200 flex items-start justify-between gap-4">
           <div>
             <h2 className="text-lg font-semibold text-zinc-900">Оставить заявку</h2>
             <p className="text-zinc-500 text-sm mt-1">Свяжемся, уточним задачу и предложим решение</p>
@@ -90,7 +90,7 @@ export default function OrderModal({ isOpen, onClose, defaultService = "" }: Ord
           </button>
         </div>
 
-        <div className="p-8">
+        <div className="p-5 sm:p-8">
           {success ? (
             <div className="text-center py-8">
               <div className="w-20 h-20 rounded-full bg-green-500/10 border border-green-500/30 flex items-center justify-center mx-auto mb-6">

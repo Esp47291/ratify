@@ -183,3 +183,27 @@ CREATE TABLE IF NOT EXISTS worker_services (
 );
 
 CREATE INDEX IF NOT EXISTS worker_services_worker_idx ON worker_services (worker_id);
+
+-- ---------- Site: пакеты и цены, владелец правит в /admin/products ----------
+CREATE TABLE IF NOT EXISTS products (
+  id SERIAL PRIMARY KEY,
+  slug TEXT NOT NULL,
+  kind TEXT NOT NULL DEFAULT 'package',
+  title TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  includes TEXT NOT NULL DEFAULT '',
+  price TEXT NOT NULL,
+  featured INTEGER NOT NULL DEFAULT 0,
+  visible INTEGER NOT NULL DEFAULT 1,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS products_slug_idx ON products (slug);
+
+-- ---------- Site: тексты разделов, владелец правит в /admin/texts ----------
+CREATE TABLE IF NOT EXISTS site_texts (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+);

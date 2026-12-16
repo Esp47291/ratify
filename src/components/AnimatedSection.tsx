@@ -1,55 +1,18 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 
 interface AnimatedSectionProps {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
+  /** Kept for existing call sites; the CSS reveal has no per-item delay. */
   delay?: number;
   direction?: "up" | "left" | "right" | "fade";
 }
 
-export default function AnimatedSection({
-  children,
-  className = "",
-  delay = 0,
-  direction = "up",
-}: AnimatedSectionProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => setVisible(true), delay);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [delay]);
-
-  const transforms: Record<string, string> = {
-    up: "translateY(40px)",
-    left: "translateX(-40px)",
-    right: "translateX(40px)",
-    fade: "none",
-  };
-
-  return (
-    <div
-      ref={ref}
-      className={className}
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? "none" : transforms[direction],
-        transition: `opacity 0.7s ease, transform 0.7s ease`,
-      }}
-    >
-      {children}
-    </div>
-  );
+/**
+ * Block that rises into place as it scrolls in, with CSS only (`.reveal` in globals.css).
+ * No JavaScript: the content is visible straight away on slow connections and old phones,
+ * and browsers without scroll-driven animations simply show it without the effect.
+ */
+export default function AnimatedSection({ children, className = "" }: AnimatedSectionProps) {
+  return <div className={`reveal ${className}`}>{children}</div>;
 }

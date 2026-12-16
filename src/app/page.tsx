@@ -1,240 +1,156 @@
 import type { CSSProperties } from "react";
+import { ArrowRight, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Mail, MessageCircle, Phone, Send } from "lucide-react";
-import DotArt, { type DotArtShape } from "@/components/DotArt";
-import ExitIntentModal from "@/components/ExitIntentModal";
 import Landscape from "@/components/Landscape";
-import ServiceCta from "@/components/ServiceCta";
-import ContactForm from "@/components/home/ContactForm";
-import FaqList from "@/components/home/FaqList";
-import HeroConsole from "@/components/home/HeroConsole";
-import ServicesShowcase from "@/components/home/ServicesShowcase";
-import { EMAIL, EMAIL_MAILTO, PHONE_DISPLAY, PHONE_TEL, TELEGRAM_HANDLE, TELEGRAM_URL } from "@/lib/contacts";
-import { faqs, processSteps } from "@/lib/services-data";
+import PackageCards from "@/components/PackageCards";
+import PlatformCards from "@/components/PlatformCards";
+import RequestForm from "@/components/home/RequestForm";
+import ReviewDemo from "@/components/review-demo/ReviewDemo";
+import Waves from "@/components/Waves";
+import { EMAIL, EMAIL_MAILTO, TELEGRAM_HANDLE, TELEGRAM_URL } from "@/lib/contacts";
+import { getCatalog } from "@/lib/products";
+import { services } from "@/lib/services-data";
+import { getSiteTexts, withTexts } from "@/lib/site-texts";
 
-// Tools we work in (not clients): names only, no third-party logos.
-const platforms = ["Яндекс.Директ", "Яндекс Метрика", "Яндекс.Бизнес", "Яндекс Карты", "Поиск Google"];
 
-// Draft copy, awaiting owner confirmation (see CLAUDE.md).
-const principles: { shape: DotArtShape; title: string; desc: string }[] = [
-  {
-    shape: "report",
-    title: "Прозрачная отчётность",
-    desc: "Регулярно показываем расходы, заявки, позиции и трафик, а не общие слова.",
-  },
-  {
-    shape: "shield",
-    title: "Честные методы",
-    desc: "Без накрутки поведенческих факторов и покупных отзывов: только то, что не подведёт ваш сайт.",
-  },
-  {
-    shape: "chat",
-    title: "Связь в мессенджерах",
-    desc: "Пишите в Telegram, WhatsApp, Max или VK, чтобы быстро уточнять детали по задаче.",
-  },
-];
+// Prices come from /admin/products, texts from /admin/texts; the page re-reads them at most once a minute.
+export const revalidate = 60;
 
-const shortcuts = [
-  {
-    word: "/калькулятор",
-    title: "Посчитать бюджет",
-    desc: "Сколько кликов, заявок и выручки даст реклама при ваших цифрах.",
-    href: "/calculator",
-  },
-  {
-    word: "/цены",
-    title: "Посмотреть цены",
-    desc: "Что стоит фиксированно, а что считаем после короткого брифа.",
-    href: "/prices",
-  },
-];
+const STEP_COUNT = 4;
 
-const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
+const tileClass =
+  "lift flex h-full flex-col rounded-xl border border-[var(--border)] bg-white p-5 hover:border-[var(--ink)]";
+const tileLinkClass = "mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink)]";
 
-export default function HomePage() {
+// Owner's order (2026-12-15): per-platform services, how we do it, packages, then the request form.
+export default async function HomePage() {
+  const [catalog, t] = await Promise.all([getCatalog(), getSiteTexts()]);
+  const steps = Array.from({ length: STEP_COUNT }, (_, i) => ({
+    title: t[`process.step${i + 1}.title`],
+    desc: t[`process.step${i + 1}.desc`],
+  })).filter((step) => step.title);
+
   return (
     <main className="overflow-x-clip">
-      <ExitIntentModal />
-
       {/* HERO */}
       <section className="relative isolate overflow-hidden pb-16 pt-36 sm:pb-24 sm:pt-44">
         <Landscape id="hero" variant="meadow" className="absolute inset-0 -z-10 h-full w-full" />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent to-white" aria-hidden="true" />
 
         <div className="mx-auto max-w-[1240px] px-5 text-center sm:px-8">
-          <h1 className="heading-xl rise mx-auto max-w-[15ch]">Клиенты из поиска, рекламы и карт</h1>
-          <p className="lead rise mx-auto mt-6 max-w-[54ch]" style={delay(90)}>
-            Настраиваем Яндекс.Директ, продвигаем сайты, проводим аудит и ведём карточки в Яндекс.Бизнесе. Без накруток,
-            с понятными цифрами.
-          </p>
-          <div className="rise mt-9 flex flex-col justify-center gap-3 sm:flex-row" style={delay(180)}>
-            <ServiceCta label="Оставить заявку" className="btn-primary min-w-[200px]" />
-            <a
-              href={TELEGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary min-w-[200px]"
-            >
-              <Send className="h-4 w-4" aria-hidden="true" />
-              Написать в Telegram
-            </a>
-          </div>
-
-          <div className="rise mx-auto mt-16 max-w-[920px] sm:mt-24" style={delay(320)}>
-            <HeroConsole />
+          <h1 className="heading-xl rise mx-auto max-w-[16ch]">{t["hero.title"]}</h1>
+          <p className="lead rise mx-auto mt-6 max-w-[56ch] whitespace-pre-line">{t["hero.lead"]}</p>
+          <div className="rise mt-10 sm:mt-12" style={{ "--d": "180ms" } as CSSProperties}>
+            <ReviewDemo />
           </div>
         </div>
       </section>
 
-      {/* PLATFORMS */}
-      <section className="border-b border-[var(--border)] bg-white">
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-5 px-5 py-10 sm:px-8 lg:flex-row lg:items-center lg:gap-16">
-          <p className="shrink-0 text-[15px] leading-snug text-[var(--ink-muted)]">
-            Работаем в инструментах,
-            <br className="hidden lg:block" /> которыми пользуются ваши клиенты:
-          </p>
-          <ul className="flex flex-wrap items-center gap-x-10 gap-y-3">
-            {platforms.map((name) => (
-              <li key={name} className="text-lg font-medium tracking-[-0.02em] text-[var(--ink)]">
-                {name}
+      {/* WHAT WE DO: per-platform services, prices from /admin/products */}
+      <section id="services" className="relative isolate scroll-mt-24 overflow-hidden py-24 sm:py-32">
+        <Waves id="services" variant="pink" className="absolute inset-0 -z-10" />
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+          <div className="reveal mb-8 max-w-2xl">
+            <span className="section-label">{t["services.label"]}</span>
+            <h2 className="heading-lg">{t["services.title"]}</h2>
+            <p className="lead mt-5 max-w-[52ch] whitespace-pre-line">{t["services.lead"]}</p>
+          </div>
+          <ul className="reveal mb-14 grid gap-3 md:grid-cols-3">
+            <li>
+              <a href="#platforms" className={tileClass}>
+                <span className="font-medium text-[var(--ink)]">{t["services.answers.title"]}</span>
+                <span className="mt-2 flex-1 whitespace-pre-line text-sm leading-snug text-[var(--ink-muted)]">
+                  {t["services.answers.desc"]}
+                </span>
+                <span className={tileLinkClass}>
+                  Цены по площадкам <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </a>
+            </li>
+            {services.map((base) => withTexts(base, t)).map((s) => (
+              <li key={s.slug}>
+                <Link href={`/services/${s.slug}`} className={tileClass}>
+                  <span className="font-medium text-[var(--ink)]">{s.title}</span>
+                  <span className="mt-2 flex-1 text-sm leading-snug text-[var(--ink-muted)]">{s.short}</span>
+                  <span className={tileLinkClass}>
+                    Что входит <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
 
-      {/* SERVICES */}
-      <section className="bg-white py-24 sm:py-32">
-        <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-          <ServicesShowcase />
+          <h3 id="platforms" className="mb-4 scroll-mt-24 text-xl font-medium text-[var(--ink)]">
+            {t["services.platforms.title"]}
+          </h3>
+          <PlatformCards
+            platforms={catalog.platforms}
+            searchPlaceholder={t["services.search"]}
+            customHint={t["services.custom.hint"]}
+            customPrice={t["services.custom.price"]}
+          />
         </div>
       </section>
 
       {/* PROCESS */}
-      <section className="bg-white pb-24 sm:pb-32">
+      <section className="relative isolate overflow-hidden py-24 sm:py-32">
+        <Waves id="process" variant="green" className="absolute inset-0 -z-10" />
         <div className="mx-auto grid max-w-[1240px] gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
           <div>
-            <span className="section-label">Как мы работаем</span>
-            <h2 className="heading-lg max-w-[14ch]">От заявки до первых отчётов</h2>
-            <p className="lead mt-5 max-w-[40ch]">
-              Сначала разбираемся в задаче, потом называем стоимость и сроки. Никаких работ без согласованного плана.
-            </p>
+            <span className="section-label">{t["process.label"]}</span>
+            <h2 className="heading-lg max-w-[14ch]">{t["process.title"]}</h2>
+            <p className="lead mt-5 max-w-[40ch] whitespace-pre-line">{t["process.lead"]}</p>
           </div>
           <ol className="grid gap-x-10 sm:grid-cols-2">
-            {processSteps.map((step, i) => (
-              <li key={step.title} className="border-t border-[var(--ink)] pb-10 pt-5">
+            {steps.map((step, i) => (
+              <li key={i} className="reveal border-t border-[var(--ink)] pb-10 pt-5">
                 <span className="mono text-sm text-[var(--ink-subtle)]">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-6 text-xl font-medium text-[var(--ink)]">{step.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-[var(--ink-muted)]">{step.desc}</p>
+                <p className="mt-2 whitespace-pre-line text-[15px] leading-relaxed text-[var(--ink-muted)]">{step.desc}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* SHORTCUTS */}
-      <section className="bg-white pb-24 sm:pb-32">
-        <div className="mx-auto grid max-w-[1240px] gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-20">
-          <div>
-            <h2 className="heading-lg max-w-[14ch]">Начните с цифр, а не со звонка</h2>
-            <p className="lead mt-5 max-w-[40ch]">Посчитайте бюджет или посмотрите цены. Без обязательств.</p>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {shortcuts.map((s) => (
-              <Link
-                key={s.href}
-                href={s.href}
-                className="card-bg card-bg-hover group flex min-h-[200px] flex-col justify-between p-6"
-              >
-                <span className="mono text-[1.75rem] leading-none tracking-[-0.04em] text-[var(--border-strong)] transition-colors group-hover:text-[var(--ink-subtle)]">
-                  {s.word}
-                </span>
-                <span className="mt-8 flex items-end justify-between gap-4">
-                  <span>
-                    <span className="block text-[17px] font-medium text-[var(--ink)]">{s.title}</span>
-                    <span className="mt-1 block text-sm leading-snug text-[var(--ink-muted)]">{s.desc}</span>
-                  </span>
-                  <ArrowRight
-                    className="h-4 w-4 shrink-0 text-[var(--ink)] transition-transform group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PRINCIPLES + FAQ (dark) */}
-      <section className="section-dark py-24 sm:py-32">
-        <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="section-label">Принципы</span>
-            <h2 className="heading-lg">Честно по умолчанию</h2>
-            <p className="mt-5 text-lg leading-relaxed text-[var(--night-muted)]">
-              Не обещаем того, что нельзя гарантировать, и не используем методы, из-за которых сайт или карточка могут
-              попасть под санкции поисковиков.
-            </p>
-            <Link href="/guarantees" className="btn-secondary btn-sm mt-8">
-              Что мы гарантируем
-            </Link>
-          </div>
-
-          <ul className="mt-16 grid gap-3 md:grid-cols-3">
-            {principles.map((p) => (
-              <li
-                key={p.title}
-                className="rounded-[var(--round-lg)] border border-[var(--night-line)] bg-[var(--night-raised)] p-6"
-              >
-                <DotArt shape={p.shape} className="mx-auto mb-6 h-40 w-full max-w-[260px]" />
-                <h3 className="text-lg font-medium text-[var(--night-ink)]">{p.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-[var(--night-muted)]">{p.desc}</p>
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-28 grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
-            <div>
-              <h2 className="heading-lg">Частые вопросы</h2>
-              <p className="mt-5 max-w-[36ch] text-lg leading-relaxed text-[var(--night-muted)]">
-                Не нашли ответ? Спросите в Telegram, ответим по делу.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-2">
-                <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="btn-inverse btn-sm">
-                  Задать вопрос
-                </a>
-                <Link href="/faq" className="btn-secondary btn-sm">
-                  Все вопросы
-                </Link>
-              </div>
+      {/* PACKAGES */}
+      {(catalog.packages.length > 0 || catalog.extras.length > 0) && (
+        <section id="packages" className="relative isolate scroll-mt-24 overflow-hidden py-24 sm:py-32">
+          <Waves id="packages" variant="mix" className="absolute inset-0 -z-10" />
+          <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+            <div className="reveal mb-8 max-w-2xl">
+              <span className="section-label">{t["packages.label"]}</span>
+              <h2 className="heading-lg">{t["packages.title"]}</h2>
+              <p className="lead mt-5 max-w-[52ch] whitespace-pre-line">{t["packages.lead"]}</p>
             </div>
-            <FaqList items={faqs} />
+            <PackageCards packages={catalog.packages} extras={catalog.extras} />
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* CONTACT */}
-      <section id="contact" className="scroll-mt-24 bg-white py-24 sm:py-32">
+      <section id="request" className="relative isolate scroll-mt-24 overflow-hidden py-24 sm:py-32">
+        <Waves id="request" variant="pink" className="absolute inset-0 -z-10" />
         <div className="mx-auto grid max-w-[1240px] gap-6 px-5 sm:px-8 lg:grid-cols-2 lg:gap-10">
-          <div className="lg:py-6 lg:pr-8">
-            <h2 className="heading-lg">Расскажите о задаче</h2>
-            <p className="lead mb-10 mt-5 max-w-[44ch]">
-              Оставьте контакты: вернёмся с уточняющими вопросами и предложим, с чего начать.
-            </p>
-            <ContactForm />
+          <div className="reveal lg:py-6 lg:pr-8">
+            <h2 className="heading-lg">{t["request.title"]}</h2>
+            <p className="lead mb-10 mt-5 max-w-[44ch] whitespace-pre-line">{t["request.lead"]}</p>
+            <RequestForm
+              packages={[...catalog.packages, ...catalog.platforms].map(({ slug, title }) => ({ slug, title }))}
+            />
           </div>
 
-          <div className="relative isolate flex min-h-[480px] flex-col justify-between overflow-hidden rounded-[28px] p-6 sm:p-10">
+          <div className="relative isolate flex min-h-[480px] flex-col overflow-hidden rounded-[28px] p-6 sm:p-10">
             <Landscape id="contact" variant="dawn" className="absolute inset-0 -z-10 h-full w-full" />
             <p className="max-w-[18ch] text-[clamp(1.75rem,3.2vw,2.5rem)] font-medium leading-[1.12] tracking-[-0.03em] text-[var(--ink)]">
-              Сначала разберёмся в задаче, потом назовём стоимость и сроки.
+              {t["request.panel"]}
             </p>
-            <ul className="mt-10 space-y-2">
+            <p className="mt-4 max-w-[34ch] text-[15px] leading-relaxed text-[var(--ink-muted)]">{t["request.panelNote"]}</p>
+            <ul className="mt-auto space-y-2 pt-10">
               {[
-                { icon: Phone, label: PHONE_DISPLAY, href: PHONE_TEL, external: false },
-                { icon: Mail, label: EMAIL, href: EMAIL_MAILTO, external: false },
-                { icon: MessageCircle, label: TELEGRAM_HANDLE, href: TELEGRAM_URL, external: true },
-              ].map(({ icon: Icon, label, href, external }) => (
+                { icon: Mail, name: "Почта", label: EMAIL, href: EMAIL_MAILTO, external: false },
+                { icon: MessageCircle, name: "Telegram", label: TELEGRAM_HANDLE, href: TELEGRAM_URL, external: true },
+              ].map(({ icon: Icon, name, label, href, external }) => (
                 <li key={href}>
                   <a
                     href={href}
@@ -242,7 +158,10 @@ export default function HomePage() {
                     className="flex items-center gap-3 rounded-xl border border-white/70 bg-white/60 px-4 py-3 text-[15px] text-[var(--ink)] backdrop-blur-md transition-colors hover:bg-white/85"
                   >
                     <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span className="min-w-0 truncate">{label}</span>
+                    <span className="flex min-w-0 flex-col">
+                      <span className="text-xs text-[var(--ink-muted)]">{name}</span>
+                      <span className="truncate">{label}</span>
+                    </span>
                     {external && <ArrowUpRight className="ml-auto h-4 w-4 opacity-50" aria-hidden="true" />}
                   </a>
                 </li>
@@ -251,6 +170,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
     </main>
   );
 }

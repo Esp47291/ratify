@@ -262,3 +262,40 @@ export const workerServices = pgTable(
   },
   (table) => [index("worker_services_worker_idx").on(table.workerId)],
 );
+
+/**
+ * Пакеты и цены на сайте-витрине. Владелец правит их в /admin/products.
+ *
+ * Пока таблица пустая, сайт показывает пакеты из `src/lib/offer-data.ts`.
+ * `kind`: 'package' — карточка пакета, 'extra' — строка под карточками.
+ * `includes` — что входит, по одному пункту на строку.
+ */
+export const products = pgTable(
+  "products",
+  {
+    id: serial("id").primaryKey(),
+    slug: text("slug").notNull(),
+    kind: text("kind").notNull().default("package"),
+    title: text("title").notNull(),
+    description: text("description").notNull().default(""),
+    includes: text("includes").notNull().default(""),
+    price: text("price").notNull(),
+    featured: integer("featured").notNull().default(0),
+    visible: integer("visible").notNull().default(1),
+    sortOrder: integer("sort_order").notNull().default(0),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  },
+  (table) => [uniqueIndex("products_slug_idx").on(table.slug)],
+);
+
+/**
+ * Тексты сайта-витрины, которые владелец правит в /admin/texts.
+ *
+ * Ключи и исходные тексты описаны в `src/lib/site-texts.ts`. Строки нет —
+ * на сайте исходный текст; владелец очистил поле — строка удаляется.
+ */
+export const siteTexts = pgTable("site_texts", {
+  key: text("key").primaryKey(),
+  value: text("value").notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});

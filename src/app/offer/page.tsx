@@ -58,7 +58,7 @@ export default function OfferPage() {
             <h2 className="text-xl font-bold text-zinc-900 mt-8 mb-4">7. Контакты и реквизиты Исполнителя</h2>
             <p>
               ratify<br />
-              Email: <a href="mailto:gipno262@gmail.com" className="text-teal-700 hover:underline">gipno262@gmail.com</a><br />
+              Email: <a href="mailto:local.seo@mail.ru" className="text-teal-700 hover:underline">local.seo@mail.ru</a><br />
               Телефон: <a href="tel:+79373717757" className="text-teal-700 hover:underline">+7 937 371 77 57</a><br />
               Telegram: <a href="https://t.me/Manager_Seo_Smm" className="text-teal-700 hover:underline">@Manager_Seo_Smm</a><br />
               Реквизиты Исполнителя предоставляются по запросу.

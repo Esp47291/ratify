@@ -18,6 +18,8 @@ export default async function AdminLayout({ children }: { children: ReactNode })
         { href: "/admin/tasks", label: "Задания" },
         { href: "/admin/workers", label: "Исполнители" },
         { href: "/admin/ratings", label: "Рейтинги" },
+        { href: "/admin/products", label: "Пакеты и цены" },
+        { href: "/admin/texts", label: "Тексты сайта" },
       ]}
       actions={
         <form action={logoutAction}>

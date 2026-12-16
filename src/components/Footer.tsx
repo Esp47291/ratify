@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Logo from "@/components/Logo";
 import ServiceCta from "@/components/ServiceCta";
-import { EMAIL, EMAIL_MAILTO, PHONE_DISPLAY, PHONE_TEL, TELEGRAM_HANDLE, TELEGRAM_URL } from "@/lib/contacts";
+import { EMAIL, EMAIL_MAILTO, TELEGRAM_HANDLE, TELEGRAM_URL } from "@/lib/contacts";
 import { services } from "@/lib/services-data";
 
 const columns = [
@@ -11,19 +11,13 @@ const columns = [
     links: services.map((s) => ({ name: s.title, href: `/services/${s.slug}` })),
   },
   {
-    title: "Компания",
+    title: "О нас",
     links: [
       { name: "О нас", href: "/about" },
-      { name: "Гарантии", href: "/guarantees" },
+      { name: "Гарантии", href: "/about#guarantees" },
+      { name: "Частые вопросы", href: "/about#faq" },
       { name: "Контакты", href: "/contacts" },
-    ],
-  },
-  {
-    title: "Полезное",
-    links: [
       { name: "Цены", href: "/prices" },
-      { name: "Калькулятор бюджета", href: "/calculator" },
-      { name: "Частые вопросы", href: "/faq" },
     ],
   },
 ];
@@ -60,8 +54,8 @@ export default function Footer() {
               <Logo />
             </Link>
             <p className="text-[var(--night-muted)]">
-              Интернет-маркетинг: Яндекс.Директ, SEO, аудит сайта и ведение карточек на картах. Честные методы и
-              понятные отчёты.
+              Репутация бизнеса на картах: ответы на отзывы, отзывы настоящих гостей и ведение карточек
+              в Яндекс Картах, 2ГИС и Google.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -91,11 +85,6 @@ export default function Footer() {
           <div>
             <h2 className="mb-4 text-sm font-normal tracking-normal text-[var(--night-muted)]">Контакты</h2>
             <ul className="space-y-3">
-              <li>
-                <a href={PHONE_TEL} className={linkClass}>
-                  {PHONE_DISPLAY}
-                </a>
-              </li>
               <li>
                 <a href={EMAIL_MAILTO} className={`${linkClass} break-all`}>
                   {EMAIL}

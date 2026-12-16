@@ -1,55 +1,85 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MessageCircle } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
-import ServiceCta from "@/components/ServiceCta";
+import PageHero from "@/components/PageHero";
+import PackageCards from "@/components/PackageCards";
+import PlatformCards from "@/components/PlatformCards";
 import ServiceIcon from "@/components/ServiceIcon";
+import { TELEGRAM_URL } from "@/lib/contacts";
+import { getCatalog } from "@/lib/products";
+import { getSiteTexts, withTexts } from "@/lib/site-texts";
 import { services } from "@/lib/services-data";
 
 export const metadata: Metadata = {
   title: "Цены",
-  description: "Стоимость услуг: ведение карточки в Яндекс.Бизнесе от 9 900 ₽/мес, остальные услуги считаем индивидуально.",
+  description:
+    "Цены на пакеты «Репутация на картах» и на ответы на отзывы на отдельных площадках: Яндекс Карты, 2ГИС, Авито, маркетплейсы и другие.",
 };
 
-export default function PricesPage() {
+
+// Prices come from /admin/products; the page re-reads them at most once a minute.
+export const revalidate = 60;
+
+export default async function PricesPage() {
+  const [catalog, t] = await Promise.all([getCatalog(), getSiteTexts()]);
+  const allServices = services.map((s) => withTexts(s, t));
   return (
     <main className="pt-28 pb-24">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AnimatedSection>
-          <div className="text-center mb-12">
-            <span className="section-label">Цены</span>
-            <h1 className="text-4xl sm:text-5xl font-bold text-zinc-900 mb-5">Сколько это стоит</h1>
-            <p className="text-zinc-500 max-w-2xl mx-auto leading-relaxed">
-              Там, где цену можно назвать заранее, мы её называем. Остальное считаем после короткого брифа, потому что
-              задачи и ниши слишком разные.
-            </p>
-          </div>
-        </AnimatedSection>
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+        <PageHero
+          id="prices"
+          variant="sage"
+          label="Цены"
+          title="Сколько это стоит"
+          lead="Там, где цену можно назвать заранее, мы её называем. Остальное считаем после разбора карточки или короткого брифа."
+        />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-10">
-          {services.map((s, i) => (
+        <h2 className="heading-md mb-6">Ответы на отдельных площадках</h2>
+        <PlatformCards
+          platforms={catalog.platforms}
+          searchPlaceholder={t["services.search"]}
+          customHint={t["services.custom.hint"]}
+          customPrice={t["services.custom.price"]}
+        />
+
+        <h2 className="heading-md mb-6 mt-20">{t["packages.title"]}</h2>
+        <PackageCards packages={catalog.packages} extras={catalog.extras} />
+
+        <h2 className="heading-md mb-6 mt-20">Подробнее об услугах</h2>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {allServices.map((s, i) => (
             <AnimatedSection key={s.slug} delay={i * 80}>
-              <div className="card-bg card-bg-hover rounded-2xl p-6 h-full flex flex-col">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-teal-50 text-[var(--accent)] flex items-center justify-center">
-                    <ServiceIcon name={s.icon} className="w-5 h-5" />
-                  </div>
-                  <h2 className="font-bold text-zinc-900">{s.title}</h2>
+              <div className="card-bg card-bg-hover flex h-full flex-col p-6">
+                <div className="mb-3 flex items-center gap-3">
+                  <ServiceIcon name={s.icon} className="h-5 w-5 text-[var(--ink)]" />
+                  <h3 className="font-medium text-[var(--ink)]">{s.title}</h3>
                 </div>
-                <p className="text-2xl font-bold text-zinc-900 mb-2">{s.price}</p>
-                <p className="text-sm text-zinc-500 leading-relaxed mb-5 flex-1">{s.short}</p>
-                <Link href={`/services/${s.slug}`} className="text-sm font-semibold text-[var(--accent)]">
+                <p className="mb-2 text-xl font-medium text-[var(--ink)]">{s.price}</p>
+                <p className="mb-5 flex-1 text-sm leading-relaxed text-[var(--ink-muted)]">{s.short}</p>
+                <Link href={`/services/${s.slug}`} className="text-sm font-medium text-[var(--ink)] underline-offset-4 hover:underline">
                   Что входит →
                 </Link>
               </div>
             </AnimatedSection>
           ))}
-        </div>
-
-        <p className="text-sm text-zinc-500 text-center leading-relaxed mb-8">
-          Рекламный бюджет и стоимость работ обсуждаются отдельно. Точную смету готовим после брифа.
-        </p>
-        <div className="text-center">
-          <ServiceCta label="Рассчитать стоимость" />
+          <AnimatedSection delay={allServices.length * 80}>
+            <a
+              href={TELEGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card-bg card-bg-hover flex h-full flex-col p-6"
+            >
+              <div className="mb-3 flex items-center gap-3">
+                <MessageCircle className="h-5 w-5 text-[var(--ink)]" aria-hidden="true" />
+                <h3 className="font-medium text-[var(--ink)]">Остались вопросы?</h3>
+              </div>
+              <p className="mb-5 flex-1 text-sm leading-relaxed text-[var(--ink-muted)]">
+                Напишите нам в Telegram: подскажем, что подойдёт вашему бизнесу.
+              </p>
+              <span className="text-sm font-medium text-[var(--ink)]">Написать в Telegram ↗</span>
+            </a>
+          </AnimatedSection>
         </div>
       </div>
     </main>
