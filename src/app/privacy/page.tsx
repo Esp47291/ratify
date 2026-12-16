@@ -1,8 +1,11 @@
 ﻿import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Политика конфиденциальности — ratify",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Политика конфиденциальности",
+  description: "Как ratify обрабатывает и хранит персональные данные из заявок на сайте.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Публичная оферта",
-};
+  description: "Публичная оферта ratify: условия оказания услуг по работе с отзывами и репутацией на картах.",
+  path: "/offer",
+});
 
 export default function OfferPage() {
   return (

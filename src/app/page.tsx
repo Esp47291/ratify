@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { ArrowRight, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import Link from "next/link";
@@ -9,9 +10,19 @@ import ReviewDemo from "@/components/review-demo/ReviewDemo";
 import Waves from "@/components/Waves";
 import { EMAIL, EMAIL_MAILTO, TELEGRAM_HANDLE, TELEGRAM_URL } from "@/lib/contacts";
 import { getCatalog } from "@/lib/products";
+import { pageMeta } from "@/lib/seo";
 import { services } from "@/lib/services-data";
 import { getSiteTexts, withTexts } from "@/lib/site-texts";
 
+
+export const metadata: Metadata = pageMeta({
+  // The layout's "%s | ratify" template doesn't apply to the root page itself, so the brand is written here.
+  title: "Поднять рейтинг | ratify",
+  description:
+    "Поднимаем рейтинг на картах: отвечаем на отзывы в Яндекс Картах, 2ГИС, Google, на Авито и маркетплейсах и собираем отзывы настоящих гостей.",
+  path: "/",
+  absoluteTitle: true,
+});
 
 // Prices come from /admin/products, texts from /admin/texts; the page re-reads them at most once a minute.
 export const revalidate = 60;

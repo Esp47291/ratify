@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { CheckCircle, ChevronDown, X } from "lucide-react";
 import PageHero from "@/components/PageHero";
@@ -9,11 +10,12 @@ import { aboutApproach, guaranteePromises, parseFaq } from "@/lib/about-data";
 import { services } from "@/lib/services-data";
 import { getSiteTexts, lines, withTexts } from "@/lib/site-texts";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "О нас",
   description:
-    "ratify — репутация бизнеса на картах: кто мы, что гарантируем и ответы на частые вопросы.",
-};
+    "Как ratify работает с отзывами на картах и площадках: отвечаем на настоящие отзывы, не пишем и не покупаем их. Гарантии и ответы на частые вопросы.",
+  path: "/about",
+});
 
 // Texts can change in /admin/texts.
 export const revalidate = 60;
