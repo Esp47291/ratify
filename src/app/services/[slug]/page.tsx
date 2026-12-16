@@ -6,6 +6,7 @@ import AnimatedSection from "@/components/AnimatedSection";
 import ServiceCta from "@/components/ServiceCta";
 import ServiceIcon from "@/components/ServiceIcon";
 import { getService, services } from "@/lib/services-data";
+import { seoMeta } from "@/lib/seo";
 import { getSiteTexts, withTexts } from "@/lib/site-texts";
 
 // Texts and price can change in /admin/texts.
@@ -21,12 +22,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const base = getService(slug);
   if (!base) return {};
-  const service = withTexts(base, await getSiteTexts());
-  return {
-    title: service.title,
-    description: service.intro,
-    alternates: { canonical: `/services/${service.slug}` },
-  };
+  return seoMeta(`service-${base.slug}`, `/services/${base.slug}`);
 }
 
 export default async function ServicePage({ params }: PageProps) {

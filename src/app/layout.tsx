@@ -34,21 +34,16 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "ratify — репутация на картах под ключ: ответы на отзывы и отзывы настоящих гостей",
+    default: "Поднять рейтинг | ratify",
     template: "%s | ratify",
   },
   description:
-    "Отвечаем на отзывы в Яндекс Картах и 2ГИС, собираем отзывы настоящих гостей через QR-бота и сразу сообщаем о негативе в Telegram. Отчёт раз в неделю.",
-  keywords:
-    "ответы на отзывы, репутация на картах, отзывы яндекс карты, отзывы 2гис, управление репутацией, настройка яндекс директ",
-  alternates: {
-    canonical: "/",
-  },
+    "Поднимаем рейтинг на картах: отвечаем на отзывы в Яндекс Картах, 2ГИС, Google, на Авито и маркетплейсах и собираем отзывы настоящих гостей.",
+  // No canonical here: every public page sets its own (src/lib/seo.ts), otherwise pages inherit "/".
   openGraph: {
-    title: "ratify — репутация на картах под ключ",
-    description: "Ответы на отзывы, отзывы настоящих гостей через QR-бота и сигнал о негативе в Telegram.",
+    title: "Поднять рейтинг | ratify",
+    description: "Поднимаем рейтинг на картах: ответы на отзывы и отзывы настоящих гостей.",
     type: "website",
-    url: siteUrl,
     siteName: "ratify",
     locale: "ru_RU",
   },
@@ -66,6 +61,7 @@ const organizationJsonLd = {
   description:
     "Репутация заведений на картах: ответы на отзывы, отзывы настоящих гостей, сигнал о негативе. Ведение карточек в Яндекс Картах, 2ГИС и Google.",
   email: EMAIL,
+  areaServed: { "@type": "Country", name: "Россия" },
   availableLanguage: "Russian",
 };
 

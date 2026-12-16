@@ -17,6 +17,9 @@ export interface Service {
   forWho: string[];
   steps: ProcessStep[];
   note?: string;
+  /** Default search title and description; the owner can change them in /admin/texts, section «Поиск». */
+  seoTitle: string;
+  seoDescription: string;
 }
 
 export const services: Service[] = [
@@ -48,6 +51,9 @@ export const services: Service[] = [
       { title: "Отчёт", desc: "Раз в неделю показываем, что пришло и что сделано." },
     ],
     note: "Отзывы только от ваших настоящих гостей: мы помогаем их собирать, но не пишем, не покупаем и не просим только довольных.",
+    seoTitle: "Репутация на картах",
+    seoDescription:
+      "Управление репутацией в Яндекс Картах и 2ГИС: отвечаем на все отзывы, в том числе на негатив, собираем отзывы настоящих гостей через QR и сразу сообщаем о низких оценках.",
   },
   {
     slug: "listings",
@@ -73,6 +79,9 @@ export const services: Service[] = [
       { title: "Ведение", desc: "Отвечаем на отзывы и помогаем собирать новые." },
     ],
     note: "Отзывы только от ваших настоящих клиентов: мы не пишем и не покупаем отзывы.",
+    seoTitle: "Ведение карточек",
+    seoDescription:
+      "Оформляем и ведём карточку организации в Яндекс Картах, 2ГИС и Google: описание, часы работы, фото, ответы на отзывы и сбор новых отзывов от настоящих клиентов.",
   },
 ];
 

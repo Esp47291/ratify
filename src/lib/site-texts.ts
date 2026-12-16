@@ -102,6 +102,26 @@ export const TEXT_SECTIONS: TextSection[] = [
     ],
   },
   {
+    // Owner, 2026-12-16: a short block for people who were looking for fake reviews. It argues against them.
+    id: "honest",
+    title: "Блок «Хотели накрутить отзывы?»",
+    fields: [
+      { key: "honest.title", label: "Заголовок", default: "Хотели накрутить отзывы? Вот что сработает надёжнее", max: 120 },
+      {
+        key: "honest.items",
+        label: "Пункты: каждый с новой строки",
+        default: [
+          "Накрученные отзывы площадки удаляют или не учитывают в рейтинге, и деньги уходят впустую.",
+          "Ответ на каждый отзыв, особенно на негатив, показывает будущим гостям, что вы разбираетесь в проблеме.",
+          "Отзывы настоящих гостей через QR остаются на карточке и поднимают рейтинг надолго.",
+        ].join("\n"),
+        max: 1000,
+        long: true,
+      },
+      { key: "honest.cta", label: "Кнопка", default: "Разобрать мою карточку", max: 40 },
+    ],
+  },
+  {
     id: "packages",
     title: "Пакеты",
     fields: [
@@ -252,6 +272,63 @@ TEXT_SECTIONS.push(
     ],
   },
 );
+
+/**
+ * Search titles and descriptions, edited in /admin/texts. The layout adds " | ratify" to every title except the home page.
+ * Keywords: one comma-separated line for the whole site.
+ */
+export const SEO_PAGES: { id: string; name: string; title: string; description: string }[] = [
+  {
+    id: "home",
+    name: "Главная",
+    title: "Поднять рейтинг | ratify",
+    description:
+      "Поднимаем рейтинг на картах: отвечаем на отзывы в Яндекс Картах, 2ГИС, Google, на Авито и маркетплейсах и собираем отзывы настоящих гостей.",
+  },
+  {
+    id: "prices",
+    name: "Цены",
+    title: "Цены",
+    description:
+      "Цена ответа на отзыв в Яндекс Картах, 2ГИС, Google, на Отзовике, ПроДокторов, Авито, Ozon, Wildberries, hh.ru и других площадках. Пакеты «Репутация на картах».",
+  },
+  ...services.map((s) => ({ id: `service-${s.slug}`, name: s.title, title: s.seoTitle, description: s.seoDescription })),
+  {
+    id: "about",
+    name: "О нас",
+    title: "О нас",
+    description:
+      "Как ratify работает с отзывами на картах и площадках: отвечаем на настоящие отзывы, не пишем и не покупаем их. Гарантии и ответы на частые вопросы.",
+  },
+  {
+    id: "contacts",
+    name: "Контакты",
+    title: "Контакты",
+    description:
+      "Напишите ratify в Telegram, WhatsApp или на почту и пришлите ссылку на карточку: посмотрим отзывы без ответа и предложим, с чего начать.",
+  },
+];
+
+export const SEO_KEYWORDS_DEFAULT =
+  "ответы на отзывы, работа с отзывами, управление репутацией, репутация на картах, ответы на отзывы яндекс карты, ответы на отзывы 2гис, работа с негативными отзывами, ведение карточки яндекс карты, поднять рейтинг на картах, повысить рейтинг яндекс карты";
+
+TEXT_SECTIONS.push({
+  id: "seo",
+  title: "Поиск: заголовки и описания страниц",
+  fields: [
+    ...SEO_PAGES.flatMap((p): TextField[] => [
+      { key: `seo.${p.id}.title`, label: `${p.name}: заголовок во вкладке и в поиске`, default: p.title, max: 120 },
+      { key: `seo.${p.id}.description`, label: `${p.name}: описание в поиске`, default: p.description, max: 300, long: true },
+    ]),
+    {
+      key: "seo.keywords",
+      label: "Слова для поиска, через запятую (для всего сайта)",
+      default: SEO_KEYWORDS_DEFAULT,
+      max: 1000,
+      long: true,
+    },
+  ],
+});
 
 export function lines(value: string): string[] {
   return value

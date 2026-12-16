@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seoMeta } from "@/lib/seo";
 import Link from "next/link";
 import { CheckCircle, ChevronDown, X } from "lucide-react";
 import PageHero from "@/components/PageHero";
@@ -9,11 +10,9 @@ import { aboutApproach, guaranteePromises, parseFaq } from "@/lib/about-data";
 import { services } from "@/lib/services-data";
 import { getSiteTexts, lines, withTexts } from "@/lib/site-texts";
 
-export const metadata: Metadata = {
-  title: "О нас",
-  description:
-    "ratify — репутация бизнеса на картах: кто мы, что гарантируем и ответы на частые вопросы.",
-};
+export function generateMetadata(): Promise<Metadata> {
+  return seoMeta("about", "/about");
+}
 
 // Texts can change in /admin/texts.
 export const revalidate = 60;

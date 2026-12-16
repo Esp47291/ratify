@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seoMeta } from "@/lib/seo";
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
@@ -11,11 +12,9 @@ import { getCatalog } from "@/lib/products";
 import { getSiteTexts, withTexts } from "@/lib/site-texts";
 import { services } from "@/lib/services-data";
 
-export const metadata: Metadata = {
-  title: "Цены",
-  description:
-    "Цены на пакеты «Репутация на картах» и на ответы на отзывы на отдельных площадках: Яндекс Карты, 2ГИС, Авито, маркетплейсы и другие.",
-};
+export function generateMetadata(): Promise<Metadata> {
+  return seoMeta("prices", "/prices");
+}
 
 
 // Prices come from /admin/products; the page re-reads them at most once a minute.
@@ -31,7 +30,7 @@ export default async function PricesPage() {
           id="prices"
           variant="sage"
           label="Цены"
-          title="Сколько это стоит"
+          title="Сколько стоят ответы на отзывы"
           lead="Там, где цену можно назвать заранее, мы её называем. Остальное считаем после разбора карточки или короткого брифа."
         />
 
