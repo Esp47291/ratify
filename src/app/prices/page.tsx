@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { seoMeta } from "@/lib/seo";
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
@@ -12,12 +12,9 @@ import { getCatalog } from "@/lib/products";
 import { getSiteTexts, withTexts } from "@/lib/site-texts";
 import { services } from "@/lib/services-data";
 
-export const metadata: Metadata = pageMeta({
-  title: "Цены",
-  description:
-    "Цена ответа на отзыв в Яндекс Картах, 2ГИС, Google, на Отзовике, ПроДокторов, Авито, Ozon, Wildberries, hh.ru и других площадках. Пакеты «Репутация на картах».",
-  path: "/prices",
-});
+export function generateMetadata(): Promise<Metadata> {
+  return seoMeta("prices", "/prices");
+}
 
 
 // Prices come from /admin/products; the page re-reads them at most once a minute.

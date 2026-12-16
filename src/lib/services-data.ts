@@ -17,7 +17,7 @@ export interface Service {
   forWho: string[];
   steps: ProcessStep[];
   note?: string;
-  /** Search title and description (code only, not edited in /admin). */
+  /** Default search title and description; the owner can change them in /admin/texts, section «Поиск». */
   seoTitle: string;
   seoDescription: string;
 }

@@ -34,3 +34,21 @@ export function pageMeta({
     },
   };
 }
+
+/**
+ * Metadata from the owner's texts in /admin/texts ("Поиск" section): key seo.<pageId>.title / .description.
+ * The home page title is used as is; other titles get " | ratify" from the layout template.
+ */
+export async function seoMeta(pageId: string, path: string): Promise<Metadata> {
+  const { getSiteTexts } = await import("@/lib/site-texts");
+  const t = await getSiteTexts();
+  return {
+    ...pageMeta({
+      title: t[`seo.${pageId}.title`],
+      description: t[`seo.${pageId}.description`],
+      path,
+      absoluteTitle: pageId === "home",
+    }),
+    keywords: t["seo.keywords"],
+  };
+}

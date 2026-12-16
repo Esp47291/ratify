@@ -10,19 +10,15 @@ import ReviewDemo from "@/components/review-demo/ReviewDemo";
 import Waves from "@/components/Waves";
 import { EMAIL, EMAIL_MAILTO, TELEGRAM_HANDLE, TELEGRAM_URL } from "@/lib/contacts";
 import { getCatalog } from "@/lib/products";
-import { pageMeta } from "@/lib/seo";
+import { seoMeta } from "@/lib/seo";
 import { services } from "@/lib/services-data";
-import { getSiteTexts, withTexts } from "@/lib/site-texts";
+import { getSiteTexts, lines, withTexts } from "@/lib/site-texts";
 
 
-export const metadata: Metadata = pageMeta({
-  // The layout's "%s | ratify" template doesn't apply to the root page itself, so the brand is written here.
-  title: "Поднять рейтинг | ratify",
-  description:
-    "Поднимаем рейтинг на картах: отвечаем на отзывы в Яндекс Картах, 2ГИС, Google, на Авито и маркетплейсах и собираем отзывы настоящих гостей.",
-  path: "/",
-  absoluteTitle: true,
-});
+// Title and description: /admin/texts, section "Поиск".
+export function generateMetadata(): Promise<Metadata> {
+  return seoMeta("home", "/");
+}
 
 // Prices come from /admin/products, texts from /admin/texts; the page re-reads them at most once a minute.
 export const revalidate = 60;
@@ -122,6 +118,25 @@ export default async function HomePage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* HONEST: for people who came looking for fake reviews; texts in /admin/texts */}
+      <section id="honest" className="relative isolate scroll-mt-24 py-16 sm:py-20">
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+          <div className="reveal rounded-[28px] border border-[var(--border-strong)] bg-[var(--surface)] p-8 sm:p-12">
+            <h2 className="heading-md max-w-[30ch]">{t["honest.title"]}</h2>
+            <ul className="mt-8 grid gap-6 sm:grid-cols-3">
+              {lines(t["honest.items"]).map((item, i) => (
+                <li key={i} className="border-t border-[var(--border-strong)] pt-4 text-[15px] leading-relaxed text-[var(--ink-muted)]">
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <a href="#request" className="btn-primary mt-8 inline-flex">
+              {t["honest.cta"]}
+            </a>
+          </div>
         </div>
       </section>
 
