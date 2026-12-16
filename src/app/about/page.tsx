@@ -39,7 +39,7 @@ export default async function AboutPage() {
                 <a
                   key={s.href}
                   href={s.href}
-                  className="rounded-full border border-white/80 bg-white/70 px-4 py-2 text-sm text-[var(--ink)] backdrop-blur-md transition-colors hover:bg-white"
+                  className="rounded-full border border-[var(--border-strong)] bg-white/80 px-4 py-2 text-sm text-[var(--ink)] backdrop-blur-md transition-colors hover:bg-white"
                 >
                   {s.label}
                 </a>

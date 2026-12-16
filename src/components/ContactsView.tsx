@@ -98,7 +98,7 @@ export default function ContactsView({ title, lead }: ContactsViewProps) {
                   href={item.href}
                   target={item.href.startsWith("https") ? "_blank" : undefined}
                   rel={item.href.startsWith("https") ? "noopener noreferrer" : undefined}
-                  className="flex gap-5 p-6 card-bg rounded-2xl hover:border-zinc-200 transition-all duration-300 group"
+                  className="flex gap-5 p-6 card-bg paper-card rounded-2xl transition-all duration-300 group"
                 >
                   <div className={`w-14 h-14 rounded-2xl ${item.bg} border ${item.border} flex items-center justify-center ${item.color} flex-shrink-0 group-hover:scale-110 transition-transform`}>
                     {item.icon}
@@ -111,7 +111,7 @@ export default function ContactsView({ title, lead }: ContactsViewProps) {
                 </a>
               ))}
 
-              <div className="p-6 card-bg rounded-2xl">
+              <div className="p-6 card-bg paper-card rounded-2xl">
                 <div className="flex items-center gap-3 mb-4">
                   <Clock className="w-5 h-5 text-[var(--accent)]" />
                   <h3 className="text-zinc-900 font-bold">Время работы</h3>
@@ -123,7 +123,7 @@ export default function ContactsView({ title, lead }: ContactsViewProps) {
           </AnimatedSection>
 
           <AnimatedSection direction="right">
-            <div className="card-bg rounded-xl p-8">
+            <div className="card-bg paper-card rounded-xl p-8">
               <h2 className="text-2xl font-bold text-zinc-900 mb-6">Напишите нам</h2>
               {success ? (
                 <div className="text-center py-12">

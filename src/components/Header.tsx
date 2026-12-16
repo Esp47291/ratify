@@ -83,7 +83,7 @@ export default function Header() {
       {/* Plain CSS animations (menu-fade, menu-drop in globals.css): no animation library on every page */}
       {mobileOpen && (
         <div
-          className="menu-fade fixed inset-0 z-40 bg-[var(--ink)]/25 lg:hidden"
+          className="menu-fade fixed inset-0 z-40 bg-[rgba(0,0,0,0.6)] lg:hidden"
           onClick={closeMobile}
           aria-hidden="true"
         />

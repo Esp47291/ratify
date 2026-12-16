@@ -46,7 +46,7 @@ function NightHills() {
 
 export default function Footer() {
   return (
-    <footer className="section-dark relative overflow-hidden">
+    <footer className="section-dark relative overflow-hidden border-t border-[var(--border)]">
       <div className="relative mx-auto max-w-[1240px] px-5 pb-36 pt-20 sm:px-8 sm:pb-44">
         <div className="mb-16 flex flex-col gap-8 border-b border-[var(--night-line)] pb-12 md:flex-row md:items-end md:justify-between">
           <div className="max-w-md">

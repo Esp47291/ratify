@@ -76,7 +76,7 @@ export default function ExitIntentModal() {
   return (
     <div
       className="fixed inset-0 z-[200] flex items-start justify-center pt-8 p-4"
-      style={{ background: "rgba(27,42,74,0.75)", backdropFilter: "blur(8px)" }}
+      style={{ background: "rgba(0,0,0,0.75)", backdropFilter: "blur(8px)" }}
     >
       <div className="exit-modal w-full max-w-lg bg-white border border-zinc-200 rounded-xl shadow-xl shadow-zinc-900/8 overflow-hidden">
         <div className="relative bg-[var(--ink)] p-6 text-center">

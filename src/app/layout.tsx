@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Onest } from "next/font/google";
 import "./globals.css";
@@ -25,6 +25,11 @@ const onest = Onest({
  * blur and entrance animations and the review demo shows finished replies (globals.css, runReviewDemo.ts).
  */
 const liteScript = `(function(){try{var n=navigator,c=n.connection||{};if(c.saveData||/2g$/.test(c.effectiveType||"")||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2))document.documentElement.setAttribute("data-lite","")}catch(e){}})();`;
+
+export const viewport: Viewport = {
+  themeColor: "#000000",
+  colorScheme: "dark",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -74,7 +79,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
       </head>
-      <body className="bg-[var(--surface-warm)] text-[var(--ink)] antialiased">
+      <body className="text-[var(--ink)] antialiased">
+        {/* Space theme: fixed starfield behind every page (pure CSS, see globals.css) */}
+        <div className="starfield" aria-hidden="true" />
         <SiteChrome
           header={<Header />}
           footer={
