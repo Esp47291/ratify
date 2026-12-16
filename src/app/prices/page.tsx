@@ -50,7 +50,7 @@ export default async function PricesPage() {
         <div className="grid gap-3 sm:grid-cols-3">
           {allServices.map((s, i) => (
             <AnimatedSection key={s.slug} delay={i * 80}>
-              <div className="card-bg card-bg-hover flex h-full flex-col p-6">
+              <div className="card-bg card-bg-hover paper-card flex h-full flex-col p-6">
                 <div className="mb-3 flex items-center gap-3">
                   <ServiceIcon name={s.icon} className="h-5 w-5 text-[var(--ink)]" />
                   <h3 className="font-medium text-[var(--ink)]">{s.title}</h3>
@@ -68,7 +68,7 @@ export default async function PricesPage() {
               href={TELEGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="card-bg card-bg-hover flex h-full flex-col p-6"
+              className="card-bg card-bg-hover paper-card flex h-full flex-col p-6"
             >
               <div className="mb-3 flex items-center gap-3">
                 <MessageCircle className="h-5 w-5 text-[var(--ink)]" aria-hidden="true" />

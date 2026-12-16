@@ -92,6 +92,8 @@
     --paper-hover: #FFFFFF;
     --paper-ink: #0A0A0B;
     --paper-muted: #55555C;
+    --paper-dim: #D6D6D1;
+    --paper-dashed: #6E6E75;
 
     /* Dark sections */
     --night: #0B0B0C;
@@ -796,13 +798,64 @@ html[data-lite] .demo-side {
     0 18px 50px -24px rgba(255, 255, 255, 0.14);
 }
 
-/* ---------- Light price cards (2026-12-16) ---------- */
-/* Per-platform answer prices are the main offer, so they are light plates with dark text.
-   The card redefines the text tokens for everything inside it, so children keep using var(--ink). */
+/* ---------- Light "paper" islands (2026-12-16) ---------- */
+/* The offer itself (platform prices, packages, service tiles, contacts and the form) sits on light
+   plates with dark text, so it stands out on the black space page.
+   .paper flips every colour token back to the light theme for everything inside it, so the
+   components inside keep using the same tokens and Tailwind colours. .paper-card is .paper plus the plate. */
+.paper,
 .paper-card {
+  --color-white: #FFFFFF;
+  --color-black: #0A0A0B;
+  --color-zinc-50: #FFFFFF;
+  --color-zinc-100: #F4F4F1;
+  --color-zinc-200: #CFCFC9;
+  --color-zinc-300: #B4B4AE;
+  --color-zinc-400: #5C5C63;
+  --color-zinc-500: #4F4F56;
+  --color-zinc-600: #3A3A40;
+  --color-zinc-700: #2B2A30;
+  --color-zinc-800: #1C1C1F;
+  --color-zinc-900: #0A0A0B;
+  --color-zinc-950: #000000;
+  --color-gray-50: #FFFFFF;
+  --color-gray-200: #CFCFC9;
+  --color-gray-400: #5C5C63;
+  --color-gray-600: #3A3A40;
+  --color-teal-50: #F4F4F1;
+  --color-teal-600: #0A0A0B;
+  --color-teal-700: #0A0A0B;
+  --color-teal-800: #2B2A30;
+  --color-emerald-500: #0A0A0B;
+  --color-emerald-600: #0A0A0B;
+  --color-green-500: #0A0A0B;
+  --color-green-600: #0A0A0B;
+  --color-blue-500: #0A0A0B;
+  --color-blue-600: #0A0A0B;
+  --color-red-500: #C2362F;
+  --color-red-600: #A82C26;
   --ink: var(--paper-ink);
-  --ink-muted: var(--paper-muted);
+  --ink-muted: #45454B;
   --ink-subtle: var(--paper-muted);
+  --accent: #0A0A0B;
+  --accent-hover: #2B2A30;
+  --accent-light: #F4F4F1;
+  --on-accent: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-muted: #F4F4F1;
+  --border: #CFCFC9;
+  --border-strong: #A3A39D;
+  --danger: #C2362F;
+  --night: #0A0A0B;
+  --night-line: rgba(255, 255, 255, 0.14);
+  color-scheme: light;
+}
+.paper .input-field:focus,
+.paper-card .input-field:focus,
+.paper-card :is(input, textarea):focus {
+  box-shadow: 0 0 0 3px rgba(10, 10, 11, 0.14);
+}
+.paper-card {
   background: var(--paper);
   border-color: var(--paper);
   color: var(--paper-ink);
@@ -811,7 +864,9 @@ html[data-lite] .demo-side {
     0 14px 40px -18px rgba(255, 255, 255, 0.28);
   transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.2s ease, box-shadow 0.3s ease;
 }
-.paper-card:hover {
+/* Only cards that are links or buttons react to the pointer */
+:is(a, button).paper-card:hover,
+.paper-card:is(.lift, .card-bg-hover):hover {
   background: var(--paper-hover);
   border-color: var(--paper-hover);
   box-shadow:
@@ -821,6 +876,23 @@ html[data-lite] .demo-side {
 .paper-card:focus-visible {
   outline: 2px solid var(--paper-hover);
   outline-offset: 3px;
+}
+/* "Своя площадка": still light, but dimmer and with a dashed edge, so it reads as "ask us" */
+.paper-card.paper-dashed {
+  background: var(--paper-dim);
+  border-style: dashed;
+  border-color: var(--paper-dashed);
+}
+.paper-card.paper-dashed:hover {
+  border-color: var(--paper-ink);
+}
+/* The main package: white plate with a dark inner ring */
+.paper-card.paper-featured {
+  background: var(--paper-hover);
+  box-shadow:
+    inset 0 0 0 2px var(--paper-ink),
+    0 0 0 1px rgba(255, 255, 255, 0.2),
+    0 18px 50px -16px rgba(255, 255, 255, 0.4);
 }
 
 /* ---------- Space: a starfield behind every page (dark theme, 2026-12-16) ---------- */

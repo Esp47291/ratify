@@ -77,7 +77,7 @@ export default function PlatformCards({
   return (
     <div data-platforms="">
       <div className="flex justify-end">
-        <label className="relative block w-full sm:max-w-xs">
+        <label className="paper relative block w-full sm:max-w-xs">
           <span className="sr-only">Найти площадку</span>
           <Search
             className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-subtle)]"
@@ -124,7 +124,7 @@ export default function PlatformCards({
           <SelectPackageLink
             slug={CUSTOM_PLATFORM_SLUG}
             platform={typed || undefined}
-            className={`${rowClass} border-dashed border-[var(--border-strong)] hover:border-[var(--ink)]`}
+            className={`${rowClass} paper-card paper-dashed`}
           >
             <span className="min-w-0 flex-1">
               <span className="block font-medium leading-snug text-[var(--ink)]">{CUSTOM_PLATFORM_TITLE}</span>
