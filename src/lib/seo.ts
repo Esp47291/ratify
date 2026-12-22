@@ -7,7 +7,7 @@ export const SITE_NAME = "ratify";
  * Yandex Metrika counter number (from the owner's Metrika account). null = counter is off.
  * Yandex also uses Metrika visits to find and recrawl pages faster.
  */
-export const METRIKA_ID: number | null = null;
+export const METRIKA_ID: number | null = 115280664;
 
 /**
  * Metadata for one public page: own title, description, canonical URL and Open Graph.
