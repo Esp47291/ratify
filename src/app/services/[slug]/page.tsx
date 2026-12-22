@@ -5,6 +5,7 @@ import { CheckCircle } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
 import ServiceCta from "@/components/ServiceCta";
 import ServiceIcon from "@/components/ServiceIcon";
+import { industryLandings } from "@/lib/landing-data";
 import { getService, services } from "@/lib/services-data";
 import { seoMeta } from "@/lib/seo";
 import { getSiteTexts, withTexts } from "@/lib/site-texts";
@@ -89,6 +90,15 @@ export default async function ServicePage({ params }: PageProps) {
         </AnimatedSection>
 
         {service.note && <p className="text-sm text-zinc-500 leading-relaxed mb-8">{service.note}</p>}
+
+        <div className="mb-10 flex flex-wrap items-baseline gap-x-4 gap-y-2 text-sm">
+          <span className="text-zinc-500">Для вашего бизнеса:</span>
+          {industryLandings.map((x) => (
+            <Link key={x.slug} href={`/industries/${x.slug}`} className="underline-offset-4 hover:underline">
+              {x.name}
+            </Link>
+          ))}
+        </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <ServiceCta label="Оставить заявку" serviceTitle={service.title} />

@@ -10,6 +10,7 @@ import ServiceIcon from "@/components/ServiceIcon";
 import { TELEGRAM_URL } from "@/lib/contacts";
 import { getCatalog } from "@/lib/products";
 import { getSiteTexts, withTexts } from "@/lib/site-texts";
+import { industryLandings, platformLandings } from "@/lib/landing-data";
 import { services } from "@/lib/services-data";
 
 export function generateMetadata(): Promise<Metadata> {
@@ -41,6 +42,16 @@ export default async function PricesPage() {
           customHint={t["services.custom.hint"]}
           customPrice={t["services.custom.price"]}
         />
+
+
+        <div className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-2 text-sm">
+          <span className="text-[var(--ink-muted)]">Подробнее о площадках:</span>
+          {platformLandings.map((x) => (
+            <Link key={x.slug} href={`/platforms/${x.slug}`} className="text-[var(--ink)] underline-offset-4 hover:underline">
+              {x.name}
+            </Link>
+          ))}
+        </div>
 
         <h2 className="heading-md mb-6 mt-20">{t["packages.title"]}</h2>
         <PackageCards packages={catalog.packages} extras={catalog.extras} />
@@ -79,6 +90,15 @@ export default async function PricesPage() {
               <span className="text-sm font-medium text-[var(--ink)]">Написать в Telegram ↗</span>
             </a>
           </AnimatedSection>
+        </div>
+
+        <h2 className="heading-md mb-6 mt-20">Для вашего бизнеса</h2>
+        <div className="flex flex-wrap gap-2">
+          {industryLandings.map((x) => (
+            <Link key={x.slug} href={`/industries/${x.slug}`} className="btn-secondary btn-sm">
+              {x.name}
+            </Link>
+          ))}
         </div>
       </div>
     </main>
