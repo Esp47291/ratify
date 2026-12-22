@@ -7,6 +7,7 @@ import Header from "@/components/Header";
 import ScrollToTop from "@/components/ScrollToTop";
 import SiteChrome from "@/components/SiteChrome";
 import SocialFloatingWidget from "@/components/SocialFloatingWidget";
+import YandexMetrika from "@/components/YandexMetrika";
 import { EMAIL } from "@/lib/contacts";
 
 const siteUrl = process.env.SITE_URL ?? "http://localhost:3000";
@@ -90,6 +91,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           {children}
         </SiteChrome>
+        <YandexMetrika />
       </body>
     </html>
   );
