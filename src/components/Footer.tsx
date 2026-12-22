@@ -3,12 +3,27 @@ import { ArrowUpRight } from "lucide-react";
 import Logo from "@/components/Logo";
 import ServiceCta from "@/components/ServiceCta";
 import { EMAIL, EMAIL_MAILTO, TELEGRAM_HANDLE, TELEGRAM_URL } from "@/lib/contacts";
+import { industryLandings, platformLandings } from "@/lib/landing-data";
 import { services } from "@/lib/services-data";
 
 const columns = [
   {
     title: "Услуги",
     links: services.map((s) => ({ name: s.title, href: `/services/${s.slug}` })),
+  },
+  {
+    title: "Для бизнеса",
+    links: [
+      ...industryLandings.map((x) => ({ name: x.name, href: `/industries/${x.slug}` })),
+      { name: "Все виды бизнеса", href: "/industries" },
+    ],
+  },
+  {
+    title: "Площадки",
+    links: [
+      ...platformLandings.slice(0, 7).map((x) => ({ name: x.name, href: `/platforms/${x.slug}` })),
+      { name: "Все площадки", href: "/platforms" },
+    ],
   },
   {
     title: "О нас",
@@ -66,7 +81,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-3 lg:grid-cols-5">
           {columns.map((col) => (
             <div key={col.title}>
               <h2 className="mb-4 text-sm font-normal tracking-normal text-[var(--night-muted)]">{col.title}</h2>
