@@ -4,6 +4,12 @@ import type { Metadata } from "next";
 export const SITE_NAME = "ratify";
 
 /**
+ * Yandex Metrika counter number (from the owner's Metrika account). null = counter is off.
+ * Yandex also uses Metrika visits to find and recrawl pages faster.
+ */
+export const METRIKA_ID: number | null = 115280664;
+
+/**
  * Metadata for one public page: own title, description, canonical URL and Open Graph.
  * Without an own canonical a page inherits "/" from the layout, and search engines may treat it as a copy of the home page.
  * Open Graph is not deep-merged by Next.js, so every page passes the full object.

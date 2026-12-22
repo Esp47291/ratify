@@ -18,6 +18,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // One address for search engines: www.ratifyagency.com -> ratifyagency.com (works if nginx passes the Host header).
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.ratifyagency.com" }],
+        destination: "https://ratifyagency.com/:path*",
+        statusCode: 301,
+      },
       // The map service became the main offer "Репутация на картах" (2026-12-10).
       { source: "/services/yandex-business", destination: "/services/reputation", permanent: true },
       // The ad budget calculator was removed (2026-12-15): it had nothing to do with reviews.
